@@ -1,0 +1,177 @@
+/* ============================================================
+ * HMD Global Styles
+ * Imports tokens.css and sets base styles for the entire site.
+ * Component-specific styles live with the components themselves.
+ * ============================================================ */
+
+@import "./tokens.css";
+
+/* ---- Reset ---- */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ---- Body ---- */
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+  overflow-x: hidden;
+  min-height: 100dvh;
+}
+
+/* ---- Background grid overlay ---- */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+  background-size: calc((100vw - 96px) / 12) 100%;
+  background-position: 48px 0;
+  z-index: var(--z-grid);
+}
+
+/* ---- Selection ---- */
+
+::selection {
+  background: var(--hmd-mint);
+  color: var(--hmd-navy);
+}
+
+/* ---- Focus ---- */
+
+:focus-visible {
+  outline: 2px solid var(--hmd-mint);
+  outline-offset: 2px;
+}
+
+/* ---- Reveal animation ---- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Section base ---- */
+
+section {
+  position: relative;
+  z-index: var(--z-base);
+  padding: 0 var(--space-12);
+}
+
+/* ---- Button base ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 14px 22px;
+  background: var(--hmd-mint);
+  color: var(--hmd-navy);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--type-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: var(--radius-tight);
+  border: 1px solid var(--hmd-mint);
+  transition: all var(--duration-fast) var(--ease-out);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--hmd-cream);
+  border-color: var(--hmd-cream);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--hmd-mint);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--rule-strong);
+}
+
+.btn-ghost:hover {
+  background: transparent;
+  border-color: var(--hmd-mint);
+  color: var(--hmd-mint);
+  box-shadow: 4px 4px 0 var(--hmd-mint);
+}
+
+/* ---- Mobile breakpoint ---- */
+
+@media (max-width: 900px) {
+  body::before {
+    display: none;
+  }
+
+  section {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+}

@@ -1,0 +1,79 @@
+---
+/**
+ * Section heading — H2 + optional intro paragraph.
+ * Documented in docs/component-patterns.md §6.
+ *
+ * Use <span class="accent"> in the heading for mint emphasis,
+ * <span class="gold"> for gold emphasis.
+ */
+
+interface Props {
+  /** H2 text with optional accent/gold spans (HTML) */
+  heading: string;
+  /** Optional intro paragraph below H2 */
+  intro?: string;
+  /** Whether to show reveal animation (default true) */
+  reveal?: boolean;
+}
+
+const { heading, intro, reveal = true } = Astro.props;
+---
+
+<h2 class:list={["section-h2", { reveal }]} set:html={heading} />
+{intro && (
+  <p class:list={["section-intro", { reveal }]}>
+    <Fragment set:html={intro} />
+  </p>
+)}
+
+<style>
+  .section-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--type-h2);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+    margin-bottom: var(--space-12);
+  }
+
+  .section-h2 :global(.accent) {
+    color: var(--hmd-mint);
+  }
+
+  .section-h2 :global(.gold) {
+    color: var(--hmd-gold);
+  }
+
+  .section-intro {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--type-intro);
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    max-width: 900px;
+    margin-bottom: var(--space-16);
+  }
+
+  .section-intro :global(.accent) {
+    color: var(--hmd-mint);
+  }
+
+  .section-intro :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .section-intro :global(a) {
+    color: var(--hmd-mint);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-fast);
+  }
+
+  .section-intro :global(a:hover) {
+    border-bottom-color: var(--hmd-mint);
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { SITE, type Language } from "@data/site";
+
+/**
+ * Breadcrumb component.
+ * Renders the visible breadcrumb trail at the top of inner pages.
+ * Also emits BreadcrumbList JSON-LD into the document head via schema slot.
+ *
+ * Pass items in order from root → current.
+ * Last item is treated as current (not linked, mint color).
+ */
+
+interface BreadcrumbItem {
+  label: string;
+  href: string;        // absolute path, e.g. "/thjonusta/"
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+  lang: Language;
+}
+
+const { items, lang } = Astro.props;
+
+const homeLabel = lang === "is" ? "HMD" : "HMD";
+const homeHref = lang === "is" ? "/" : "/en/";
+
+const allItems = [{ label: homeLabel, href: homeHref }, ...items];
+
+// Build BreadcrumbList schema
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: allItems.map((item, idx) => ({
+    "@type": "ListItem",
+    position: idx + 1,
+    name: item.label,
+    item: `${SITE.url}${item.href}`,
+  })),
+};
+---
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  {allItems.map((item, idx) => {
+    const isLast = idx === allItems.length - 1;
+    return (
+      <>
+        {idx > 0 && <span class="sep">/</span>}
+        {isLast ? (
+          <span class="current" aria-current="page">{item.label}</span>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        )}
+      </>
+    );
+  })}
+</nav>
+
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+<style>
+  .breadcrumb {
+    padding: 100px var(--space-12) 0;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    position: relative;
+    z-index: var(--z-base);
+  }
+
+  .breadcrumb a {
+    color: var(--fg-mute);
+    text-decoration: none;
+    transition: color var(--duration-fast);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--hmd-mint);
+  }
+
+  .sep {
+    margin: 0 var(--space-3);
+    color: var(--rule-strong);
+  }
+
+  .current {
+    color: var(--hmd-mint);
+  }
+
+  @media (max-width: 900px) {
+    .breadcrumb {
+      padding: 90px var(--space-5) 0;
+    }
+  }
+</style>

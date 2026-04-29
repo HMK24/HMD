@@ -1,0 +1,114 @@
+---
+/**
+ * ChecklistGrid — 2x2 grid of checklist blocks.
+ * Used in "Included" section of every service page.
+ *
+ * Each block has a category header and a list of items with optional spec/value labels.
+ * Spec labels can be highlighted mint by passing { spec: "Innifalið", emphasis: true }.
+ */
+
+interface ChecklistItem {
+  item: string;        // "Tæknilegt SEO úttekt"
+  spec: string;        // "Innifalið" or "Allar síður"
+  emphasis?: boolean;  // mint color for spec
+}
+
+interface ChecklistBlock {
+  category: string;    // "// Tæknilegt"
+  items: ChecklistItem[];
+}
+
+interface Props {
+  blocks: ChecklistBlock[];
+}
+
+const { blocks } = Astro.props;
+---
+
+<div class="checklist-grid">
+  {blocks.map((block) => (
+    <div class="check-block reveal">
+      <div class="check-category">{block.category}</div>
+      <ul class="check-list">
+        {block.items.map((item) => (
+          <li>
+            <span class="item">{item.item}</span>
+            <span class:list={["spec", { mint: item.emphasis }]}>{item.spec}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-16);
+  }
+
+  .check-block {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: var(--space-6);
+  }
+
+  .check-category {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-5);
+  }
+
+  .check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .check-list li {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  .check-list li:last-child {
+    border-bottom: none;
+  }
+
+  .check-list .item {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+  }
+
+  .check-list .spec {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .check-list .spec.mint {
+    color: var(--hmd-mint);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .checklist-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+  }
+</style>

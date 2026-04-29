@@ -1,0 +1,37 @@
+---
+/**
+ * HMD Logo SVG symbol.
+ * Inject once at the top of <body> in BaseLayout.
+ * Reference elsewhere via <svg><use href="#hmd-logo"/></svg>.
+ *
+ * The .letter class is filled with var(--logo-fill) which is theme-aware.
+ * Gold and mint accents are hardcoded as they're brand colors regardless of theme.
+ */
+---
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <symbol id="hmd-logo" viewBox="0 0 100 100">
+      <path class="letter" d="M19 31H13V59H19V48H28V59H34V31H28V42H19V31Z" />
+      <path
+        class="letter"
+        d="M64 59V31H75C82.72 31 88 37.08 88 45C88 52.92 82.72 59 75 59H64ZM70 37H75C79.4 37 82.5 40.2 82.5 45C82.5 49.8 79.4 53 75 53H70V37Z"
+      />
+      <path class="letter" d="M35 31H41L48 42.5V53.5L41 42V59H35V31Z" />
+      <path class="letter" d="M63 31H57L50 42.5V53.5L57 42V59H63V31Z" />
+      <path d="M42.5 47.5L48.5 57L49 35L49.5 57L55.5 47.5V61H42.5V47.5Z" fill="#FFCD27" />
+      <path
+        d="M52 31C52 32.66 50.66 34 49 34C47.34 34 46 32.66 46 31C46 29.34 47.34 28 49 28C50.66 28 52 29.34 52 31Z"
+        fill="#12DA86"
+      />
+      <rect x="21" y="63" width="56" height="1.5" fill="#12DA86" />
+    </symbol>
+  </defs>
+</svg>
+
+<style>
+  /* The .letter paths use the logo-fill token which switches with theme. */
+  svg :global(.letter) {
+    fill: var(--logo-fill);
+  }
+</style>

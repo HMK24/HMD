@@ -1,0 +1,38 @@
+---
+/**
+ * QuoteNote — centered note below EngagementGrid.
+ * Reinforces the no-pricing, quote-only positioning.
+ *
+ * Pass HTML via the `text` prop or use the slot.
+ * Use <span class="accent"> for mint emphasis.
+ */
+
+interface Props {
+  text?: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="quote-note">
+  {text ? <Fragment set:html={text} /> : <slot />}
+</div>
+
+<style>
+  .quote-note {
+    margin-top: var(--space-8);
+    padding: var(--space-5);
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-base);
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .quote-note :global(.accent) {
+    color: var(--hmd-mint);
+    font-weight: 600;
+  }
+</style>

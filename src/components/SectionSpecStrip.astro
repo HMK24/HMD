@@ -1,0 +1,65 @@
+---
+/**
+ * Section spec strip — the numbered marker at top of every section within a page.
+ * Format: "// 02 Approach    Þrjú lög af SEO    Allt unnið saman"
+ *
+ * Documented in docs/component-patterns.md §3.
+ */
+
+interface Props {
+  num: string;       // "02"
+  label: string;     // "Approach"
+  center?: string;   // "Þrjú lög af SEO"
+  right?: string;    // "Allt unnið saman"
+}
+
+const { num, label, center, right } = Astro.props;
+---
+
+<div class="section-spec-strip">
+  <span><span class="num">// {num}</span> {label}</span>
+  <span class="center">{center}</span>
+  <span class="right">{right}</span>
+</div>
+
+<style>
+  .section-spec-strip {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: var(--space-6);
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    align-items: center;
+    margin-bottom: var(--space-16);
+  }
+
+  .num {
+    color: var(--hmd-mint);
+  }
+
+  .center {
+    text-align: center;
+    color: var(--fg-soft);
+  }
+
+  .right {
+    text-align: right;
+    color: var(--fg-soft);
+  }
+
+  @media (max-width: 900px) {
+    .section-spec-strip {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .center,
+    .right {
+      text-align: left;
+    }
+  }
+</style>

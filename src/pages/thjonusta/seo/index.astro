@@ -1,0 +1,352 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC SEO SERVICE PAGE — primary language version, lives at /thjonusta/seo/
+ *
+ * This is a SKELETON / proof-of-concept demonstrating that all components compose correctly.
+ * Final copy and content lives in docs/copy/services-seo.md.
+ *
+ * The English counterpart lives at src/pages/en/services/seo/index.astro and must always exist.
+ * See docs/language-policy.md.
+ */
+
+// Service schema
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/seo/#service",
+  name: "Leitarvélabestun (SEO)",
+  alternateName: "Search Engine Optimization",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU"],
+  serviceType: "Search Engine Optimization",
+  description:
+    "Tæknilegt SEO, lykilorðagreining og innihaldsstefna fyrir íslenskan og alþjóðlegan markað.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Leitarvélabestun (SEO) · Mælanlegar niðurstöður · HMD Reykjavík"
+  description="Leitarvélabestun fyrir íslenskan og alþjóðlegan markað. Tæknilegt SEO, lykilorðagreining, innihaldsstefna. Mánaðarlegar skýrslur með raungögnum."
+  path="thjonusta/seo/"
+  pathEn="services/seo/"
+  ogImage="/og/seo.jpg"
+  serviceName="Leitarvélabestun"
+  keywords="leitarvélabestun, SEO, SEO Ísland, SEO Reykjavík, lykilorðagreining"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/02 — SEO" },
+        { label: "// FLOKKUR", value: "Tækni + Innihald" },
+        { label: "// MARKAÐIR", value: "IS · EN · NORDIC" },
+        { label: "// SKÝRSLUR", value: "Mánaðarlega" },
+        { label: "// TÍMI", value: "3–12 mánuðir", emphasis: true },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 02 — SEO"
+      headline={`Leitarvéla<wbr/>bestun.<span class="en">Search engine optimization</span>`}
+      brief="Tæknilegt SEO, lykilorðagreining, innihaldsstefna. Mánaðarlegar skýrslur með raungögnum úr Search Console — ekki vanity metrics."
+      ctaLabel="Skoða þjónustu"
+    />
+
+    <Lede text={`Mælanlegar niðurstöður á 3–12 mánuðum. <span class="accent">Engin loforð</span> sem við getum ekki staðið við.`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um SEO" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Það sem þú hefur <span class="accent">heyrt</span> um SEO.`}
+      intro="SEO er fullt af goðsögnum sem söluteymi nota til að selja verkefni sem virka ekki. Hér eru fjórar þær algengustu — og hvað raunverulega virkar."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "Setjið inn fleiri lykilorð á síðuna.",
+          realityShort: "Lykilorðatroðsla virkar ekki — Google er klárari en það.",
+          realityDetail:
+            "Google notar BERT og náttúrulega málskilning. Áherslan á að svara raunverulegri spurningu betur en aðrir, ekki að troða lykilorðum.",
+        },
+        {
+          myth: "Yoast SEO leysir allt — bara setjið allt í grænt.",
+          realityShort: "SEO-pluginsar gefa frumstæðar tillögur. Þær duga ekki á samkeppnismörkum.",
+          realityDetail:
+            "Raunverulegt SEO krefst greiningar á samkeppnisstöðu, lykilorðasveimum, tæknilegum úttektum og innihaldsstefnu.",
+        },
+        {
+          myth: "SEO virkar á 30 dögum með okkar aðferð.",
+          realityShort: "Tæknilegt SEO virkar strax. Innihalds-SEO tekur 3–6 mánuði.",
+          realityDetail:
+            "Hver sem segir þér að SEO virki á 30 dögum á samkeppnismarkaði er annaðhvort að selja þér link-spam eða þekkir ekki Google.",
+        },
+        {
+          myth: "Backlinks eru það mikilvægasta — kaupum 100 stk.",
+          realityShort: "Keyptir backlinks eru áhættusamir og virka illa á íslenskum markaði.",
+          realityDetail:
+            "Google hefur þróað sig í að greina ónáttúrulegar tenglagerðir. Í Íslandi er gildur tengill úr Mbl, RUV eða viðeigandi blogi þúsund sinnum verðmætari en 100 keyptir tenglar.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Þrjú lög af SEO" right="Allt unnið saman" />
+    <SectionHeading
+      heading={`Þrjú lög af <span class="accent">SEO.</span>`}
+      intro="Raunverulegt SEO byggir á þremur lögum sem vinna saman. Að missa eitt af þeim þýðir að hin tvö virka ekki."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Tæknilegt SEO",
+          desc: "Hraði, aðgengi, schema markup, sitemap, hreflang, indexability, Core Web Vitals.",
+        },
+        {
+          name: "Innihalds-SEO",
+          desc: "Lykilorðagreining, innihaldsstefna, intent matching, internal linking.",
+        },
+        {
+          name: "Staðbundið SEO",
+          desc: "Íslensk málfræði, geo-targeting, Google Business, staðbundin tengsl.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Search Console", value: "Google" },
+        { label: "Analytics", value: "Plausible / GA4" },
+        { label: "Keyword research", value: "Ahrefs" },
+        { label: "Technical audit", value: "Screaming Frog" },
+        { label: "Speed", value: "PageSpeed Insights" },
+        { label: "Reporting", value: "Custom (HMD)" },
+      ]}
+    >
+      <h3>Fyrst <span class="accent">tæknin</span> — annars virkar ekkert annað.</h3>
+      <p>
+        Áður en við skrifum eitt einasta orð fyrir innihald, gerum við tæknilega úttekt. Hvers vegna? Ef síðan þín hleðst hægt, er ekki aðgengileg, eða er ekki indexed rétt í Google, þá <strong>nýtist innihaldið ekki</strong>.
+      </p>
+      <h3>Síðan <span class="accent">innihaldið</span> — byggt á gögnum.</h3>
+      <p>
+        Innihalds-SEO byrjar á lykilorðagreiningu á íslenskum markaði. Við skoðum hvaða orð viðskiptavinir þínir nota raunverulega, hvaða orð keppinautar þínir raða á, og hvaða eyður eru í markaðnum sem þú getur fyllt.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir þjónustustigi" />
+    <SectionHeading heading={`Hvað er <span class="accent">innifalið.</span>`} />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Tæknilegt",
+          items: [
+            { item: "Tæknilegt SEO úttekt", spec: "Innifalið", emphasis: true },
+            { item: "Schema markup", spec: "Allar síður", emphasis: true },
+            { item: "XML sitemap", spec: "Sjálfvirkt" },
+            { item: "Hreflang fyrir tungumál", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Innihald",
+          items: [
+            { item: "Lykilorðagreining (IS + EN)", spec: "200–500 orð" },
+            { item: "Samkeppnisrannsókn", spec: "Top 5" },
+            { item: "Innihaldsstefna", spec: "Innifalið", emphasis: true },
+            { item: "Internal linking", spec: "Innifalið", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// REPORTING PROMISE"
+      heading={`<span class="accent">Raungögn,</span> ekki vanity metrics.`}
+      body="Mánaðarleg skýrsla með raunverulegum tölum úr Search Console og Plausible/GA4 — ekki impressions á samfélagsmiðlum eða annað sem segir ekkert."
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "+428%", label: "Lífræn umferð" },
+          { num: "47", label: "Topp-3 lykilorð" },
+          { num: "100", label: "Lighthouse" },
+          { num: "+208%", label: "Conversion" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Ferli SEO-vinnu" right="Audit → Strategy → Execute → Measure" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Úttekt", time: "// Vika 1–3", desc: "Tæknileg úttekt, lykilorðagreining, samkeppnisrannsókn." },
+        { name: "Stefna", time: "// Vika 3–4", desc: "Innihaldsstefna, internal linking arkitektúr, intent mapping." },
+        { name: "Innleiðing", time: "// Vika 4+", desc: "Tæknilegar fix-anir, schema markup, innihaldsbygging." },
+        { name: "Mæling", time: "// Mánaðarlega", desc: "Mánaðarleg skýrsla. Quarterly review með ákvörðunum." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="SEO-verkefni okkar" right="02 of 08" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Heildarendurhönnun + tæknileg SEO-innleiðing. Lífræn umferð fjórfaldaðist á 12 mánuðum."
+        meta="2024 · 12 mán"
+      />
+      <RelatedCase
+        id="[ V/03 ]"
+        href="/verkefni/reykjavik-adventures/"
+        title="Reykjavík Adventures"
+        desc="Innihaldsstefna og þrítyngd SEO-bygging. 2.4M heimsóknir á ári, 47 lykilorð í topp 3."
+        meta="2023–2024"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjár leiðir til að vinna saman" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjár leiðir til að <span class="accent">vinna saman.</span>`}
+      intro="SEO er ekki einn hlutur — það fer eftir hvar þú stendur og hvert þú vilt. Hér eru þrjú leiðir sem viðskiptavinir okkar velja oftast."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="SEO Úttekt"
+        nameEn="Audit"
+        purpose={`Fyrir þá sem vilja <strong>vita stöðuna</strong> áður en þeir taka ákvarðanir.`}
+        meta={[
+          { label: "// TÍMI", value: "2–3 vikur" },
+          { label: "// AFURÐ", value: "Skýrsla", emphasis: true },
+        ]}
+        features={[
+          "Tæknileg úttekt á núverandi vef",
+          "Lykilorðagreining + samkeppnisrannsókn",
+          "Innihaldsúttekt",
+          "Forgangslisti af breytingum",
+          "30 mín kynningarfundur á niðurstöðum",
+        ]}
+        ctaHref="/samband/?service=seo-audit"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="SEO Innleiðing"
+        nameEn="Setup"
+        purpose={`Fyrir þá sem vilja <strong>laga grundvöllinn</strong> og setja upp stefnu sem virkar.`}
+        meta={[
+          { label: "// TÍMI", value: "2–3 mánuðir" },
+          { label: "// AFURÐ", value: "Stöðug síða", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/01 (úttekt + greining)",
+          "Tæknilegar fix-anir innleiddar",
+          "Innihaldsstefna fyrir 12+ mánuði",
+          "Schema markup á öllum síðum",
+          "3 mánaða mæling og endurmat",
+        ]}
+        ctaHref="/samband/?service=seo-setup"
+        featured
+        featuredBadge="// ALGENGAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="SEO Áskrift"
+        nameEn="Ongoing"
+        purpose={`Fyrir þá sem vilja <strong>vaxa stöðugt</strong> með reglulegri vinnu.`}
+        meta={[
+          { label: "// TÍMI", value: "6+ mán áskrift" },
+          { label: "// AFURÐ", value: "Vaxandi raðanir", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/02 sem grunnur",
+          "Mánaðarleg innihaldsbygging",
+          "Stöðug optimization",
+          "Mánaðarlegar skýrslur",
+          "Beint aðgengi við Haukur og Karl",
+        ]}
+        ctaHref="/samband/?service=seo-ongoing"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Allir samningar eru <span class="accent">verkefnamiðaðir</span>. Engar langtímaskuldbindingar — <span class="accent">ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="03 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Hvað tekur SEO langan tíma að virka?",
+          a: "<strong>Tæknilegt SEO virkar strax</strong> — aukinn hraði og bætt aðgengi sjást innan örfárra daga. <strong>Innihalds-SEO</strong> tekur 3–6 mánuði. Á samkeppnismörkum 6–12 mánuði.",
+        },
+        {
+          q: "Notið þið link-building?",
+          a: "Við byggjum á <strong>náttúrulegri tenglagerð</strong> — gott innihald sem aðrir vilja vísa á. <strong>Við kaupum ekki tengla</strong> og notum ekki PBN net.",
+        },
+        {
+          q: "Hver er mælikvarði á árangur?",
+          a: "Lífræn umferð, raðanir á priority lykilorðum, smellur úr Search Console, conversion rate, og endanlega — <strong>viðskiptavinir sem koma frá Google</strong>.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="seo" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í betri raðanir?"
+    headline={`Eigum við að <span class="accent">skoða</span> <span class="gold">stöðuna?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>

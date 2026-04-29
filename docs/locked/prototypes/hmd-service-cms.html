@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sérsniðin kerfi & Custom CMS · Frá grunni · HMD Reykjavík</title>
+<meta name="description" content="Sérsmíðuð CMS, innskráningarkerfi, admin svæði og e-verslun frá grunni. Engin WordPress-yfirburður, engar plugin-súpur. Tveir bræður byggja kerfi sem þú átt og skilur.">
+<meta name="keywords" content="sérsniðið CMS, vefumsjónarkerfi, sérsmíðuð kerfi, custom CMS, innskráningarkerfi, admin svæði, WordPress alternative, headless CMS Ísland">
+<link rel="canonical" href="https://hmd.is/thjonusta/cms/">
+
+<link rel="alternate" hreflang="is" href="https://hmd.is/thjonusta/cms/">
+<link rel="alternate" hreflang="en" href="https://hmd.is/en/services/cms/">
+<link rel="alternate" hreflang="x-default" href="https://hmd.is/thjonusta/cms/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sérsniðin kerfi · Custom CMS frá grunni · HMD">
+<meta property="og:description" content="Smíðuð frá grunni. Þú átt allt. Engin plugin-yfirburður.">
+<meta property="og:url" content="https://hmd.is/thjonusta/cms/">
+<meta property="og:image" content="https://hmd.is/og/cms.jpg">
+<meta property="og:locale" content="is_IS">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sérsniðin kerfi · HMD Reykjavík">
+<meta name="twitter:description" content="Custom CMS smíðað frá grunni. Þú átt allt.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://hmd.is/thjonusta/cms/#service",
+      "name": "Sérsniðin kerfi (Custom CMS)",
+      "alternateName": "Custom CMS Development",
+      "provider": { "@type": "ProfessionalService", "name": "HMD — Haukur Már Design", "url": "https://hmd.is" },
+      "areaServed": ["IS", "EU"],
+      "serviceType": "Custom Software Development",
+      "description": "Sérsmíðuð vefumsjónarkerfi, innskráningarkerfi og sérsniðin lausn frá grunni. Karl Jóhann hefur 16 ára reynslu í forritun og kerfishönnun."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Af hverju ekki bara WordPress?", "acceptedAnswer": { "@type": "Answer", "text": "WordPress er frábært fyrir lítil verkefni og bloggsíður. Það er minna gott fyrir verkefni sem krefjast hraða, öryggis, eða sértækra workflows. Sérsniðið kerfi þýðir engar plugin-uppfærslur sem brjóta hluti, engar öryggisholur úr 50+ pluginsum, og admin sem er hannað sérstaklega fyrir þína vinnu — ekki almenn." } },
+        { "@type": "Question", "name": "Hvað kostar sérsniðið CMS?", "acceptedAnswer": { "@type": "Answer", "text": "Custom kerfi byrja á verulega hærri upphæð en off-the-shelf lausnir vegna þess að við smíðum þetta frá grunni. En total cost of ownership yfir 5–10 ár er oftast lægri vegna þess að þú þarft ekki að borga fyrir plugin-hosting, plugin-uppfærslur, eða nýtt verkefni þegar plugin breyta API-um. Ekkert tilboð án samtals." } },
+        { "@type": "Question", "name": "Get ég flutt vefinn minn ef ég vilji?", "acceptedAnswer": { "@type": "Answer", "text": "Já. Þú átt allan kóðann, alla gagnasafnsdumps, og alla skjölun. Ef þú vilt ráða annan þróunaraðila einhvern tíma, getur sá tekið við. Engin lock-in. Þetta er einn af lykilástæðum þess að við smíðum custom — þú átt það." } },
+        { "@type": "Question", "name": "Hver gerir uppfærslur á kerfinu?", "acceptedAnswer": { "@type": "Answer", "text": "Það fer eftir hvað þarf. Innihald (texti, myndir, síður) gerir þú sjálf/ur í CMS-inu. Tæknilegar uppfærslur (security patches, dependency updates) gerum við gegn vefumsjónarsamningi — sjá þjónustu S/06 Vefumsjón." } },
+        { "@type": "Question", "name": "Hvað gerist ef HMD hættir?", "acceptedAnswer": { "@type": "Answer", "text": "Þetta er frábær spurning sem fáir spyrja. Vegna þess að þú átt allan kóðann og skjölunin er full, getur hver hvaða þróunaraðili tekið við án okkar. Við notum staðlaða tækni (Astro, JavaScript/TypeScript, PostgreSQL) — engin sértæk HMD-tækni. Tæknibók fylgir með við afhendingu." } },
+        { "@type": "Question", "name": "Hvernig er öryggismál tryggt?", "acceptedAnswer": { "@type": "Answer", "text": "Sérsniðin kerfi eru í eðli sínu öruggari en WordPress vegna þess að þau eru ekki algeng árásarmark. Við notum input validation, prepared statements, CSRF-vörn, rate limiting, 2FA fyrir admin, og daglega backup. GDPR-samræmi er innbyggt — ekki bætt við." } },
+        { "@type": "Question", "name": "Get ég bætt við fleiri notendum?", "acceptedAnswer": { "@type": "Answer", "text": "Já. Við byggjum permission-kerfi fyrir admin (admin, editor, author, viewer roles standardly, sérsniðin roles eftir þörfum). Þú getur bætt við notendum sjálf/ur og stillt aðgang. 2FA er sjálfvirkt." } },
+        { "@type": "Question", "name": "Er hægt að tengja við önnur kerfi (API)?", "acceptedAnswer": { "@type": "Answer", "text": "Já. Við byggjum API-tengingar reglulega — bókhaldskerfi (DK, Helo, Sage), CRM (HubSpot, Pipedrive), payment (Stripe, Borgun), email (Mailchimp, ConvertKit), analytics, og sérsniðin tengipunkta. Við skoðum hver þörfin er og byggjum réttu tenginguna." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HMD", "item": "https://hmd.is" },
+        { "@type": "ListItem", "position": 2, "name": "Þjónusta", "item": "https://hmd.is/thjonusta/" },
+        { "@type": "ListItem", "position": 3, "name": "Sérsniðin kerfi", "item": "https://hmd.is/thjonusta/cms/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hmd-navy: #030016;
+    --hmd-mint: #12DA86;
+    --hmd-gold: #FFCD27;
+    --hmd-cream: #FAFAF7;
+    --bg: #050010;
+    --bg-warm: #080018;
+    --bg-elevated: #0C0420;
+    --fg: var(--hmd-cream);
+    --fg-soft: rgba(250, 250, 247, 0.65);
+    --fg-mute: rgba(250, 250, 247, 0.4);
+    --rule: rgba(250, 250, 247, 0.12);
+    --rule-strong: rgba(250, 250, 247, 0.25);
+    --grid-line: rgba(250, 250, 247, 0.04);
+    --logo-fill: var(--hmd-cream);
+    --bad-color: #FF6B6B;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --bg: #F4F2EC; --bg-warm: #EDE9DD; --bg-elevated: #FAFAF7;
+      --fg: var(--hmd-navy); --fg-soft: rgba(3,0,22,0.7); --fg-mute: rgba(3,0,22,0.45);
+      --rule: rgba(3,0,22,0.15); --rule-strong: rgba(3,0,22,0.3);
+      --grid-line: rgba(3,0,22,0.04); --logo-fill: var(--hmd-navy);
+      --bad-color: #C53030;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F4F2EC; --bg-warm: #EDE9DD; --bg-elevated: #FAFAF7;
+    --fg: var(--hmd-navy); --fg-soft: rgba(3,0,22,0.7); --fg-mute: rgba(3,0,22,0.45);
+    --rule: rgba(3,0,22,0.15); --rule-strong: rgba(3,0,22,0.3);
+    --grid-line: rgba(3,0,22,0.04); --logo-fill: var(--hmd-navy);
+    --bad-color: #C53030;
+  }
+  :root[data-theme="dark"] {
+    --bg: #050010; --bg-warm: #080018; --bg-elevated: #0C0420;
+    --fg: var(--hmd-cream); --fg-soft: rgba(250,250,247,0.65); --fg-mute: rgba(250,250,247,0.4);
+    --rule: rgba(250,250,247,0.12); --rule-strong: rgba(250,250,247,0.25);
+    --grid-line: rgba(250,250,247,0.04); --logo-fill: var(--hmd-cream);
+    --bad-color: #FF6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: 'Manrope', system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px); background-size: calc((100vw - 96px) / 12) 100%; background-position: 48px 0; z-index: 1; }
+  ::selection { background: var(--hmd-mint); color: var(--hmd-navy); }
+  a { color: inherit; }
+
+  /* NAV */
+  nav.main-nav { position: fixed; top: 0; left: 0; right: 0; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); font-family: 'JetBrains Mono', monospace; }
+  .logo-mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .logo-svg { height: 28px; width: 28px; flex-shrink: 0; }
+  .logo-svg .letter { fill: var(--logo-fill); }
+  .logo-meta { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-mute); line-height: 1.3; }
+  .logo-meta strong { color: var(--fg); font-weight: 600; display: block; }
+  .nav-center { display: flex; gap: 28px; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
+  .nav-center a { text-decoration: none; color: var(--fg); padding: 4px 0; transition: color 0.2s; }
+  .nav-center a:hover, .nav-center a.current { color: var(--hmd-mint); }
+  .nav-right { display: flex; gap: 14px; align-items: center; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .live-indicator { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-soft); }
+  .live-dot { width: 6px; height: 6px; background: var(--hmd-mint); border-radius: 50%; animation: pulse 2s ease infinite; box-shadow: 0 0 10px var(--hmd-mint); }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  .lang-pill, .theme-toggle { border: 1px solid var(--rule-strong); padding: 5px 10px; border-radius: 2px; cursor: pointer; background: transparent; color: inherit; font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; transition: border-color 0.2s, color 0.2s; }
+  .lang-pill:hover, .theme-toggle:hover { border-color: var(--hmd-mint); color: var(--hmd-mint); }
+  .lang-pill .active { color: var(--hmd-mint); font-weight: 600; }
+
+  /* BREADCRUMB */
+  .breadcrumb { padding: 100px 48px 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-mute); position: relative; z-index: 2; }
+  .breadcrumb a { color: var(--fg-mute); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--hmd-mint); }
+  .breadcrumb .sep { margin: 0 10px; color: var(--rule-strong); }
+  .breadcrumb .current { color: var(--hmd-mint); }
+
+  section { position: relative; z-index: 2; padding: 0 48px; }
+
+  /* HERO */
+  .service-hero { padding-top: 40px; padding-bottom: 80px; }
+  .service-spec { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 80px; }
+  .spec-item { display: flex; flex-direction: column; gap: 6px; }
+  .spec-label { color: var(--hmd-mint); }
+  .spec-value { font-family: 'Archivo', sans-serif; font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--fg); }
+
+  .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-bottom: 80px; }
+  .hero-headline { grid-column: 1 / 9; }
+  .hero-bracket { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .hero-bracket::before { content: ''; width: 16px; height: 1px; background: var(--hmd-mint); }
+  .service-h1 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(56px, 9vw, 156px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; }
+  .service-h1 .accent { color: var(--hmd-mint); }
+  .service-h1 .gold { color: var(--hmd-gold); }
+  .service-h1 .en { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.13em; font-weight: 400; letter-spacing: 0.1em; color: var(--fg-soft); margin-top: 0.5em; text-transform: uppercase; }
+  .service-h1 .en::before { content: '// '; color: var(--hmd-mint); }
+  .hero-side { grid-column: 10 / 13; border-left: 1px solid var(--rule-strong); padding-left: 24px; }
+  .side-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .side-content { font-size: 14px; line-height: 1.6; color: var(--fg-soft); margin-bottom: 24px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--hmd-mint); color: var(--hmd-navy); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; border-radius: 2px; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); border: 1px solid var(--hmd-mint); }
+  .btn:hover { background: var(--hmd-cream); border-color: var(--hmd-cream); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--hmd-mint); }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--rule-strong); }
+  .btn-ghost:hover { background: transparent; border-color: var(--hmd-mint); color: var(--hmd-mint); box-shadow: 4px 4px 0 var(--hmd-mint); }
+
+  .lede { grid-column: 1 / 9; font-family: 'Archivo Narrow', sans-serif; font-weight: 400; font-size: clamp(24px, 3vw, 36px); line-height: 1.3; letter-spacing: -0.015em; color: var(--fg); margin-top: 48px; }
+  .lede .accent { color: var(--hmd-mint); }
+  .lede .gold { color: var(--hmd-gold); }
+
+  /* SECTION */
+  .case-section { padding-bottom: 120px; padding-top: 60px; }
+  .section-spec-strip { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; align-items: center; margin-bottom: 60px; }
+  .section-spec-strip .num { color: var(--hmd-mint); }
+  .section-spec-strip .center { text-align: center; color: var(--fg-soft); }
+  .section-spec-strip .right { text-align: right; color: var(--fg-soft); }
+  .section-h2 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(40px, 5.5vw, 80px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 48px; }
+  .section-h2 .accent { color: var(--hmd-mint); }
+  .section-h2 .gold { color: var(--hmd-gold); }
+  .section-intro { font-family: 'Archivo Narrow', sans-serif; font-weight: 400; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -0.01em; color: var(--fg); max-width: 900px; margin-bottom: 64px; }
+  .section-intro .accent { color: var(--hmd-mint); }
+
+  /* MYTH vs REALITY (replaces comparison block) */
+  .myth-list { margin-top: 60px; border-top: 1px solid var(--rule-strong); }
+  .myth-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .myth-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--hmd-mint);
+  }
+  .myth-claim {
+    position: relative;
+    padding-left: 28px;
+  }
+  .myth-claim::before {
+    content: '✕';
+    position: absolute; left: 0; top: 0;
+    color: var(--bad-color);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .myth-claim .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--bad-color); margin-bottom: 8px;
+  }
+  .myth-claim .text {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg-soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule-strong);
+    line-height: 1.4;
+  }
+
+  .reality-claim {
+    position: relative;
+    padding-left: 28px;
+  }
+  .reality-claim::before {
+    content: '✓';
+    position: absolute; left: 0; top: 0;
+    color: var(--hmd-mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .reality-claim .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--hmd-mint); margin-bottom: 8px;
+  }
+  .reality-claim .text {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg);
+    line-height: 1.4;
+  }
+  .reality-claim .detail {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+
+  /* DEEP CONTENT */
+  .deep-content { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+  .deep-aside { border-top: 2px solid var(--hmd-mint); padding-top: 24px; position: sticky; top: 100px; }
+  .deep-aside .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .deep-aside .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--fg-soft); line-height: 1.7; }
+  .deep-aside .meta-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .deep-aside .meta-item:last-child { border-bottom: none; }
+  .deep-aside .meta-item .v { color: var(--fg); font-weight: 600; }
+  .deep-body p { font-size: 17px; line-height: 1.7; margin-bottom: 24px; max-width: 720px; }
+  .deep-body p strong { color: var(--fg); font-weight: 600; }
+  .deep-body p .accent { color: var(--hmd-mint); }
+  .deep-body h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em; text-transform: uppercase; margin: 48px 0 16px; }
+  .deep-body h3 .accent { color: var(--hmd-mint); }
+  .deep-body h3:first-child { margin-top: 0; }
+
+  .three-layers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+  .layer-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .layer-card .layer-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    color: var(--hmd-mint); margin-bottom: 12px;
+  }
+  .layer-card .layer-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .layer-card .layer-desc {
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .checklist-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+  .check-block { border-top: 1px solid var(--rule-strong); padding-top: 24px; }
+  .check-category { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 20px; }
+  .check-list { list-style: none; }
+  .check-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .item { font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+  .check-list .spec { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); text-align: right; flex-shrink: 0; }
+  .check-list .spec.mint { color: var(--hmd-mint); }
+
+  /* PROMISE BLOCK — ADAPTED FOR SEO */
+  .promise-block { margin-top: 60px; padding: 48px; background: var(--bg-warm); border: 1px solid var(--rule-strong); border-radius: 6px; display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: center; }
+  .promise-content .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .promise-content h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 16px; }
+  .promise-content h3 .accent { color: var(--hmd-mint); }
+  .promise-content p { font-size: 16px; line-height: 1.6; color: var(--fg-soft); }
+
+  .report-preview {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .promise-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .score-tile {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .score-tile:hover { border-color: var(--hmd-mint); }
+  .score-tile .num {
+    display: block;
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--hmd-mint);
+    margin-bottom: 6px;
+  }
+  .score-tile .lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+  .report-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; letter-spacing: 0.05em; border-bottom: 1px solid var(--rule); color: var(--fg-soft); }
+  .report-line:last-child { border-bottom: none; }
+  .report-line .key { color: var(--fg-mute); }
+  .report-line .val { color: var(--fg); font-weight: 600; }
+  .report-line .val.up { color: var(--hmd-mint); }
+  .report-line.header { color: var(--hmd-mint); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--hmd-mint); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.15em; }
+
+  /* MINI PROCESS */
+  .mini-process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; }
+  .step { border-top: 2px solid var(--hmd-mint); padding-top: 24px; }
+  .step-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 12px; }
+  .step-name { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 12px; }
+  .step-desc { font-size: 14px; color: var(--fg-soft); line-height: 1.55; }
+
+  /* RELATED WORK */
+  .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+  .related-case { text-decoration: none; color: inherit; cursor: pointer; display: block; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .related-case:hover { transform: translateY(-6px); }
+  .related-thumb { aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--rule); transition: border-color 0.3s, box-shadow 0.3s; position: relative; }
+  .related-case:hover .related-thumb { border-color: var(--hmd-mint); box-shadow: 6px 6px 0 var(--hmd-mint); }
+
+  .related-thumb-fintech {
+    background: linear-gradient(135deg, #0a0a25 0%, #030016 100%);
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    color: var(--hmd-cream); position: relative; overflow: hidden;
+  }
+  .related-thumb-fintech::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(18,218,134,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,218,134,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .related-thumb-fintech > * { position: relative; }
+  .related-thumb-fintech .top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); }
+  .related-thumb-fintech .top .ticker { color: var(--hmd-mint); }
+  .related-thumb-fintech .big-num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; }
+  .related-thumb-fintech .big-num .pct { color: var(--hmd-mint); font-style: italic; }
+  .related-thumb-fintech .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); }
+
+  .related-thumb-tourism {
+    background: linear-gradient(180deg, #050010 0%, #0a0a25 100%);
+    color: var(--hmd-cream);
+    padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .related-thumb-tourism .badge {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--hmd-mint);
+    border: 1px solid var(--hmd-mint);
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .related-thumb-tourism .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .related-thumb-tourism .stat-cell { border-top: 1px solid rgba(250,250,247,0.25); padding-top: 12px; }
+  .related-thumb-tourism .stat-cell .num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+  .related-thumb-tourism .stat-cell .num .mint { color: var(--hmd-mint); }
+  .related-thumb-tourism .stat-cell .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); margin-top: 6px; }
+
+  .related-meta { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 8px; }
+  .related-meta .id { color: var(--hmd-mint); }
+  .related-title { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .related-desc { font-size: 14px; color: var(--fg-soft); }
+
+  /* ENGAGEMENT TYPES (replaces pricing tiers) */
+  .engagements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .engagement {
+    border: 1px solid var(--rule-strong);
+    padding: 36px 32px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    background: var(--bg-warm);
+  }
+  .engagement:hover {
+    border-color: var(--hmd-mint);
+    transform: translateY(-4px);
+  }
+  .engagement.featured {
+    border-color: var(--hmd-mint);
+    background: linear-gradient(180deg, rgba(18,218,134,0.06) 0%, var(--bg-warm) 100%);
+  }
+  .engagement.featured::before {
+    content: '// ALGENGAST';
+    position: absolute; top: -10px; left: 24px;
+    background: var(--hmd-mint); color: var(--hmd-navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em;
+    padding: 4px 10px; border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .engagement-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 12px;
+  }
+
+  .engagement-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1; letter-spacing: -0.02em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .engagement-name .en {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.3em;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--fg-soft);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .engagement-purpose {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--fg);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .engagement-purpose strong { color: var(--hmd-mint); font-weight: 600; }
+
+  .engagement-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .engagement-meta .label { color: var(--fg-mute); margin-bottom: 4px; display: block; }
+  .engagement-meta .v {
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    color: var(--fg);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .engagement-meta .v.mint { color: var(--hmd-mint); }
+
+  .engagement-features {
+    list-style: none; flex: 1;
+    margin-bottom: 28px;
+  }
+  .engagement-features li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--fg-soft);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .engagement-features li::before {
+    content: '→';
+    color: var(--hmd-mint);
+    flex-shrink: 0;
+  }
+
+  .engagement-cta {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .quote-note {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .quote-note .accent { color: var(--hmd-mint); font-weight: 600; }
+
+  /* FAQ */
+  .faq-list { margin-top: 40px; border-top: 1px solid var(--rule-strong); }
+  details.faq-item { border-bottom: 1px solid var(--rule); padding: 24px 0; cursor: pointer; }
+  details.faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; transition: color 0.2s; }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::marker { display: none; }
+  details.faq-item summary:hover .faq-q { color: var(--hmd-mint); }
+  details.faq-item[open] .faq-q { color: var(--hmd-mint); }
+  .faq-q { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg); transition: color 0.2s; flex: 1; }
+  .faq-toggle { flex-shrink: 0; width: 32px; height: 32px; border: 1px solid var(--rule-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; transition: all 0.2s; color: var(--hmd-mint); }
+  details.faq-item[open] .faq-toggle { background: var(--hmd-mint); color: var(--hmd-navy); border-color: var(--hmd-mint); transform: rotate(45deg); }
+  .faq-a { margin-top: 16px; padding-right: 56px; font-size: 16px; line-height: 1.6; color: var(--fg-soft); max-width: 800px; }
+  .faq-a strong { color: var(--fg); font-weight: 600; }
+  .faq-a a { color: var(--hmd-mint); }
+
+  /* OTHER SERVICES */
+  .other-services-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 48px; }
+  .other-service { text-decoration: none; color: inherit; padding: 24px 16px; border: 1px solid var(--rule); border-radius: 4px; transition: all 0.3s; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .other-service:hover { border-color: var(--hmd-mint); transform: translateY(-4px); }
+  .other-service .id { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--hmd-mint); }
+  .other-service .name { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; line-height: 1.2; }
+  .other-service .en { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); }
+
+  /* FINAL CTA */
+  .final-cta { padding: 140px 48px; text-align: center; background: var(--hmd-navy); color: var(--hmd-cream); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); position: relative; overflow: hidden; }
+  .final-cta::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(18,218,134,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(18,218,134,0.04) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+  .final-cta-inner { position: relative; z-index: 2; }
+  .final-cta .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 12px; }
+  .final-cta .eyebrow::before, .final-cta .eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--hmd-mint); }
+  .final-cta h2 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(48px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 24px; }
+  .final-cta h2 .accent { color: var(--hmd-mint); }
+  .final-cta h2 .gold { color: var(--hmd-gold); }
+  .final-cta .sub { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.6); margin-bottom: 48px; }
+  .final-cta .btn-ghost { color: var(--hmd-cream); border-color: rgba(250,250,247,0.3); }
+  .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { padding: 60px 48px 32px; background: var(--bg); border-top: 1px solid var(--rule); font-family: 'JetBrains Mono', monospace; position: relative; z-index: 2; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+  .footer-brand .logo-svg { height: 40px; width: 40px; }
+  .footer-brand .name { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-transform: uppercase; margin: 16px 0 4px; color: var(--fg); }
+  .footer-brand .name span { color: var(--hmd-mint); }
+  .footer-brand .tagline { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-soft); line-height: 1.6; max-width: 280px; }
+  .footer-col h4 { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--hmd-mint); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a { color: var(--fg-soft); text-decoration: none; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--hmd-mint); }
+  .footer-meta { border-top: 1px solid var(--rule); padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-mute); }
+  .footer-meta .center { text-align: center; }
+  .footer-meta .right { text-align: right; }
+  .footer-meta .accent { color: var(--hmd-mint); }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.2,0.8,0.2,1), transform 0.9s cubic-bezier(0.2,0.8,0.2,1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    body::before { display: none; }
+    nav.main-nav { padding: 14px 20px; }
+    .logo-meta, .nav-center { display: none; }
+    .nav-right { gap: 8px; }
+    .live-indicator span:not(.live-dot) { display: none; }
+    section, .breadcrumb { padding-left: 20px; padding-right: 20px; }
+    .service-spec { grid-template-columns: 1fr 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-headline, .hero-side, .lede { grid-column: 1; }
+    .hero-side { border-left: none; padding-left: 0; padding-top: 24px; border-top: 1px solid var(--rule-strong); margin-top: 32px; }
+    .myth-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .myth-id { font-size: 10px; }
+    .deep-content { grid-template-columns: 1fr; gap: 32px; }
+    .deep-aside { position: relative; top: 0; }
+    .three-layers { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+    .promise-block { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
+    .mini-process { grid-template-columns: 1fr 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+    .engagements-grid { grid-template-columns: 1fr; }
+    .other-services-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / 3; }
+    .footer-meta { grid-template-columns: 1fr; }
+    .footer-meta .center, .footer-meta .right { text-align: left; }
+    .faq-q { font-size: 18px; }
+    .faq-a { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="hmd-logo" viewBox="0 0 100 100">
+      <path class="letter" d="M19 31H13V59H19V48H28V59H34V31H28V42H19V31Z"/>
+      <path class="letter" d="M64 59V31H75C82.72 31 88 37.08 88 45C88 52.92 82.72 59 75 59H64ZM70 37H75C79.4 37 82.5 40.2 82.5 45C82.5 49.8 79.4 53 75 53H70V37Z"/>
+      <path class="letter" d="M35 31H41L48 42.5V53.5L41 42V59H35V31Z"/>
+      <path class="letter" d="M63 31H57L50 42.5V53.5L57 42V59H63V31Z"/>
+      <path d="M42.5 47.5L48.5 57L49 35L49.5 57L55.5 47.5V61H42.5V47.5Z" fill="#FFCD27"/>
+      <path d="M52 31C52 32.66 50.66 34 49 34C47.34 34 46 32.66 46 31C46 29.34 47.34 28 49 28C50.66 28 52 29.34 52 31Z" fill="#12DA86"/>
+      <rect x="21" y="63" width="56" height="1.5" fill="#12DA86"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="/" class="logo-mark">
+    <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+    <span class="logo-meta"><strong>HMD</strong>Haukur Már Design</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="/verkefni/">Verkefni</a></li>
+    <li><a href="/thjonusta/" class="current">Þjónusta</a></li>
+    <li><a href="/ferli/">Ferli</a></li>
+    <li><a href="/stofa/">Stofa</a></li>
+    <li><a href="/samband/">Samband</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="live-indicator">
+      <span class="live-dot"></span>
+      <span>Tökum við verkefnum</span>
+    </span>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Skipta um þema">
+      <span id="theme-icon">◐</span>
+    </button>
+    <button class="lang-pill"><span class="active">IS</span> / EN</button>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">HMD</a>
+  <span class="sep">/</span>
+  <a href="/thjonusta/">Þjónusta</a>
+  <span class="sep">/</span>
+  <span class="current">Sérsniðin kerfi</span>
+</div>
+
+<!-- HERO -->
+<section class="service-hero">
+  <div class="service-spec">
+    <div class="spec-item">
+      <span class="spec-label">// SERVICE ID</span>
+      <span class="spec-value">S/04 — Systems</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// CATEGORY</span>
+      <span class="spec-value">Engineering + Architecture</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// LEAD</span>
+      <span class="spec-value">Karl Jóhann · 16 ár</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// BUILT WITH</span>
+      <span class="spec-value">Astro · Custom · Cloudflare</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// TYPICAL TIMELINE</span>
+      <span class="spec-value" style="color: var(--hmd-mint);">8–24 vikur</span>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-headline">
+      <div class="hero-bracket">Þjónusta 04 — Systems</div>
+      <h1 class="service-h1">
+        Sérsniðin<br>kerfi.
+        <span class="en">Custom CMS &amp; admin systems</span>
+      </h1>
+    </div>
+    <div class="hero-side">
+      <div class="side-label">// Brief</div>
+      <div class="side-content">
+        Sérsmíðuð CMS, innskráningarkerfi, admin svæði og e-verslun frá grunni. Engin plugin-yfirburður. Þú átt allt og skilur það — engin lock-in.
+      </div>
+      <a href="#engagements" class="btn">Skoða þjónustu →</a>
+    </div>
+  </div>
+
+  <p class="lede">
+    Smíðað <span class="accent">frá grunni.</span> Þú átt það. Engin <span class="gold">plugin-súpa.</span>
+  </p>
+</section>
+
+<!-- 01 — THE PROBLEM -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 01</span> The problem</span>
+    <span class="center">Hvers vegna WordPress brotnar</span>
+    <span class="right">Hreinskilið</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Hvers vegna <span class="accent">WordPress</span> brotnar.</h2>
+
+  <p class="section-intro reveal">
+    WordPress er frábært tól fyrir suma hluti — bloggsíður, einföld portfolio, lítil verkefni. En þegar fyrirtæki vex, byrjar WordPress að brotna á fyrirsjáanlegan hátt. Hér eru fjögur mistök sem flestir gera.
+  </p>
+
+  <div class="myth-list">
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/01 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Plugin-arkitektúr er flexibility. Bara setja inn pluginsa fyrir allt."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Plugin chaos er flest dýra ástand sem hægt er að vera í.</div>
+        <div class="detail">30 pluginsar = 30 mismunandi þróunaraðilar með mismunandi gæðakröfur, mismunandi öryggismenningu, og mismunandi update-hraða. Þegar einn brotnar, brotnast oft allt. Þegar einn er hakkaður, eruð þið allir hakkaðir.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/02 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Cache-plugin lagar hraða-vandamálin."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Cache er band-aid á byggingargalla. WordPress er hægt að hönnun.</div>
+        <div class="detail">Hver síða í WordPress er smíðuð á flugi með PHP-keyrslum og MySQL-fyrirspurnum. Cache fer um þetta — en bara þangað til þú þarft kröfuhandling, login, eða dynamic content. Static-first arkitektúr (Astro) er <strong>í eðli sínu</strong> hraðari, ekki bara cache-aður hraðari.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/03 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Þú átt vefinn þinn — bara taka WordPress með þér."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Þú átt innihaldið, ekki kerfið. Það er munur.</div>
+        <div class="detail">Innihald þitt er læst inn í WordPress-format. Plugins eru bundin við WordPress-version. Theme er bundin við theme-framework. Að flytja út úr WordPress er <strong>verulegt verkefni</strong>. Sérsniðið kerfi sem við byggjum er staðlað kóði sem hver þróunaraðili getur lesið.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/04 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Sérsniðið CMS er of dýrt og óþarflega flókið."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Total cost of ownership er oftast lægri yfir 5–10 ár.</div>
+        <div class="detail">WordPress kostnaður byggist upp: hosting, plugins, updates sem brjóta hluti, security audits, þróunaraðilar sem laga plugin-vandamál. Sérsniðið kerfi þarfnast einnar smíðis og minimum-viðhalds. Reiknaðu yfir 7 ár — sérsniðið er oftast jafn-eða-ódýrara.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — APPROACH -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 02</span> Approach</span>
+    <span class="center">Þrjú lög af kerfi</span>
+    <span class="right">Static · Custom · Owned</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Þrjú lög af <span class="accent">arkitektúr.</span></h2>
+
+  <p class="section-intro reveal">
+    Sterkt kerfi byggir á þremur lögum sem vinna saman. Annað lagið án hins fyrsta er hægt. Þriðja lagið án hins fyrsta og annars er hættulegt.
+  </p>
+
+  <div class="three-layers">
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 01</div>
+      <div class="layer-name">Static-first</div>
+      <div class="layer-desc">Astro framework. Engin PHP-keyrsla á hverri síðu. Fyrirfram smíðað HTML sem afhendist á undir 100ms.</div>
+    </div>
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 02</div>
+      <div class="layer-name">Custom admin</div>
+      <div class="layer-desc">Sérsmíðað fyrir þína vinnu. Engin almenn admin-svæði sem 80% er ónotað. Bara það sem þú þarft.</div>
+    </div>
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 03</div>
+      <div class="layer-name">Owned codebase</div>
+      <div class="layer-desc">Allur kóði þinn. Stöðluð tækni. Tæknibók fylgir með. Ef HMD hverfur, getur hver tekið við.</div>
+    </div>
+  </div>
+
+  <div class="deep-content">
+    <aside class="deep-aside reveal">
+      <div class="label">// Tech stack</div>
+      <div class="meta">
+        <div class="meta-item"><span>Frontend</span><span class="v">Astro 4</span></div>
+        <div class="meta-item"><span>Admin</span><span class="v">React / SolidJS</span></div>
+        <div class="meta-item"><span>Database</span><span class="v">PostgreSQL</span></div>
+        <div class="meta-item"><span>Auth</span><span class="v">Lucia / 2FA</span></div>
+        <div class="meta-item"><span>Hosting</span><span class="v">Cloudflare</span></div>
+        <div class="meta-item"><span>API style</span><span class="v">REST / tRPC</span></div>
+        <div class="meta-item"><span>CI/CD</span><span class="v">GitHub Actions</span></div>
+        <div class="meta-item"><span>Monitoring</span><span class="v">Sentry</span></div>
+      </div>
+    </aside>
+
+    <div class="deep-body reveal">
+      <h3>Static-first <span class="accent">arkitektúr.</span></h3>
+      <p>
+        Við byggjum á Astro, sem framleiðir <strong>fyrirfram smíðað HTML</strong> — engar PHP-keyrslur, engar gagnasafnsfyrirspurnir á hverri page-load. Þetta þýðir að vefurinn afhendist á undir 100ms hvar sem er í heiminum, óháð því hversu marga viðskiptavini þú hefur eða hversu flókinn vefurinn er.
+      </p>
+      <p>
+        Dynamic content (login, kommentir, persónustillingar) lifir í admin-laginu og er meðhöndlað sérstaklega. Þetta er gagngert öðruvísi en WordPress þar sem hver smáhlut er dynamic — og því hægt.
+      </p>
+
+      <h3>Custom admin, <span class="accent">ekki almennt.</span></h3>
+      <p>
+        Karl hefur skrifað okkar eigið CMS yfir 12 ára feril, sem hefur þróast í gegnum dozens af verkefnum. <strong>Það er ekki Wix, ekki Webflow, ekki WordPress.</strong> Það er léttvægur admin-grunnur sem við aðlögum að þínu verkefni.
+      </p>
+      <p>
+        Þetta þýðir: ef þú þarft booking-kerfi, byggjum við booking-modul. Ef þú þarft e-verslun með íslenskum greiðslumiðlum (Borgun, SaltPay), byggjum við það. Ef þú þarft membership-kerfi með RBAC, byggjum við það. Þú færð <strong>nákvæmlega það sem þú þarft</strong> — ekki almenn admin-svæði þar sem 80% er ónotað.
+      </p>
+
+      <h3>Þú átt það — <span class="accent">no lock-in.</span></h3>
+      <p>
+        Þetta er kannski mikilvægasti hluti. <strong>Allur kóði er þinn</strong>. Allir database-dumps eru þínir. Tæknibókin er þín. Ef þú vilt einhvern tíma flytja yfir til annars þróunaraðila, geturðu það — engin breyting í kerfinu, engin "sérstaka HMD-tækni".
+      </p>
+      <p>
+        Við notum staðlaða tækni: TypeScript, PostgreSQL, REST API. Hver kunnandi þróunaraðili getur lesið kóðann. Þetta er gagngert öðruvísi en proprietary platforms (Webflow, Squarespace, Shopify) þar sem þú leigir aðganginn að innihaldinu þínu.
+      </p>
+
+      <h3>Öryggi <span class="accent">í gegnum einfaldleika.</span></h3>
+      <p>
+        Sérsniðin kerfi eru <strong>í eðli sínu öruggari</strong> en WordPress vegna þess að þau eru ekki vinsæl árásarmark. WordPress er notað af 40%+ af vefsíðum heimsins og er því stöðugt skoðað eftir veikleikum.
+      </p>
+      <p>
+        Við notum: input validation, prepared statements, CSRF-vörn, rate limiting, 2FA fyrir admin (sjálfgefið), encrypted at rest, daglegan backup, og audit logging. <strong>GDPR-samræmi er innbyggt</strong> — ekki bætt við seinna.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — INCLUDED -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 03</span> Included</span>
+    <span class="center">Hvað er innifalið</span>
+    <span class="right">Eftir engagement type</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Hvað er <span class="accent">innifalið.</span></h2>
+
+  <p class="section-intro reveal">
+    Innihald þjónustunnar fer eftir hvaða <a href="#engagements" style="color: var(--hmd-mint);">þjónustuformi</a> þú velur. Hér er það sem fylgir með í Custom CMS Build pakka.
+  </p>
+
+  <div class="checklist-grid">
+    <div class="check-block reveal">
+      <div class="check-category">// Architecture</div>
+      <ul class="check-list">
+        <li><span class="item">Architectural review &amp; planning</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Database schema design</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">API arkitektúr</span><span class="spec">REST eða tRPC</span></li>
+        <li><span class="item">Hosting setup</span><span class="spec">Cloudflare</span></li>
+        <li><span class="item">CI/CD pipeline</span><span class="spec mint">GitHub Actions</span></li>
+        <li><span class="item">Monitoring &amp; alerts</span><span class="spec">Sentry</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// CMS / Admin</div>
+      <ul class="check-list">
+        <li><span class="item">Custom admin interface</span><span class="spec mint">Sérsmíðað</span></li>
+        <li><span class="item">Content types &amp; fields</span><span class="spec">Eftir þörfum</span></li>
+        <li><span class="item">Media library</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Workflows (draft → review → publish)</span><span class="spec">Eftir þörfum</span></li>
+        <li><span class="item">Multi-user roles &amp; permissions</span><span class="spec mint">RBAC</span></li>
+        <li><span class="item">Audit log</span><span class="spec mint">Innifalið</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// Security &amp; auth</div>
+      <ul class="check-list">
+        <li><span class="item">Authentication system</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">2FA</span><span class="spec mint">Sjálfgefið</span></li>
+        <li><span class="item">CSRF, rate limiting, input validation</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Daglegir backups</span><span class="spec mint">Sjálfvirkt</span></li>
+        <li><span class="item">GDPR compliance</span><span class="spec mint">Innbyggt</span></li>
+        <li><span class="item">SSL / TLS 1.3</span><span class="spec mint">Sjálfgefið</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// Documentation &amp; ownership</div>
+      <ul class="check-list">
+        <li><span class="item">Tæknibók (architecture, deployment)</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Notendahandbók (admin guide)</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Þjálfun (3 klst session)</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">GitHub repo aðgangur</span><span class="spec mint">Þú átt</span></li>
+        <li><span class="item">Database dumps</span><span class="spec">Mánaðarlega</span></li>
+        <li><span class="item">90 daga support</span><span class="spec mint">Innifalið</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="promise-block reveal">
+    <div class="promise-content">
+      <div class="label">// PERFORMANCE PROMISE</div>
+      <h3><span class="accent">Lighthouse 100</span> — eða við lögum það.</h3>
+      <p>
+        Sérsniðin kerfi okkar eiga að ná Lighthouse 100/100/100/100 á allri síðunni. Ef þú færð undir 95 á einhverri af fjórum kategóríum við launch, lögum við það án viðbótarkostnaðar þangað til það er 95+. Þetta er einföld afleiðing static-first arkitektúrs — það er erfitt að ná þessu með WordPress, en varla forðanlegt með Astro.
+      </p>
+    </div>
+    <div class="promise-scores">
+      <div class="score-tile">
+        <span class="num">100</span>
+        <span class="lbl">Performance</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">100</span>
+        <span class="lbl">Accessibility</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">100</span>
+        <span class="lbl">Best Practices</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">100</span>
+        <span class="lbl">SEO</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — PROCESS -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 04</span> Process</span>
+    <span class="center">Ferli kerfa-vinnu</span>
+    <span class="right">Architect → Build → Test → Ship</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Ferlið í <span class="accent">stuttu</span> máli.</h2>
+
+  <div class="mini-process">
+    <div class="step reveal">
+      <div class="step-num">// Step 01</div>
+      <div class="step-name">Architecture</div>
+      <div class="step-time">// Vika 1–2</div>
+      <div class="step-desc">Tæknilegt requirement gathering, database schema, API arkitektúr, integration mapping. Tæknibók skrifuð á þessu skrefi.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 02</div>
+      <div class="step-name">Build</div>
+      <div class="step-time">// Vika 2–12</div>
+      <div class="step-desc">Backend, database, admin interface og frontend smíðað parallel. Karl forritar, Haukur hannar admin UX. Þú færð staging URL frá viku 4.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 03</div>
+      <div class="step-name">Test &amp; harden</div>
+      <div class="step-time">// Vika 12–14</div>
+      <div class="step-desc">Security audit, load testing, GDPR check, integration tests. Þú prófar admin interface og staðfestir workflows.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 04</div>
+      <div class="step-name">Launch &amp; train</div>
+      <div class="step-time">// Vika 14–16</div>
+      <div class="step-desc">Migration á gögnum, deploy til production, þjálfun (3 klst), tæknibók og notendahandbók afhent. 90 daga support hefst.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — RELATED WORK -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 05</span> Related work</span>
+    <span class="center">Custom CMS verkefni</span>
+    <span class="right">02 of 04 displayed</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Verkefni á <span class="accent">þessari</span> þjónustu.</h2>
+
+  <div class="related-grid">
+    <a href="/verkefni/nordurljos-capital/" class="related-case reveal">
+      <div class="related-thumb related-thumb-fintech">
+        <div class="top">
+          <span>NORD-2024 / FINTECH</span>
+          <span class="ticker">// CUSTOM CMS</span>
+        </div>
+        <div>
+          <div class="big-num"><span class="pct">142</span></div>
+          <div class="lbl">Editor users · 8 roles</div>
+        </div>
+      </div>
+      <div class="related-meta">
+        <span class="id">[ V/01 ]</span>
+        <span>2024 · Custom CMS</span>
+      </div>
+      <div class="related-title">Norðurljós Capital</div>
+      <div class="related-desc">Sérsmíðað CMS fyrir fintech með 142 ritstjórum, 8 hlutverkum, og audit log. PostgreSQL + Astro + custom admin.</div>
+    </a>
+
+    <a href="/verkefni/reykjavik-adventures/" class="related-case reveal">
+      <div class="related-thumb related-thumb-tourism">
+        <div>
+          <div class="badge">// LIVE</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <div class="num"><span class="mint">3</span></div>
+            <div class="lbl">Tungumál</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num">API</div>
+            <div class="lbl">Booking integration</div>
+          </div>
+        </div>
+      </div>
+      <div class="related-meta">
+        <span class="id">[ V/03 ]</span>
+        <span>2023–2024</span>
+      </div>
+      <div class="related-title">Reykjavík Adventures</div>
+      <div class="related-desc">Sérsmíðað booking-kerfi, þrítyngd CMS, payment integration með íslenskum greiðslumiðlum.</div>
+    </a>
+  </div>
+</section>
+
+<!-- 06 — ENGAGEMENT TYPES -->
+<section id="engagements" class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 06</span> Engagement types</span>
+    <span class="center">Þrjár leiðir til að vinna saman</span>
+    <span class="right">Velja eftir umfangi</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Þrjár leiðir til að <span class="accent">vinna saman.</span></h2>
+
+  <p class="section-intro reveal">
+    Sérsniðin kerfi eru ekki öll eins. Sumir þurfa bara úttekt á núverandi kerfi, aðrir þurfa fullt nýtt CMS, og enn aðrir þurfa langtíma þróunarsamband.
+  </p>
+
+  <div class="engagements-grid">
+    <div class="engagement reveal">
+      <div class="engagement-id">[ E/01 ]</div>
+      <div class="engagement-name">Architecture<br>Review<span class="en">// Audit</span></div>
+      <div class="engagement-purpose">Fyrir þá sem vilja <strong>tæknilega úttekt</strong> á núverandi kerfi áður en þeir taka stærri ákvarðanir.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// TÍMI</span>
+          <span class="v">2–3 vikur</span>
+        </div>
+        <div>
+          <span class="label">// AFURÐ</span>
+          <span class="v mint">Skýrsla</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>Tæknileg úttekt á núverandi kerfi</li>
+        <li>Performance benchmark</li>
+        <li>Security review</li>
+        <li>Skalability assessment</li>
+        <li>Migration path recommendations</li>
+        <li>Total cost of ownership greining</li>
+        <li>2 klst kynningarfundur</li>
+      </ul>
+      <a href="/samband/?service=cms-audit" class="btn btn-ghost engagement-cta">Fá tilboð →</a>
+    </div>
+
+    <div class="engagement featured reveal">
+      <div class="engagement-id">[ E/02 ]</div>
+      <div class="engagement-name">Custom CMS<br>Build<span class="en">// Full system</span></div>
+      <div class="engagement-purpose">Fyrir þá sem þurfa <strong>sérsmíðað kerfi</strong> frá grunni — booking, e-verslun, membership, eða annað.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// TÍMI</span>
+          <span class="v">8–24 vikur</span>
+        </div>
+        <div>
+          <span class="label">// AFURÐ</span>
+          <span class="v mint">Lifandi kerfi</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>Allt í E/01 sem grunnur</li>
+        <li>Architecture &amp; database design</li>
+        <li>Custom admin interface</li>
+        <li>Integration með núverandi kerfum</li>
+        <li>Migration á gögnum (ef við á)</li>
+        <li>Þjálfun (3 klst session)</li>
+        <li>Tæknibók + notendahandbók</li>
+        <li>90 daga support eftir launch</li>
+      </ul>
+      <a href="/samband/?service=cms-build" class="btn engagement-cta">Fá tilboð →</a>
+    </div>
+
+    <div class="engagement reveal">
+      <div class="engagement-id">[ E/03 ]</div>
+      <div class="engagement-name">Ongoing<br>Development<span class="en">// Retainer</span></div>
+      <div class="engagement-purpose">Fyrir þá sem vilja <strong>stöðuga þróun</strong> á kerfi sem HMD smíðaði — nýjar features, integrations, viðhald.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// TÍMI</span>
+          <span class="v">6+ mán áskrift</span>
+        </div>
+        <div>
+          <span class="label">// AFURÐ</span>
+          <span class="v mint">Þróandi kerfi</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>Forgangs-aðgangur að Karl</li>
+        <li>X klst þróun á mánuði (eftir samningi)</li>
+        <li>Mánaðarleg priority planning</li>
+        <li>Security patches og updates</li>
+        <li>Performance monitoring</li>
+        <li>Quarterly architecture review</li>
+        <li>Direct Slack/email aðgangur</li>
+      </ul>
+      <a href="/samband/?service=cms-ongoing" class="btn btn-ghost engagement-cta">Fá tilboð →</a>
+    </div>
+  </div>
+
+  <div class="quote-note">
+    Allir samningar eru <span class="accent">verkefnamiðaðir</span>. Þú átt kóðann frá fyrsta degi — engin lock-in. Engar leyfisgreiðslur, engin "platform fees" — <span class="accent">ekkert tilboð án 30 mín samtals</span>.
+  </div>
+</section>
+
+<!-- 07 — FAQ -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 07</span> FAQ</span>
+    <span class="center">Algengar spurningar</span>
+    <span class="right">08 questions</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Algengar <span class="accent">spurningar.</span></h2>
+
+  <div class="faq-list">
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Af hverju ekki bara WordPress?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">WordPress er <strong>frábært fyrir lítil verkefni</strong> og bloggsíður. Það er minna gott fyrir verkefni sem krefjast hraða, öryggis, eða sértækra workflows. Sérsniðið kerfi þýðir engar plugin-uppfærslur sem brjóta hluti, engar öryggisholur úr 50+ pluginsum, og admin sem er <strong>hannað sérstaklega fyrir þína vinnu</strong> — ekki almenn admin-svæði þar sem 80% er ónotað.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Hvað kostar sérsniðið CMS?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Custom kerfi <strong>byrja á verulega hærri upphæð</strong> en off-the-shelf lausnir vegna þess að við smíðum þetta frá grunni. En total cost of ownership yfir 5–10 ár er oftast lægri vegna þess að þú þarft ekki að borga fyrir plugin-hosting, plugin-uppfærslur, eða nýtt verkefni þegar plugins breyta API-um. <strong>Ekkert tilboð án samtals</strong>.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Get ég flutt vefinn minn ef ég vilji?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Já. <strong>Þú átt allan kóðann</strong>, alla gagnasafnsdumps, og alla skjölun. Ef þú vilt ráða annan þróunaraðila einhvern tíma, getur sá tekið við. Engin lock-in. Þetta er einn af lykilástæðum þess að við smíðum custom — þú átt það. Þetta er gagngert öðruvísi en proprietary platforms (Webflow, Squarespace) þar sem þú leigir aðganginn.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Hver gerir uppfærslur á kerfinu?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Það fer eftir hvað þarf. <strong>Innihald</strong> (texti, myndir, síður) gerir þú sjálf/ur í CMS-inu — það er einmitt það sem CMS er fyrir. <strong>Tæknilegar uppfærslur</strong> (security patches, dependency updates) gerum við gegn vefumsjónarsamningi — sjá <a href="/thjonusta/vefumsjon/">þjónustu S/06 Vefumsjón</a>. <strong>Nýjar features</strong> með Ongoing Development pakka.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Hvað gerist ef HMD hættir?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Þetta er <strong>frábær spurning sem fáir spyrja</strong>. Vegna þess að þú átt allan kóðann og skjölunin er full, getur hver hvaða þróunaraðili tekið við án okkar. Við notum staðlaða tækni (Astro, JavaScript/TypeScript, PostgreSQL) — engin sértæk HMD-tækni. Tæknibók fylgir með við afhendingu. Þú ert ekki háð/ur okkur.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Hvernig er öryggismál tryggt?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Sérsniðin kerfi eru <strong>í eðli sínu öruggari</strong> en WordPress vegna þess að þau eru ekki algeng árásarmark. Við notum: input validation, prepared statements, CSRF-vörn, rate limiting, 2FA fyrir admin (sjálfgefið), encrypted at rest, daglegan backup, og audit logging. <strong>GDPR-samræmi er innbyggt</strong> — ekki bætt við.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Get ég bætt við fleiri notendum?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Já. Við byggjum <strong>permission-kerfi</strong> fyrir admin (admin, editor, author, viewer roles standardly, sérsniðin roles eftir þörfum). Þú getur bætt við notendum sjálf/ur og stillt aðgang. <strong>2FA er sjálfvirkt</strong> á admin-svæði — engin valmöguleg, því öryggi er ekki valmöguleg.</div>
+    </details>
+
+    <details class="faq-item reveal">
+      <summary><span class="faq-q">Er hægt að tengja við önnur kerfi (API)?</span><span class="faq-toggle">+</span></summary>
+      <div class="faq-a">Já. Við byggjum API-tengingar reglulega — bókhaldskerfi (DK, Helo, Sage), CRM (HubSpot, Pipedrive), payment (Stripe, Borgun, SaltPay), email (Mailchimp, ConvertKit), analytics (Plausible, GA4), og sérsniðin tengipunkta. Við skoðum hver þörfin er og byggjum réttu tenginguna í Architecture skrefinu.</div>
+    </details>
+  </div>
+</section>
+
+<!-- 08 — OTHER SERVICES -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 08</span> Other services</span>
+    <span class="center">Aðrar þjónustur</span>
+    <span class="right">05 disciplines</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Aðrar <span class="accent">þjónustur.</span></h2>
+
+  <div class="other-services-grid">
+    <a href="/thjonusta/vefhonnun/" class="other-service">
+      <span class="id">[ S/01 ]</span>
+      <span class="name">Vefhönnun</span>
+      <span class="en">// Web design</span>
+    </a>
+    <a href="/thjonusta/seo/" class="other-service">
+      <span class="id">[ S/02 ]</span>
+      <span class="name">Leitarvélabestun</span>
+      <span class="en">// SEO</span>
+    </a>
+    <a href="/thjonusta/brand/" class="other-service">
+      <span class="id">[ S/03 ]</span>
+      <span class="name">Merkjasköpun</span>
+      <span class="en">// Brand</span>
+    </a>
+    <a href="/thjonusta/grafisk/" class="other-service">
+      <span class="id">[ S/05 ]</span>
+      <span class="name">Grafísk hönnun</span>
+      <span class="en">// Graphic</span>
+    </a>
+    <a href="/thjonusta/vefumsjon/" class="other-service">
+      <span class="id">[ S/06 ]</span>
+      <span class="name">Vefumsjón</span>
+      <span class="en">// Care</span>
+    </a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <div class="eyebrow">Tilbúin í kerfi sem þú átt?</div>
+    <h2>Eigum við að <span class="accent">smíða</span> <span class="gold">eitthvað?</span></h2>
+    <p class="sub">// 30 mínútna samtal · ekkert tilboð án samtals</p>
+    <div class="cta-buttons">
+      <a href="/samband/" class="btn">Bóka 30 mín samtal →</a>
+      <a href="mailto:hello@hmd.is" class="btn btn-ghost">hello@hmd.is</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+      <div class="name">HMD<span>.</span></div>
+      <div class="tagline">Haukur Már Design — Stafræn smíði fyrir alvöru verkefni. Reykjavík, Ísland.</div>
+    </div>
+    <div class="footer-col">
+      <h4>// Navigate</h4>
+      <ul>
+        <li><a href="/verkefni/">Verkefni</a></li>
+        <li><a href="/thjonusta/">Þjónusta</a></li>
+        <li><a href="/ferli/">Ferli</a></li>
+        <li><a href="/stofa/">Stofa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Services</h4>
+      <ul>
+        <li><a href="/thjonusta/vefhonnun/">Vefhönnun</a></li>
+        <li><a href="/thjonusta/seo/">SEO</a></li>
+        <li><a href="/thjonusta/brand/">Brand</a></li>
+        <li><a href="/thjonusta/cms/">Custom CMS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Connect</h4>
+      <ul>
+        <li><a href="mailto:hello@hmd.is">hello@hmd.is</a></li>
+        <li><a href="tel:+354">+354 xxx xxxx</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Studio</h4>
+      <ul>
+        <li><a href="#">Reykjavík, IS</a></li>
+        <li><a href="#">64.1466° N</a></li>
+        <li><a href="#">21.9426° W</a></li>
+        <li><a href="#">By appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <span>© 2026 HMD <span class="accent">/</span> Allur réttur áskilinn.</span>
+    <span class="center">// Hannað &amp; smíðað í Reykjavík</span>
+    <span class="right">Lighthouse <span class="accent">100/100</span> · Carbon-aware</span>
+  </div>
+</footer>
+
+<script>
+  function getInitialTheme() { return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); const i = document.getElementById('theme-icon'); if (i) i.textContent = theme === 'dark' ? '◐' : '◑'; }
+  function toggleTheme() { const c = document.documentElement.getAttribute('data-theme') || getInitialTheme(); applyTheme(c === 'dark' ? 'light' : 'dark'); }
+  applyTheme(getInitialTheme());
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => applyTheme(e.matches ? 'light' : 'dark'));
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

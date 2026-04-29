@@ -1,0 +1,83 @@
+---
+import { SITE, type Language } from "@data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;          // path relative to language root, e.g. "thjonusta/seo/"
+  pathEn?: string;       // EN path if different from IS, e.g. "services/seo/"
+  ogImage?: string;
+  lang: Language;
+  keywords?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  pathEn,
+  ogImage = "/og/default.jpg",
+  lang,
+  keywords,
+  noindex = false,
+} = Astro.props;
+
+// Strip trailing slash for joining, then add back consistently
+const cleanPath = path.replace(/^\/+|\/+$/g, "");
+const cleanPathEn = (pathEn ?? path).replace(/^\/+|\/+$/g, "");
+
+const isUrl = `${SITE.url}/${cleanPath}/`.replace(/\/+/g, "/").replace(":/", "://");
+const enUrl = `${SITE.url}/en/${cleanPathEn}/`.replace(/\/+/g, "/").replace(":/", "://");
+const canonical = lang === "is" ? isUrl : enUrl;
+const fullOgImage = ogImage.startsWith("http") ? ogImage : `${SITE.url}${ogImage}`;
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Primary Meta -->
+<title>{title}</title>
+<meta name="description" content={description} />
+{keywords && <meta name="keywords" content={keywords} />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical} />
+
+<!-- Bilingual hreflang -->
+<link rel="alternate" hreflang="is" href={isUrl} />
+<link rel="alternate" hreflang="en" href={enUrl} />
+<link rel="alternate" hreflang="x-default" href={isUrl} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={fullOgImage} />
+<meta property="og:locale" content={lang === "is" ? "is_IS" : "en_US"} />
+<meta property="og:site_name" content={SITE.name} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={fullOgImage} />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Theme color, matches navy in dark mode -->
+<meta name="theme-color" content="#050010" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)" />
+
+<!-- Slot for page-specific schema (FAQ, Service, etc.) -->
+<slot />

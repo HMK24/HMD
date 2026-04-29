@@ -1,0 +1,75 @@
+---
+/**
+ * Hero spec strip — the engineering-spec-sheet pattern at the top of service heroes.
+ * Pass an array of items: { label: "// SERVICE ID", value: "S/02 — SEO", emphasis?: boolean }
+ *
+ * Used on every service page hero. Documented in docs/component-patterns.md §2.
+ */
+
+interface SpecItem {
+  label: string;       // "// SERVICE ID"
+  value: string;       // "S/02 — SEO"
+  emphasis?: boolean;  // mint color for value
+}
+
+interface Props {
+  items: SpecItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="service-spec">
+  {items.map((item) => (
+    <div class="spec-item">
+      <span class="spec-label">{item.label}</span>
+      <span class="spec-value" class:list={[{ emphasis: item.emphasis }]}>{item.value}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .service-spec {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-6);
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-20);
+  }
+
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .spec-label {
+    color: var(--hmd-mint);
+  }
+
+  .spec-value {
+    font-family: var(--font-sans);
+    font-size: var(--type-body-sm);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .spec-value.emphasis {
+    color: var(--hmd-mint);
+  }
+
+  @media (max-width: 900px) {
+    .service-spec {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+  }
+</style>

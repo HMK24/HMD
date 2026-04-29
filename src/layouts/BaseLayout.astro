@@ -1,0 +1,117 @@
+---
+import "@styles/global.css";
+import SeoHead from "@components/SeoHead.astro";
+import Nav from "@components/Nav.astro";
+import Footer from "@components/Footer.astro";
+import LogoSymbol from "@components/LogoSymbol.astro";
+import { LANGUAGES, type Language } from "@data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  pathEn?: string;
+  ogImage?: string;
+  lang: Language;
+  keywords?: string;
+  noindex?: boolean;
+  current?: string; // path segment to highlight in nav
+}
+
+const { lang, current, ...seoProps } = Astro.props;
+const htmlLang = LANGUAGES[lang].htmlLang;
+---
+
+<!DOCTYPE html>
+<html lang={htmlLang}>
+  <head>
+    <SeoHead lang={lang} {...seoProps}>
+      <slot name="schema" />
+    </SeoHead>
+    <slot name="head" />
+
+    <!-- Inline theme detection — runs before paint to avoid FOUC -->
+    <script is:inline>
+      (function () {
+        try {
+          const KEY = "hmd-theme";
+          const stored = localStorage.getItem(KEY);
+          const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = stored || (systemDark ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (_) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+
+  <body>
+    <LogoSymbol />
+    <Nav lang={lang} current={current} />
+
+    <main>
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+
+    <!-- Theme toggle handler + reveal animation -->
+    <script>
+      // Theme toggle wired up to all [data-theme-toggle] buttons
+      document.addEventListener("DOMContentLoaded", () => {
+        const KEY = "hmd-theme";
+
+        function setTheme(theme: "dark" | "light") {
+          document.documentElement.setAttribute("data-theme", theme);
+          localStorage.setItem(KEY, theme);
+          const icon = document.getElementById("theme-icon");
+          if (icon) icon.textContent = theme === "dark" ? "◐" : "◑";
+        }
+
+        function toggleTheme() {
+          const current = (document.documentElement.getAttribute("data-theme") as
+            | "dark"
+            | "light"
+            | null) || "dark";
+          setTheme(current === "dark" ? "light" : "dark");
+        }
+
+        // Set initial icon to match current theme
+        const initial = document.documentElement.getAttribute("data-theme") as "dark" | "light";
+        const icon = document.getElementById("theme-icon");
+        if (icon) icon.textContent = initial === "dark" ? "◐" : "◑";
+
+        document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((btn) => {
+          btn.addEventListener("click", toggleTheme);
+        });
+
+        // React to OS theme changes if user hasn't manually toggled
+        window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
+          if (!localStorage.getItem(KEY)) {
+            setTheme(e.matches ? "dark" : "light");
+          }
+        });
+
+        // Reveal-on-scroll animation
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion) {
+          document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in-view"));
+        } else {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -10% 0px" }
+          );
+          document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+        }
+      });
+    </script>
+  </body>
+</html>

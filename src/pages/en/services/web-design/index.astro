@@ -1,0 +1,422 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH WEB DESIGN SERVICE PAGE — secondary localization, lives at /en/services/web-design/
+ *
+ * Copy source of truth: docs/copy/services/vefhonnun.md (English section)
+ * The Icelandic counterpart lives at src/pages/thjonusta/vefhonnun/index.astro and is the primary version.
+ * See docs/language-policy.md.
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/web-design/#service",
+  name: "Web design & development",
+  alternateName: "Vefhönnun & vefþróun",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Web design and development",
+  description:
+    "Web design and development from scratch. Lighthouse 100 by default, custom CMS, no WordPress.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="Web Design & Development · Custom Sites · HMD Reykjavík"
+  description="Web design and development from scratch. Lighthouse 100 by default, custom CMS, no WordPress. Two brothers in Reykjavík building sites that work and perform."
+  path="en/services/web-design/"
+  pathEn="thjonusta/vefhonnun/"
+  ogImage="/og/vefhonnun.jpg"
+  serviceName="Web design"
+  keywords="web design Iceland, web development Reykjavik, custom website, Astro development, performance web design, bilingual website"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/01 — Web" },
+        { label: "// CATEGORY", value: "Design + build" },
+        { label: "// STACK", value: "Astro · Custom CMS" },
+        { label: "// LIGHTHOUSE", value: "95+ guaranteed", emphasis: true },
+        { label: "// DELIVERY", value: "6–14 weeks" },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 01 — Web"
+      headline={`Web design &amp;<wbr/> development.<span class="en">Vefhönnun og vefþróun</span>`}
+      brief="Designed from scratch for speed, accessibility, and search engines. Custom CMS you own — no WordPress subscription, no lock-in."
+      ctaLabel="View service"
+    />
+
+    <Lede text={`A site that loads in <span class="accent">under 1 second.</span> A CMS you own. <span class="gold">No middlemen.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Why most websites fail" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`Why most websites <span class="accent">don't work.</span>`}
+      intro="Most companies spend 600k–2M ISK on a site that loads slowly, is hard to update, and delivers little of what they paid for. Not because they chose badly, but because the industry is full of myths."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "WordPress is free and works for everyone.",
+          realityShort: "WordPress is free; hosting and plugins cost 50–200k ISK per year.",
+          realityDetail:
+            "Plus you're locked into a system that needs constant updates, breaks regularly, and requires a specialist to do anything meaningful. Speed is a poor default, security requires plugins, and you don't own the code.",
+        },
+        {
+          myth: "Wix and Squarespace are fast and simple.",
+          realityShort: "Drag-and-drop platforms mean slow, non-portable sites with limited SEO options.",
+          realityDetail:
+            "You can't migrate the site if you want to switch. Lighthouse score is rarely above 70. CMS is locked to the platform — you're renting your website for 30+ thousand ISK per month forever.",
+        },
+        {
+          myth: "You need a frontend developer AND a backend developer.",
+          realityShort: "For 90% of projects you need neither — you need a static-first site.",
+          realityDetail:
+            "Astro, Next.js, and similar tools generate static HTML that loads faster than anything running server-side. A backend is only necessary for interactive features, which most sites have minimal needs for.",
+        },
+        {
+          myth: "Speed is secondary if the content is good.",
+          realityShort: "Speed is a top-3 ranking factor and 53% of users abandon sites that take more than 3 seconds to load.",
+          realityDetail:
+            "Google has used Core Web Vitals as a ranking factor since 2021. A slow site means lower rankings, fewer conversions, and higher cost per visit on ads. Speed isn't a technical requirement — it's a business requirement.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="How we work" right="Static-first · Custom CMS" />
+    <SectionHeading
+      heading={`How we <span class="accent">work.</span>`}
+      intro="Every site we build rests on the same three layers. They're not compromises — they're choices that produce measurable results."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Static-first architecture",
+          desc: "Site is static HTML, from Astro, served from CDN. No server-side rendering, no database for most pages, no runtime risk.",
+        },
+        {
+          name: "Custom CMS you own",
+          desc: "Karl builds a CMS tailored to your content, not a generic \"write everything in blocks\" tool. You own the code, you own the data.",
+        },
+        {
+          name: "No lock-in",
+          desc: "The site runs on Cloudflare/Vercel/equivalent, swappable. Code is on GitHub. Database portable.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Framework", value: "Astro 4+" },
+        { label: "CMS", value: "Custom (Karl-built)" },
+        { label: "Hosting", value: "Cloudflare" },
+        { label: "Database", value: "D1 / Postgres" },
+        { label: "Image hosting", value: "Cloudflare Images" },
+        { label: "Email/forms", value: "Resend / Workers" },
+        { label: "Analytics", value: "Plausible" },
+        { label: "Repo", value: "GitHub (yours)" },
+      ]}
+    >
+      <h3>Speed is an <span class="accent">architecture choice,</span> not optimization.</h3>
+      <p>
+        Most companies buy a slow site and then try to "speed it up" afterward with caching, image optimization, and plugins. This works to a limited extent. <strong>Speed is an architecture choice you make from the start.</strong>
+      </p>
+      <p>
+        A static-first site is fast because there's nothing that can slow it down — no database query, no runtime processing, no server-side rendering. Cloudflare serves HTML from a CDN that's <strong>geographically close to the user</strong>. The result is Lighthouse 100 by default, not "we hit it once".
+      </p>
+
+      <h3>A CMS isn't <strong>off-the-shelf</strong> — it's <span class="accent">tailored to your content.</span></h3>
+      <p>
+        WordPress, Webflow, Sanity, Contentful — these are generic CMSs that try to serve everyone. The result is they serve no one well. <strong>You end up with a CMS that has 10x more features than you need, and none of the ones you actually want.</strong>
+      </p>
+      <p>
+        Karl builds CMSs tailored to your content. If you have a blog, news posts, and a project list, the CMS has three specific forms, each with exactly the fields you need — no more, no less. <a href="/en/services/cms/">See Custom CMS service</a>.
+      </p>
+
+      <h3>"No middlemen" means <span class="accent">you talk to whoever builds it.</span></h3>
+      <p>
+        Larger studios have project managers, account managers, and the people who actually write the code. You never talk to the last group. This creates governance overhead and slow decisions.
+      </p>
+      <p>
+        At HMD, two brothers design and build the site. You talk to them directly. Decisions happen in hours, not weeks. <strong>You don't get "we'll add that to next sprint" — you get "I'll fix it today".</strong>
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By engagement type" />
+    <SectionHeading
+      heading={`What's <span class="accent">included.</span>`}
+      intro={`What you get depends on which <a href="#engagements">engagement type</a> you choose. Here's what's shared — what every site we build includes.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Design",
+          items: [
+            { item: "Custom design from scratch", spec: "Included", emphasis: true },
+            { item: "Mobile-first responsive", spec: "All pages", emphasis: true },
+            { item: "Design system (design tokens)", spec: "Included", emphasis: true },
+            { item: "Accessibility (WCAG AA)", spec: "Included", emphasis: true },
+            { item: "Dark/light mode (when relevant)", spec: "As needed" },
+            { item: "Design approval before code", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Build & tech",
+          items: [
+            { item: "Astro 4+ framework", spec: "Standard" },
+            { item: "Custom CMS", spec: "Included", emphasis: true },
+            { item: "Lighthouse 95+ on every page", spec: "Guaranteed", emphasis: true },
+            { item: "Schema markup", spec: "All pages", emphasis: true },
+            { item: "Hreflang for languages", spec: "Included", emphasis: true },
+            { item: "GitHub repo", spec: "You own", emphasis: true },
+          ],
+        },
+        {
+          category: "// Content & SEO",
+          items: [
+            { item: "Technical SEO audit", spec: "Included", emphasis: true },
+            { item: "Meta tags + OG images", spec: "All pages", emphasis: true },
+            { item: "Sitemap + robots.txt", spec: "Automatic" },
+            { item: "Search Console setup", spec: "Included", emphasis: true },
+            { item: "301 redirects (during migration)", spec: "Included", emphasis: true },
+            { item: "Image optimization", spec: "Automatic" },
+          ],
+        },
+        {
+          category: "// Launch & follow-up",
+          items: [
+            { item: "Cloudflare hosting setup", spec: "Included", emphasis: true },
+            { item: "SSL + DNS", spec: "Automatic" },
+            { item: "Backup on GitHub", spec: "Automatic" },
+            { item: "30 days of post-launch tuning", spec: "Included", emphasis: true },
+            { item: "CMS training", spec: "2 hours included", emphasis: true },
+            { item: "Care subscription", spec: "See Care" },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// PERFORMANCE PROMISE"
+      heading={`<span class="accent">Lighthouse 100,</span> or we fix it.`}
+      body={`Every site we build hits <strong>Lighthouse 100</strong> on desktop and 95+ on mobile across all four categories (Performance, Accessibility, Best Practices, SEO). If it doesn't, we fix it at no extra cost. This isn't a target — it's a delivery requirement.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100", label: "Performance" },
+          { num: "100", label: "Accessibility" },
+          { num: "100", label: "Best Practices" },
+          { num: "100", label: "SEO" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Web build process" right="Brief → Design → Build → Ship" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Brief", time: "// Week 1", desc: "60 min briefing, 5 days of analysis, agreement on scope and timeline. A clear document both sides sign off on before design starts." },
+        { name: "Design", time: "// Week 2–4", desc: "Custom design for every page, design system built, approval steps. Not \"we show you 3 ideas\" — you get one carefully considered design." },
+        { name: "Build", time: "// Week 4–10", desc: "Astro site, CMS tailored to your content, schema markup, image optimization, content setup. You see a staging version in real time." },
+        { name: "Ship", time: "// Week 10–14", desc: "DNS swap, SSL, 301 redirects, Search Console, CMS training, 30 days of tuning. Then optional ongoing care." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Web projects" right="02 of 12 displayed" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Investment firm. Lighthouse 100, custom CMS for investment reports, trilingual (IS/EN/DA)."
+        meta="2024 · 14 weeks"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/en/work/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brewery with e-commerce. CMS the brewery updates weekly with new beers and events."
+        meta="2023 · 10 weeks"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three ways to work together" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three ways to <span class="accent">work together.</span>`}
+      intro="A website isn't one thing. It depends on whether you need a small site, a full company website, or something in between. Here are three engagement types our clients most often choose."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="Landing Page"
+        nameEn="Lite"
+        purpose={`For those who want <strong>one landing page</strong> that loads fast and works.`}
+        meta={[
+          { label: "// TIME", value: "3–5 weeks" },
+          { label: "// DELIVERABLE", value: "One page", emphasis: true },
+        ]}
+        features={[
+          "Custom design + build",
+          "Mobile-first responsive",
+          "Lighthouse 95+ guaranteed",
+          "Schema markup",
+          "Form with email auto-reply",
+          "30 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=web-lite"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="Company Website"
+        nameEn="Standard"
+        purpose={`For most companies wanting a <strong>complete site</strong> with CMS, blog, and project list.`}
+        meta={[
+          { label: "// TIME", value: "8–12 weeks" },
+          { label: "// DELIVERABLE", value: "Full site", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/01 as foundation",
+          "8–15 pages (as needed)",
+          "Custom CMS",
+          "Bilingual (IS + EN) or single-language",
+          "Technical SEO implemented",
+          "CMS training (2 hours)",
+          "30 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=web-standard"
+        featured
+        featuredBadge="// MOST POPULAR"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="Custom Build"
+        nameEn="Custom"
+        purpose={`For those who need <strong>custom solutions</strong> — e-commerce, investment systems, or anything generic CMSs don't solve.`}
+        meta={[
+          { label: "// TIME", value: "12–20 weeks" },
+          { label: "// DELIVERABLE", value: "Custom system", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/02 as foundation",
+          "Custom data models",
+          "API integration with other systems",
+          "User systems (when relevant)",
+          "Payment systems (when relevant)",
+          "Extended training and handbook",
+          "60 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=web-custom"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`All engagements are <span class="accent">project-based</span>. No monthly subscriptions, no hidden CMS costs. Final price depends on scope, page count, and custom features, <span class="accent">no quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="08 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "What does a website cost at HMD?",
+          a: "Price depends on scope. <strong>Lite</strong> (one page) is cheapest, <strong>Standard</strong> (company site with CMS) is what most clients choose, <strong>Custom</strong> (tailored solutions) is the most expensive. We don't quote fixed prices because it genuinely depends on what you need. <strong>No quote without a 30 min conversation.</strong>",
+        },
+        {
+          q: "Do you use WordPress?",
+          a: "No. We use <strong>Astro</strong> (static-first framework) with a <strong>custom CMS</strong> Karl builds. WordPress has strengths for blogs, but for company sites it's more often a problem than a solution (speed, security, maintenance cost). See <a href=\"/en/journal/wordpress-vs-custom/\">WordPress vs custom solutions</a>.",
+        },
+        {
+          q: "What if I need to update the site myself?",
+          a: "You get a <strong>custom CMS</strong> that's simple to use for your specific case. No \"write everything in blocks\" — just the fields you need: title, subtitle, image, text. <strong>2 hours of training included.</strong> After that, you can update everything yourself, or choose an ongoing care subscription.",
+        },
+        {
+          q: "Can I migrate the site if I want to change providers?",
+          a: "Yes. All code is on <strong>a GitHub repo you own</strong>. The site is hosted on Cloudflare/Vercel/equivalent, which you can swap. Database (if needed) is PostgreSQL on Supabase or D1, which is standards-compliant and portable. <strong>No lock-in.</strong>",
+        },
+        {
+          q: "What about SEO?",
+          a: "Technical SEO is <strong>included on every site</strong>: schema markup, hreflang, sitemap, robots.txt, Search Console setup, speed (Lighthouse 100), accessibility (WCAG AA), and 301 redirects during migration. Content SEO and rankings work are a separate service, see <a href=\"/en/services/seo/\">SEO service</a>.",
+        },
+        {
+          q: "Does HMD work with foreign companies?",
+          a: "Yes. We build <strong>bilingual sites</strong> (usually IS + EN) or single-language (usually EN). For foreign companies entering the Icelandic market, we also offer SEO and proper Icelandic translation. Our projects have included clients from <strong>the US, Canada, the Nordics, and Europe</strong>.",
+        },
+        {
+          q: "What about accessibility?",
+          a: "All our sites meet <strong>WCAG AA standards</strong>. This means: color contrast, alt text on all images, keyboard navigation, screen reader support, semantic HTML, and focus indicators. Accessibility is <strong>not optional</strong> with us, it's built in from the start.",
+        },
+        {
+          q: "What if the site breaks after launch?",
+          a: "During the <strong>30-day post-launch tuning period</strong>, we fix everything at no extra cost. After that, we recommend a <a href=\"/en/services/care/\">care subscription</a>, which includes uptime monitoring, security patches, and faster response times. A correctly built site (static-first) rarely breaks, but when it does we want to know immediately.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="vefhonnun" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for a better site?"
+    headline={`Should we <span class="accent">build</span> <span class="gold">something?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

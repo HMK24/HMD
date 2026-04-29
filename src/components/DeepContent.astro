@@ -1,0 +1,153 @@
+---
+/**
+ * DeepContent — sticky aside + scrolling body pattern.
+ * Documented in docs/component-patterns.md §8.
+ *
+ * Aside (1fr) holds tech stack / tools metadata, becomes sticky on scroll.
+ * Body (2fr) contains H3 subheadings and prose, passed via slot.
+ *
+ * Use <h3> with <span class="accent"> for mint emphasis on key words.
+ * Use <strong> for inline emphasis. Use <a> for inline links (mint).
+ */
+
+interface MetaItem {
+  label: string;     // "Search Console"
+  value: string;     // "Google"
+}
+
+interface Props {
+  /** Aside heading, usually "// Tools we use" or "// Tech stack" */
+  asideLabel: string;
+  /** Aside meta rows */
+  asideMeta: MetaItem[];
+}
+
+const { asideLabel, asideMeta } = Astro.props;
+---
+
+<div class="deep-content">
+  <aside class="deep-aside reveal">
+    <div class="label">{asideLabel}</div>
+    <div class="meta">
+      {asideMeta.map((item) => (
+        <div class="meta-item">
+          <span>{item.label}</span>
+          <span class="v">{item.value}</span>
+        </div>
+      ))}
+    </div>
+  </aside>
+
+  <div class="deep-body reveal">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .deep-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .deep-aside {
+    border-top: 2px solid var(--hmd-mint);
+    padding-top: var(--space-6);
+    position: sticky;
+    top: 100px;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.05em;
+    color: var(--fg-soft);
+    line-height: 1.7;
+  }
+
+  .meta-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--rule);
+    gap: var(--space-3);
+  }
+
+  .meta-item:last-child {
+    border-bottom: none;
+  }
+
+  .meta-item .v {
+    color: var(--fg);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .deep-body :global(p) {
+    font-size: var(--type-body);
+    line-height: 1.7;
+    margin-bottom: var(--space-6);
+    max-width: 720px;
+    color: var(--fg);
+  }
+
+  .deep-body :global(p strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .deep-body :global(p .accent) {
+    color: var(--hmd-mint);
+  }
+
+  .deep-body :global(p a) {
+    color: var(--hmd-mint);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-fast);
+  }
+
+  .deep-body :global(p a:hover) {
+    border-bottom-color: var(--hmd-mint);
+  }
+
+  .deep-body :global(h3) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: var(--space-12) 0 var(--space-4);
+    color: var(--fg);
+  }
+
+  .deep-body :global(h3 .accent) {
+    color: var(--hmd-mint);
+  }
+
+  .deep-body :global(h3:first-child) {
+    margin-top: 0;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .deep-content {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+    .deep-aside {
+      position: relative;
+      top: 0;
+    }
+  }
+</style>

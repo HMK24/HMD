@@ -1,0 +1,137 @@
+/* ============================================================
+ * HMD Design Tokens
+ * Source of truth for all design system values.
+ * Edits here cascade across the entire site.
+ * Do NOT hardcode values from this file in component CSS — use var().
+ * Reference: docs/design-system.md
+ * ============================================================ */
+
+:root {
+  /* -- Brand colors (extracted from logo SVG) -- */
+  --hmd-navy:   #030016;
+  --hmd-mint:   #12DA86;
+  --hmd-gold:   #FFCD27;
+  --hmd-cream:  #FAFAF7;
+
+  /* -- Type scale -- */
+  --type-h1:        clamp(56px, 9vw, 156px);
+  --type-h2:        clamp(40px, 5.5vw, 80px);
+  --type-h3:        clamp(24px, 3vw, 36px);
+  --type-h4:        22px;
+  --type-h5:        18px;
+  --type-lede:      clamp(24px, 3vw, 36px);
+  --type-intro:     clamp(20px, 2.4vw, 28px);
+  --type-body:      17px;
+  --type-body-sm:   14px;
+  --type-mono-lg:   13px;
+  --type-mono:      11px;
+  --type-mono-sm:   10px;
+  --type-mono-xs:   9px;
+
+  /* -- Font families -- */
+  --font-display:   'Archivo Narrow', sans-serif;
+  --font-sans:      'Archivo', sans-serif;
+  --font-body:      'Manrope', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  /* -- Spacing scale -- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* -- Border radii -- */
+  --radius-tight:   2px;
+  --radius-base:    4px;
+  --radius-medium:  6px;
+
+  /* -- Z-index scale -- */
+  --z-grid:    1;
+  --z-base:    2;
+  --z-nav:     100;
+  --z-modal:   200;
+  --z-toast:   300;
+
+  /* -- Animation timing -- */
+  --ease-out:   cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast:    0.25s;
+  --duration-base:    0.4s;
+  --duration-slow:    0.9s;
+}
+
+/* ============================================================
+ * Theme: Dark (default)
+ * Auto-applied if user prefers dark or has no preference.
+ * ============================================================ */
+:root,
+:root[data-theme="dark"] {
+  --bg:           #050010;
+  --bg-warm:      #080018;
+  --bg-elevated:  #0C0420;
+  --fg:           var(--hmd-cream);
+  --fg-soft:      rgba(250, 250, 247, 0.65);
+  --fg-mute:      rgba(250, 250, 247, 0.4);
+  --rule:         rgba(250, 250, 247, 0.12);
+  --rule-strong:  rgba(250, 250, 247, 0.25);
+  --grid-line:    rgba(250, 250, 247, 0.04);
+  --logo-fill:    var(--hmd-cream);
+  --bad-color:    #FF6B6B;
+}
+
+/* ============================================================
+ * Theme: Light
+ * Auto-applied if user prefers light. Manual toggle overrides.
+ * ============================================================ */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg:           #F4F2EC;
+    --bg-warm:      #EDE9DD;
+    --bg-elevated:  #FAFAF7;
+    --fg:           var(--hmd-navy);
+    --fg-soft:      rgba(3, 0, 22, 0.7);
+    --fg-mute:      rgba(3, 0, 22, 0.45);
+    --rule:         rgba(3, 0, 22, 0.15);
+    --rule-strong:  rgba(3, 0, 22, 0.3);
+    --grid-line:    rgba(3, 0, 22, 0.04);
+    --logo-fill:    var(--hmd-navy);
+    --bad-color:    #C53030;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg:           #F4F2EC;
+  --bg-warm:      #EDE9DD;
+  --bg-elevated:  #FAFAF7;
+  --fg:           var(--hmd-navy);
+  --fg-soft:      rgba(3, 0, 22, 0.7);
+  --fg-mute:      rgba(3, 0, 22, 0.45);
+  --rule:         rgba(3, 0, 22, 0.15);
+  --rule-strong:  rgba(3, 0, 22, 0.3);
+  --grid-line:    rgba(3, 0, 22, 0.04);
+  --logo-fill:    var(--hmd-navy);
+  --bad-color:    #C53030;
+}
+
+/* ============================================================
+ * Reduced motion
+ * Respect user preference globally.
+ * ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

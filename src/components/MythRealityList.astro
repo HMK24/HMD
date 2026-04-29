@@ -1,0 +1,150 @@
+---
+import type { Language } from "@data/site";
+
+/**
+ * MythRealityList — the myths-vs-reality list used in problem sections.
+ * Each row has: myth ID, myth claim (struck through), reality + detail.
+ *
+ * Used on every service page's "Problem" section.
+ */
+
+interface MythRow {
+  myth: string;       // "Setjið inn fleiri lykilorð á síðuna."
+  realityShort: string; // "Lykilorðatroðsla virkar ekki — Google er klárari en það."
+  realityDetail: string; // longer paragraph explaining
+}
+
+interface Props {
+  lang: Language;
+  rows: MythRow[];
+}
+
+const { lang, rows } = Astro.props;
+
+const labels = lang === "is"
+  ? { myth: "// Goðsögn", reality: "// Raunveruleiki" }
+  : { myth: "// Myth", reality: "// Reality" };
+---
+
+<div class="myth-list">
+  {rows.map((row, idx) => (
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/{String(idx + 1).padStart(2, "0")} ]</div>
+      <div class="myth-claim">
+        <div class="label myth-label">{labels.myth}</div>
+        <div class="text">{row.myth}</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label reality-label">{labels.reality}</div>
+        <div class="text">{row.realityShort}</div>
+        <div class="detail">{row.realityDetail}</div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .myth-list {
+    margin-top: var(--space-16);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .myth-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: var(--space-8);
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+
+  .myth-id {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    color: var(--hmd-mint);
+  }
+
+  .myth-claim,
+  .reality-claim {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .myth-claim::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--bad-color);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .reality-claim::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--hmd-mint);
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-2);
+  }
+
+  .myth-label {
+    color: var(--bad-color);
+  }
+
+  .reality-label {
+    color: var(--hmd-mint);
+  }
+
+  .myth-claim .text {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg-soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule-strong);
+    line-height: 1.4;
+  }
+
+  .reality-claim .text {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg);
+    line-height: 1.4;
+  }
+
+  .reality-claim .detail {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.55;
+    margin-top: var(--space-2);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .myth-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      padding: var(--space-6) 0;
+    }
+    .myth-id {
+      font-size: var(--type-mono-sm);
+    }
+  }
+</style>

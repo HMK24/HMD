@@ -1,0 +1,349 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH SEO SERVICE PAGE — secondary localization, lives at /en/services/seo/
+ *
+ * Copy source of truth: docs/copy/services/seo.md (English section)
+ * The Icelandic counterpart lives at src/pages/thjonusta/seo/index.astro and is the primary version.
+ * See docs/language-policy.md.
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/seo/#service",
+  name: "Search Engine Optimization",
+  alternateName: "Leitarvélabestun (SEO)",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU"],
+  serviceType: "Search Engine Optimization",
+  description:
+    "Technical SEO, keyword research, and content strategy for the Icelandic and international markets.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="SEO · Measurable Results for the Icelandic Market · HMD Reykjavík"
+  description="Search engine optimization for the Icelandic and international market. Technical SEO, keyword research, content strategy. Monthly reports with real data."
+  path="en/services/seo/"
+  pathEn="thjonusta/seo/"
+  ogImage="/og/seo.jpg"
+  serviceName="SEO"
+  keywords="SEO Iceland, Reykjavik SEO, Icelandic SEO agency, technical SEO, keyword research, Search Console"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/02 — SEO" },
+        { label: "// CATEGORY", value: "Tech + Content" },
+        { label: "// MARKETS", value: "IS · EN · NORDIC" },
+        { label: "// REPORTING", value: "Monthly" },
+        { label: "// TIMELINE", value: "3–12 months", emphasis: true },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 02 — SEO"
+      headline={`Search engine<wbr/> optimization.<span class="en">Leitarvélabestun</span>`}
+      brief="Technical SEO, keyword research, content strategy. Monthly reports with real data from Search Console — not vanity metrics."
+      ctaLabel="View service"
+    />
+
+    <Lede text={`Measurable results in 3–12 months. <span class="accent">No promises</span> we can't keep.`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="SEO myths debunked" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`What you've <span class="accent">heard</span> about SEO.`}
+      intro="SEO is full of myths that sales teams use to sell work that doesn't work. Here are the four most common — and what actually works."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "Just add more keywords to the page.",
+          realityShort: "Keyword stuffing doesn't work — Google is smarter than that.",
+          realityDetail:
+            "Google uses BERT and natural language understanding. The emphasis is on answering a real question better than anyone else, not on stuffing keywords.",
+        },
+        {
+          myth: "Yoast SEO solves everything — just turn all the lights green.",
+          realityShort: "SEO plugins give primitive suggestions. They don't cut it on competitive markets.",
+          realityDetail:
+            "Real SEO requires competitive analysis, keyword clusters, technical audits, and content strategy.",
+        },
+        {
+          myth: "SEO works in 30 days with our method.",
+          realityShort: "Technical SEO works immediately. Content SEO takes 3–6 months.",
+          realityDetail:
+            "Anyone telling you SEO works in 30 days on a competitive market is either selling you link spam or doesn't know Google.",
+        },
+        {
+          myth: "Backlinks are the most important thing — let's buy 100 of them.",
+          realityShort: "Bought backlinks are risky and work badly on the Icelandic market.",
+          realityDetail:
+            "Google has gotten good at identifying unnatural link patterns. In Iceland, one valid link from Mbl, RUV, or a relevant blog is worth a thousand bought links.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Three layers of SEO" right="Worked together" />
+    <SectionHeading
+      heading={`Three layers of <span class="accent">SEO.</span>`}
+      intro="Real SEO is built on three layers that work together. Drop one of them and the other two stop working."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Technical SEO",
+          desc: "Speed, accessibility, schema markup, sitemap, hreflang, indexability, Core Web Vitals.",
+        },
+        {
+          name: "Content SEO",
+          desc: "Keyword research, content strategy, intent matching, internal linking.",
+        },
+        {
+          name: "Local SEO",
+          desc: "Icelandic grammar, geo-targeting, Google Business, local connections.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Search Console", value: "Google" },
+        { label: "Analytics", value: "Plausible / GA4" },
+        { label: "Keyword research", value: "Ahrefs" },
+        { label: "Technical audit", value: "Screaming Frog" },
+        { label: "Speed", value: "PageSpeed Insights" },
+        { label: "Reporting", value: "Custom (HMD)" },
+      ]}
+    >
+      <h3>Tech <span class="accent">first</span>, or nothing else works.</h3>
+      <p>
+        Before we write a single word of content, we do a technical audit. Why? If your site is slow, inaccessible, or not indexed correctly in Google, your content <strong>doesn't get used</strong>.
+      </p>
+      <h3>Then the <span class="accent">content</span>, built on data.</h3>
+      <p>
+        Content SEO starts with keyword research for the Icelandic market. We look at what words your customers actually use, what words your competitors are ranking for, and what gaps in the market you can fill.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By engagement type" />
+    <SectionHeading heading={`What's <span class="accent">included.</span>`} />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Technical",
+          items: [
+            { item: "Technical SEO audit", spec: "Included", emphasis: true },
+            { item: "Schema markup", spec: "All pages", emphasis: true },
+            { item: "XML sitemap", spec: "Automatic" },
+            { item: "Hreflang for languages", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Content",
+          items: [
+            { item: "Keyword research (IS + EN)", spec: "200–500 words" },
+            { item: "Competitive analysis", spec: "Top 5" },
+            { item: "Content strategy", spec: "Included", emphasis: true },
+            { item: "Internal linking", spec: "Included", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// REPORTING PROMISE"
+      heading={`<span class="accent">Real data,</span> not vanity metrics.`}
+      body="Monthly reports with real numbers from Search Console and Plausible/GA4 — not social media impressions or other meaningless stats."
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "+428%", label: "Organic traffic" },
+          { num: "47", label: "Top-3 keywords" },
+          { num: "100", label: "Lighthouse" },
+          { num: "+208%", label: "Conversion" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Process of SEO work" right="Audit → Strategy → Execute → Measure" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Audit", time: "// Week 1–3", desc: "Technical audit, keyword research, competitive analysis." },
+        { name: "Strategy", time: "// Week 3–4", desc: "Content strategy, internal linking architecture, intent mapping." },
+        { name: "Execute", time: "// Week 4+", desc: "Technical fixes, schema markup, content building." },
+        { name: "Measure", time: "// Monthly", desc: "Monthly reports. Quarterly reviews with strategy decisions." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Our SEO projects" right="02 of 08" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Full redesign + technical SEO implementation. Organic traffic quadrupled in 12 months."
+        meta="2024 · 12 months"
+      />
+      <RelatedCase
+        id="[ V/03 ]"
+        href="/en/work/reykjavik-adventures/"
+        title="Reykjavík Adventures"
+        desc="Content strategy and trilingual SEO build. 2.4M annual visits, 47 keywords in top 3."
+        meta="2023–2024"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three ways to work together" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three ways to <span class="accent">work together.</span>`}
+      intro="SEO isn't one thing — it depends on where you are and where you want to go. Here are three engagement types our clients most often choose."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="SEO Audit"
+        nameEn="Audit"
+        purpose={`For those who want to <strong>know where you stand</strong> before making decisions.`}
+        meta={[
+          { label: "// TIME", value: "2–3 weeks" },
+          { label: "// DELIVERABLE", value: "Report", emphasis: true },
+        ]}
+        features={[
+          "Technical audit of existing site",
+          "Keyword research + competitive analysis",
+          "Content audit",
+          "Prioritized list of changes",
+          "30 min presentation of findings",
+        ]}
+        ctaHref="/en/contact/?service=seo-audit"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="SEO Setup"
+        nameEn="Setup"
+        purpose={`For those who want to <strong>fix the foundation</strong> and set up a strategy that works.`}
+        meta={[
+          { label: "// TIME", value: "2–3 months" },
+          { label: "// DELIVERABLE", value: "Solid site", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/01 (audit + analysis)",
+          "Technical fixes implemented",
+          "Content strategy for 12+ months",
+          "Schema markup across the site",
+          "3 months of measurement and review",
+        ]}
+        ctaHref="/en/contact/?service=seo-setup"
+        featured
+        featuredBadge="// MOST COMMON"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="SEO Ongoing"
+        nameEn="Ongoing"
+        purpose={`For those who want to <strong>grow consistently</strong> with regular work.`}
+        meta={[
+          { label: "// TIME", value: "6+ month subscription" },
+          { label: "// DELIVERABLE", value: "Growing rankings", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/02 as foundation",
+          "Monthly content building",
+          "Continuous optimization",
+          "Monthly reports",
+          "Direct access to Haukur and Karl",
+        ]}
+        ctaHref="/en/contact/?service=seo-ongoing"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`All engagements are <span class="accent">project-based</span>. No long-term commitments — <span class="accent">no quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="03 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "How long does SEO take to work?",
+          a: "<strong>Technical SEO works immediately</strong> — speed improvements and accessibility fixes show up within days. <strong>Content SEO</strong> takes 3–6 months. On competitive markets 6–12 months.",
+        },
+        {
+          q: "Do you do link building?",
+          a: "We build on <strong>natural link development</strong> — good content others want to reference. <strong>We don't buy links</strong> and we don't use PBN networks.",
+        },
+        {
+          q: "How is success measured?",
+          a: "Organic traffic, rankings on priority keywords, clicks from Search Console, conversion rate, and finally — <strong>customers who come from Google</strong>.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="seo" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for better rankings?"
+    headline={`Should we <span class="accent">look</span> at <span class="gold">where you stand?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

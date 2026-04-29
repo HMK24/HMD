@@ -1,0 +1,422 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC WEB DESIGN SERVICE PAGE — primary language version, lives at /thjonusta/vefhonnun/
+ *
+ * Copy source of truth: docs/copy/services/vefhonnun.md
+ * The English counterpart lives at src/pages/en/services/web-design/index.astro and must always exist.
+ * See docs/language-policy.md.
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/vefhonnun/#service",
+  name: "Vefhönnun & vefþróun",
+  alternateName: "Web design & development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Web design and development",
+  description:
+    "Vefhönnun og vefþróun frá grunni. Lighthouse 100 staðlað, sérsniðið CMS, ekkert WordPress.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Vefhönnun & vefþróun · Sérsniðnar vefsíður · HMD Reykjavík"
+  description="Vefhönnun og vefþróun frá grunni. Lighthouse 100 staðlað, sérsniðið CMS, ekkert WordPress. Tveir bræður í Reykjavík byggja vefi sem virka og skila árangri."
+  path="thjonusta/vefhonnun/"
+  pathEn="services/web-design/"
+  ogImage="/og/vefhonnun.jpg"
+  serviceName="Vefhönnun"
+  keywords="vefhönnun, vefhönnun Ísland, vefhönnun Reykjavík, vefþróun, vefsmíði, hönnun og smíði vefsíðna, sérsniðin vefsíða, fyrirtækjavefur"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/01 — Web" },
+        { label: "// FLOKKUR", value: "Hönnun + smíði" },
+        { label: "// STAKKUR", value: "Astro · Custom CMS" },
+        { label: "// LIGHTHOUSE", value: "95+ staðlað", emphasis: true },
+        { label: "// AFHENDING", value: "6–14 vikur" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 01 — Web"
+      headline={`Vefhönnun &amp;<wbr/> vefþróun.<span class="en">Web design and development</span>`}
+      brief="Hönnuð frá grunni fyrir hraða, aðgengi og leitarvélar. Sérsniðið CMS sem þú átt, engin WordPress áskrift, engin lock-in."
+      ctaLabel="Skoða þjónustu"
+    />
+
+    <Lede text={`Vefur sem hleðst á <span class="accent">undir 1 sek.</span> CMS sem þú átt. <span class="gold">Án milliliða.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Af hverju flestir vefir virka ekki" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Af hverju flestir vefir <span class="accent">virka ekki.</span>`}
+      intro="Flest fyrirtæki eyða 600 þús–2 milljónir í vef sem hleðst hægt, er erfiður að uppfæra og skilar litlu af því sem þau borguðu fyrir. Ekki vegna þess að þau völdu illa, heldur vegna þess að iðnaðurinn er fullur af goðsögnum."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "WordPress er ókeypis og virkar fyrir alla.",
+          realityShort: "WordPress er ókeypis, hosting og plugins kosta 50–200 þús/ár.",
+          realityDetail:
+            "Plus þú ert læstur í kerfi sem þarf endalausar uppfærslur, brotnar reglulega og krefst sérfræðings til að gera nokkurn skapaðan hlut. Hraði er léleg sjálfgefin, öryggi krefst plugins, og þú átt ekki kóðann.",
+        },
+        {
+          myth: "Wix og Squarespace eru hraðir og einfaldir.",
+          realityShort: "Drag-and-drop pallur þýðir hægur, óbýtanlegur vefur með litlu SEO-möguleikum.",
+          realityDetail:
+            "Þú getur ekki flutt vefinn ef þú vilt skipta. Lighthouse score er sjaldan yfir 70. CMS er bundið við pallinn, þú ert að leigja vefinn þinn fyrir 30+ þús/mánuði ævilangt.",
+        },
+        {
+          myth: "Þú þarft framendaframleiðanda OG bakendaframleiðanda.",
+          realityShort: "Fyrir 90% verkefna þarftu hvorugt, þú þarft static-first vef.",
+          realityDetail:
+            "Astro, Next.js og sambærileg verkfæri framleiða stöðugt HTML sem hleðst hraðar en allt sem keyrir á server-side rendering. Bakendi er aðeins nauðsynlegur fyrir gagnvirka eiginleika, sem flestir vefir hafa litlar þarfir fyrir.",
+        },
+        {
+          myth: "Hraði er aukaatriði ef innihaldið er gott.",
+          realityShort: "Hraði er topp 3 ranking factor og 53% notenda hætta við ef síða hleðst í meira en 3 sek.",
+          realityDetail:
+            "Google notar Core Web Vitals sem ranking factor síðan 2021. Hægur vefur þýðir lægri raðanir, færri viðskipti og hærri kostnað á hverja heimsókn í auglýsingum. Hraði er ekki tæknileg krafa, hann er viðskiptaleg krafa.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Hvernig við vinnum" right="Static-first · Custom CMS" />
+    <SectionHeading
+      heading={`Hvernig við <span class="accent">vinnum.</span>`}
+      intro="Hver vefur sem við byggjum byggir á sömu þremur lögum. Þau eru ekki málamiðlanir, þau eru val sem skilar mælanlegri niðurstöðu."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Static-first arkitektúr",
+          desc: "Vefur er stöðugt HTML, frá Astro, sem hleðst úr CDN. Engin server-side rendering, engin database fyrir flest síður, engin runtime áhætta.",
+        },
+        {
+          name: "Sérsniðið CMS sem þú átt",
+          desc: "Karl byggir CMS sniðin að þínu efni, ekki \"skrifaðu allt í blocks\". Þú átt kóðann, þú átt gögnin.",
+        },
+        {
+          name: "Engin lock-in",
+          desc: "Vefurinn er settur á Cloudflare/Vercel/sambærilegt, sem þú getur skipt um. Kóðann ert á GitHub. Database flytjanleg.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Framework", value: "Astro 4+" },
+        { label: "CMS", value: "Custom (Karl)" },
+        { label: "Hosting", value: "Cloudflare" },
+        { label: "Database", value: "D1 / Postgres" },
+        { label: "Image hosting", value: "Cloudflare Images" },
+        { label: "Email/forms", value: "Resend / Workers" },
+        { label: "Analytics", value: "Plausible" },
+        { label: "Repo", value: "GitHub (þú átt)" },
+      ]}
+    >
+      <h3>Hraði er <span class="accent">arkitektúr-val,</span> ekki optimization.</h3>
+      <p>
+        Flest fyrirtæki kaupa hægan vef og reyna síðan að "speed up" hann eftir á með caching, image optimization og plugins. Þetta virkar takmarkað. <strong>Hraði er arkitektúr-val sem þú gerir í upphafi.</strong>
+      </p>
+      <p>
+        Static-first vefur er hraður vegna þess að það er ekkert sem getur tafið, engin database query, engin runtime processing, engin server-side rendering. Cloudflare gefur HTML úr CDN sem er <strong>nálægt notandanum landfræðilega</strong>. Niðurstaðan er Lighthouse 100 staðlað, ekki "við náðum því einu sinni".
+      </p>
+
+      <h3>CMS er ekki <strong>fast</strong>, hann er <span class="accent">sniðinn að þínu efni.</span></h3>
+      <p>
+        WordPress, Webflow, Sanity, Contentful, þetta eru almenn CMS sem reyna að þjóna öllum. Niðurstaðan er að þau þjóna engum vel. <strong>Þú endar með CMS sem hefur 10x fleiri eiginleika en þú þarft, og engan af þeim sem þú raunverulega vilt.</strong>
+      </p>
+      <p>
+        Karl byggir CMS sniðin að þínu efni. Ef þú ert með blogg, fjölmiðla og verkefnalista, þá hefur CMS-ið þrjú ákveðin form, hvert með nákvæmlega þeim reitum sem þú þarft, hvorki meira né minna. <a href="/thjonusta/cms/">Sjá Custom CMS þjónustu</a>.
+      </p>
+
+      <h3>"Engir milliliðir" þýðir <span class="accent">þú getur talað við þann sem byggir.</span></h3>
+      <p>
+        Stærri stofur hafa project managers, account managers, og þá sem raunverulega skrifa kóðann. Þú talar aldrei við þann síðasta. Þetta býr til drottnunarstefnu og hægar ákvarðanir.
+      </p>
+      <p>
+        Hjá HMD eru tveir bræður sem hanna og byggja vefinn. Þú talar beint við þá. Ákvarðanir eru teknar á klukkustundum, ekki vikum. <strong>Þú færð ekki "við bætum þessu á næsta sprint" svar, þú færð "ég laga þetta í dag".</strong>
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir þjónustuformi" />
+    <SectionHeading
+      heading={`Hvað er <span class="accent">innifalið.</span>`}
+      intro={`Innihald þjónustunnar fer eftir hvaða <a href="#engagements">þjónustuformi</a> þú velur. Þetta er það sem er sameiginlegt hjá öllum vefjum sem við byggjum.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Hönnun",
+          items: [
+            { item: "Sérsniðin hönnun frá grunni", spec: "Innifalið", emphasis: true },
+            { item: "Mobile-first responsive", spec: "Allar síður", emphasis: true },
+            { item: "Hönnunarkerfi (design tokens)", spec: "Innifalið", emphasis: true },
+            { item: "Aðgengi (WCAG AA)", spec: "Innifalið", emphasis: true },
+            { item: "Dark/light mode (þegar á við)", spec: "Eftir þörfum" },
+            { item: "Hönnunarsamþykki fyrir kóða", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Smíði & tækni",
+          items: [
+            { item: "Astro 4+ framework", spec: "Staðlað" },
+            { item: "Sérsniðið CMS", spec: "Innifalið", emphasis: true },
+            { item: "Lighthouse 95+ á öllum síðum", spec: "Tryggjað", emphasis: true },
+            { item: "Schema markup", spec: "Allar síður", emphasis: true },
+            { item: "Hreflang fyrir tungumál", spec: "Innifalið", emphasis: true },
+            { item: "GitHub repo", spec: "Þú átt", emphasis: true },
+          ],
+        },
+        {
+          category: "// Innihald & SEO",
+          items: [
+            { item: "Tæknilegt SEO úttekt", spec: "Innifalið", emphasis: true },
+            { item: "Meta tags + OG images", spec: "Allar síður", emphasis: true },
+            { item: "Sitemap + robots.txt", spec: "Sjálfvirkt" },
+            { item: "Search Console innleiðing", spec: "Innifalið", emphasis: true },
+            { item: "301 redirects (við migration)", spec: "Innifalið", emphasis: true },
+            { item: "Image optimization", spec: "Sjálfvirkt" },
+          ],
+        },
+        {
+          category: "// Útgáfa & eftirfylgni",
+          items: [
+            { item: "Cloudflare hosting setup", spec: "Innifalið", emphasis: true },
+            { item: "SSL + DNS", spec: "Sjálfvirkt" },
+            { item: "Backup á GitHub", spec: "Sjálfvirkt" },
+            { item: "30 daga fínstilling eftir útgáfu", spec: "Innifalið", emphasis: true },
+            { item: "Þjálfun á CMS", spec: "2 klst innifalið", emphasis: true },
+            { item: "Vefumsjón áskrift", spec: "Sér í Care" },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// PERFORMANCE PROMISE"
+      heading={`<span class="accent">Lighthouse 100,</span> eða við lögum það.`}
+      body={`Hver vefur sem við útbúum hittir <strong>Lighthouse 100</strong> á desktop og 95+ á mobile í öllum fjórum flokkum (Performance, Accessibility, Best Practices, SEO). Ef það nær því ekki, lögum við það án viðbótar kostnaðar. Þetta er ekki markmið, þetta er skilyrði fyrir afhendingu.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100", label: "Performance" },
+          { num: "100", label: "Accessibility" },
+          { num: "100", label: "Best Practices" },
+          { num: "100", label: "SEO" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Ferli vefsmíði" right="Brief → Design → Build → Ship" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Kynning", time: "// Vika 1", desc: "60 mín brief, 5 dagar af greiningu, ákvörðun um umfang og tímalínu. Skýrt skjal sem báðir aðilar samþykkja áður en hönnun byrjar." },
+        { name: "Hönnun", time: "// Vika 2–4", desc: "Sérsniðin hönnun fyrir hverja síðu, hönnunarkerfi byggt, samþykktarskref. Engin \"við sýnum þér 3 hugmyndir\", þú færð eina vandlega hugsaða hönnun." },
+        { name: "Smíði", time: "// Vika 4–10", desc: "Astro vefur, CMS sniðið að þínu efni, schema markup, image optimization, content uppsetning. Þú sérð útgáfusýn í rauntíma." },
+        { name: "Útgáfa", time: "// Vika 10–14", desc: "DNS skipting, SSL, 301 redirects, Search Console, þjálfun á CMS, 30 daga fínstilling. Eftir það, valfrjáls vefumsjón." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Vefverkefni" right="02 of 12 displayed" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Fjárfestingafyrirtæki. Lighthouse 100, sérsniðið CMS fyrir fjárfestingaskýrslur, þrítyngd (IS/EN/DA)."
+        meta="2024 · 14 vikur"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/verkefni/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brugghús með e-verslun. CMS sem brugghúsið sjálft uppfærir vikulega með nýjum bjórum og atburðum."
+        meta="2023 · 10 vikur"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjár leiðir til að vinna saman" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjár leiðir til að <span class="accent">vinna saman.</span>`}
+      intro="Vefur er ekki einn hlutur. Það fer eftir hvort þú þarft litla síðu, fullt fyrirtækjavef, eða eitthvað milli. Hér eru þrjú þjónustuform sem viðskiptavinir velja oftast."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="Landing Page"
+        nameEn="Lite"
+        purpose={`Fyrir þá sem vilja <strong>eina lending-síðu</strong> sem hleðst hratt og virkar.`}
+        meta={[
+          { label: "// TÍMI", value: "3–5 vikur" },
+          { label: "// AFURÐ", value: "Ein síða", emphasis: true },
+        ]}
+        features={[
+          "Sérsniðin hönnun + smíði",
+          "Mobile-first responsive",
+          "Lighthouse 95+ tryggjað",
+          "Schema markup",
+          "Form með email-svarbréfi",
+          "30 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=web-lite"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="Fyrirtækjavefur"
+        nameEn="Standard"
+        purpose={`Fyrir flest fyrirtæki sem vilja <strong>fullkominn vef</strong> með CMS, blogg og verkefnalista.`}
+        meta={[
+          { label: "// TÍMI", value: "8–12 vikur" },
+          { label: "// AFURÐ", value: "Fullur vefur", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/01 sem grunnur",
+          "8–15 síður (eftir þörfum)",
+          "Sérsniðið CMS",
+          "Tvímála (IS + EN) eða einsmála",
+          "Tæknilegt SEO innleitt",
+          "CMS-þjálfun (2 klst)",
+          "30 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=web-standard"
+        featured
+        featuredBadge="// VINSÆLAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="Sérsniðin smíði"
+        nameEn="Custom"
+        purpose={`Fyrir þá sem þurfa <strong>sérsniðnar lausnir</strong>, e-verslun, fjárfestingakerfi, eða eitthvað sem stöðluð CMS leysa ekki.`}
+        meta={[
+          { label: "// TÍMI", value: "12–20 vikur" },
+          { label: "// AFURÐ", value: "Sérsniðið kerfi", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/02 sem grunnur",
+          "Sérsniðnar gagnagerðir",
+          "API-tenging við önnur kerfi",
+          "Notendakerfi (þegar á við)",
+          "Greiðslukerfi (þegar á við)",
+          "Lengri þjálfun og handbók",
+          "60 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=web-custom"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Allir samningar eru <span class="accent">verkefnamiðaðir</span>. Engar mánaðarlegar áskriftir, engir falskostnaðir á CMS. Endanlegt verð fer eftir umfangi, fjölda síðna og sérsniðnum eiginleikum, <span class="accent">ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="08 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Hvað kostar vefsíða hjá HMD?",
+          a: "Verðið fer eftir umfangi. <strong>Lite</strong> (ein síða) er léttasta þjónustustigið, <strong>Standard</strong> (fyrirtækjavefur með CMS) er það sem flestir velja, <strong>Custom</strong> (sérsniðnar lausnir) er stærsta í umfangi. Við gefum ekki fast verð á síðu, vegna þess að það fer raunverulega eftir hvað þú þarft. <strong>Ekkert tilboð án 30 mín samtals.</strong>",
+        },
+        {
+          q: "Notið þið WordPress?",
+          a: "Nei. Við notum <strong>Astro</strong> (static-first framework) með <strong>sérsniðnu CMS</strong> sem Karl byggir. WordPress hefur ákveðna styrkleika fyrir blogg, en fyrir fyrirtækjavefi er það oftar vandamál en lausn (hraði, öryggi, viðhaldskostnaður).",
+        },
+        {
+          q: "Hvað ef ég þarf að uppfæra vefinn sjálf/ur?",
+          a: "Þú færð <strong>sérsniðið CMS</strong> sem er einfalt að nota fyrir þitt sértilfelli. Engin \"skrifaðu allt í blocks\", bara reitur fyrir titil, undirtitil, mynd og texti, eins og þú þarft. <strong>2 klst þjálfun innifalin</strong>. Eftir það getur þú uppfært allt sjálf/ur, eða valið vefumsjón áskrift.",
+        },
+        {
+          q: "Get ég flutt vefinn ef ég vil skipta um þjónustuaðila?",
+          a: "Já. Allur kóði er á <strong>GitHub repo sem þú átt</strong>. Vefurinn er hostaður á Cloudflare/Vercel/sambærilegu, sem þú getur skipt um. Database (ef þarf) er PostgreSQL á Supabase eða D1, sem er eftir staðla og flytjanlegt. <strong>Engin lock-in.</strong>",
+        },
+        {
+          q: "Hvað um SEO?",
+          a: "Tæknilegt SEO er <strong>innifalið í öllum vefum</strong>: schema markup, hreflang, sitemap, robots.txt, Search Console innleiðing, hraði (Lighthouse 100), aðgengi (WCAG AA), og 301 redirects við migration. Innihalds-SEO og rankings-vinna eru sér þjónusta, sjá <a href=\"/thjonusta/seo/\">SEO þjónustu</a>.",
+        },
+        {
+          q: "Vinnur HMD með erlend fyrirtæki?",
+          a: "Já. Við byggjum <strong>tvímála vefi</strong> (oftast IS + EN) eða einsmála (oftast EN). Fyrir erlend fyrirtæki sem vilja Íslandsmarkað bjóðum við líka SEO og þýðingu á réttu málfari. Verkefni okkar hafa verið með viðskiptavinum í <strong>Bandaríkjunum, Kanada, Norðurlöndum og Evrópu</strong>.",
+        },
+        {
+          q: "Hvað um aðgengi (accessibility)?",
+          a: "Allir vefir okkar hitta <strong>WCAG AA staðla</strong>. Þetta þýðir: lit-andstaða, alt-texti á öllum myndum, lyklaborðs-stýring, screen reader stuðningur, semantic HTML, og focus-merki. Aðgengi er <strong>ekki valkostur</strong> hjá okkur, það er innbyggt frá upphafi.",
+        },
+        {
+          q: "Hvað ef vefurinn brotnar eftir útgáfu?",
+          a: "Á <strong>30 daga fínstillingar tímabilinu</strong> eftir útgáfu lögum við allt án viðbótar kostnaðar. Eftir það mælum við með <a href=\"/thjonusta/vefumsjon/\">vefumsjón áskrift</a>, sem inniheldur uptime monitoring, security patches, og hraðari svartíma. Vefur sem er rétt smíðaður (static-first) brotnar sjaldan, en þegar hann gerir það viljum við vita strax.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="vefhonnun" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í betri vef?"
+    headline={`Eigum við að <span class="accent">byggja</span> <span class="gold">eitthvað?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>

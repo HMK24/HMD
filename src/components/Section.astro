@@ -1,0 +1,38 @@
+---
+/**
+ * Section — case-section wrapper.
+ * Applies standard padding (60px top, 120px bottom) and z-index above grid overlay.
+ *
+ * Use this as the wrapper for every section on a service page or case study.
+ * It pairs naturally with SectionSpecStrip + SectionHeading + content.
+ */
+
+interface Props {
+  /** Optional id for in-page anchor links, e.g. "engagements" */
+  id?: string;
+  /** Extra class names */
+  class?: string;
+}
+
+const { id, class: extraClass = "" } = Astro.props;
+---
+
+<section id={id} class:list={["case-section", extraClass]}>
+  <slot />
+</section>
+
+<style>
+  .case-section {
+    padding-bottom: 120px;
+    padding-top: 60px;
+    position: relative;
+    z-index: var(--z-base);
+  }
+
+  @media (max-width: 900px) {
+    .case-section {
+      padding-bottom: 80px;
+      padding-top: 40px;
+    }
+  }
+</style>

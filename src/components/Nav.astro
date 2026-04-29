@@ -1,0 +1,211 @@
+---
+import { SITE, getNavItems, type Language } from "@data/site";
+
+interface Props {
+  lang: Language;
+  current?: string; // path segment to highlight, e.g. "thjonusta"
+}
+
+const { lang, current = "" } = Astro.props;
+const navItems = getNavItems(lang);
+const status = lang === "is" ? "Tökum við verkefnum" : "Taking on projects";
+const themeTitle = lang === "is" ? "Skipta um þema" : "Toggle theme";
+const otherLang = lang === "is" ? "EN" : "ÍS";
+const otherLangPath = lang === "is" ? "/en/" : "/";
+---
+
+<nav class="main-nav">
+  <a href={lang === "is" ? "/" : "/en/"} class="logo-mark" aria-label={SITE.fullName}>
+    <svg class="logo-svg" aria-hidden="true"><use href="#hmd-logo" /></svg>
+    <span class="logo-meta">
+      <strong>{SITE.name}</strong>
+      Haukur Már Design
+    </span>
+  </a>
+
+  <ul class="nav-center">
+    {
+      navItems.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={[item.href.includes(current) && current ? "current" : ""]}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="nav-right">
+    <span class="live-indicator">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-text">{status}</span>
+    </span>
+    <button class="theme-toggle" type="button" data-theme-toggle title={themeTitle} aria-label={themeTitle}>
+      <span id="theme-icon">◐</span>
+    </button>
+    <a href={otherLangPath} class="lang-pill" aria-label={`Switch to ${otherLang}`}>
+      <span class="active">{lang === "is" ? "IS" : "EN"}</span> / {otherLang}
+    </a>
+  </div>
+</nav>
+
+<style>
+  .main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 16px var(--space-12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: var(--z-nav);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-mono);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo-svg {
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .logo-meta {
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    line-height: 1.3;
+  }
+
+  .logo-meta strong {
+    color: var(--fg);
+    font-weight: 600;
+    display: block;
+  }
+
+  .nav-center {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: var(--type-mono);
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .nav-center a {
+    text-decoration: none;
+    color: var(--fg);
+    padding: 4px 0;
+    transition: color var(--duration-fast);
+  }
+
+  .nav-center a:hover,
+  .nav-center a.current {
+    color: var(--hmd-mint);
+  }
+
+  .nav-right {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--fg-soft);
+  }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--hmd-mint);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+    box-shadow: 0 0 10px var(--hmd-mint);
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.5;
+      transform: scale(0.8);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot {
+      animation: none;
+    }
+  }
+
+  .lang-pill,
+  .theme-toggle {
+    border: 1px solid var(--rule-strong);
+    padding: 5px 10px;
+    border-radius: var(--radius-tight);
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition:
+      border-color var(--duration-fast),
+      color var(--duration-fast);
+    text-decoration: none;
+  }
+
+  .lang-pill:hover,
+  .theme-toggle:hover {
+    border-color: var(--hmd-mint);
+    color: var(--hmd-mint);
+  }
+
+  .lang-pill .active {
+    color: var(--hmd-mint);
+    font-weight: 600;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .main-nav {
+      padding: 14px var(--space-5);
+    }
+    .logo-meta,
+    .nav-center {
+      display: none;
+    }
+    .nav-right {
+      gap: var(--space-2);
+    }
+    .live-text {
+      display: none;
+    }
+  }
+</style>

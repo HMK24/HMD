@@ -1,0 +1,25 @@
+---
+/**
+ * EngagementGrid — 3-column grid wrapper for EngagementCard.
+ * Use as the parent of 3 EngagementCard components.
+ */
+---
+
+<div class="engagements-grid">
+  <slot />
+</div>
+
+<style>
+  .engagements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-16);
+  }
+
+  @media (max-width: 900px) {
+    .engagements-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

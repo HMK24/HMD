@@ -1,0 +1,426 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC GRAPHIC DESIGN SERVICE PAGE — primary, /thjonusta/grafisk/
+ * Copy source: docs/copy/services/grafisk.md
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/grafisk/#service",
+  name: "Grafísk hönnun",
+  alternateName: "Graphic design",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Graphic design",
+  description:
+    "Grafísk hönnun fyrir prent, stafræna miðla og samfélagsmiðla. Sömu hendur sem hanna brand, hanna efni.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Grafísk hönnun · Print, digital, social · HMD Reykjavík"
+  description="Grafísk hönnun fyrir prent, stafræna miðla og samfélagsmiðla. Sömu hendur sem hanna brand, hanna efni. Engir milliliðir, samhangandi sjónræni."
+  path="thjonusta/grafisk/"
+  pathEn="services/graphic/"
+  ogImage="/og/grafisk.jpg"
+  serviceName="Grafísk hönnun"
+  keywords="grafísk hönnun, prentmiðla hönnun, social media hönnun, plakat, bæklingar, illustrasjón, hönnun Reykjavík"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/05 — Graphic" },
+        { label: "// FLOKKUR", value: "Print + digital + social" },
+        { label: "// MIÐLAR", value: "Allir miðlar" },
+        { label: "// AFURÐ", value: "Skjöl + sniðmát", emphasis: true },
+        { label: "// SAMVINNA", value: "Per verkefni eða áskrift" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 05 — Graphic"
+      headline={`Grafísk<wbr/> hönnun.<span class="en">Graphic design</span>`}
+      brief="Hönnun fyrir prent, stafræna miðla, samfélagsmiðla, og hvert annað þar sem brand-ið þitt birtist. Sömu hendur sem byggðu brand, hanna efni."
+      ctaLabel="Skoða þjónustu"
+    />
+
+    <Lede text={`<span class="accent">Sömu hendur,</span> alla miðla. <span class="gold">Engin brand drift.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um grafíska hönnun" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Hvers vegna brand <span class="accent">brotnar</span> í daglegu efni.`}
+      intro="Þú færð flott brand bók. Sex mánuðum síðar, þú lítur á LinkedIn, plakatið og bæklingana, og hvert lítur öðruvísi út. Ekki brand-ið var slæmt, heldur framkvæmdin. Þetta eru fjórar algengar ástæður."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "Við notum freelancera fyrir hvert verkefni, ódýrara.",
+          realityShort: "Hver freelancer hefur sinn smekk og brand brotnar smátt og smátt.",
+          realityDetail:
+            "Þú færð plakat frá freelance A, social posts frá freelance B, bæklingur frá freelance C. Allir eru færir hönnuðir, allir hafa eigin smekk. Niðurstaðan er brand sem er nær uppfylling smekks þeirra en stefnu þinni.",
+        },
+        {
+          myth: "Brand bókin sjálf á að duga.",
+          realityShort: "Brand bók er handbók, ekki framkvæmandi.",
+          realityDetail:
+            "Brand bók segir hvernig hlutirnir eiga að líta út. Hún hannar ekki sjálf. Einhver þarf að skilja stefnu, hafa smekk, og framkvæma rétt. Ef sá sem framkvæmir hefur ekki dýpri skilning á brand-inu, þá kemur smátt og smátt drift.",
+        },
+        {
+          myth: "Canva og Templates leysa þetta.",
+          realityShort: "Canva templates eru almennar, þær virða ekki sérstöku reglu brand-sins.",
+          realityDetail:
+            "Canva er gagnlegt fyrir einstaklinga sem þurfa að gera einföld grafík. Fyrir fyrirtæki með brand eru Canva templates raunverulega vandamál, því þær líta of almennt út og brjóta oft brand-reglur. Þú endar með \"social media stíl\" sem allir aðrir nota.",
+        },
+        {
+          myth: "Hver getur gert grafíska hönnun á 1 klst.",
+          realityShort: "Það er munur á að \"raða hlutum\" og \"hanna með stefnu.\"",
+          realityDetail:
+            "Hver getur sett texta yfir mynd. Það sem reyndur hönnuður gerir, er að velja réttu mynd, réttu typografíu, réttu spacing, réttu litina, byggt á því hvað er verið að segja og við hvern. Þetta tekur tíma og krefst sömu strategískrar þekkingar og brand-vinnan sjálf.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Hvernig við vinnum" right="Brand-respect · System-first" />
+    <SectionHeading
+      heading={`Hvernig við <span class="accent">vinnum.</span>`}
+      intro="Hver grafíska verkefni sem við gerum byggir á sömu þremur lögum. Þetta er hvers vegna efnið okkar lítur eins út yfir alla miðla, ekki vegna fríhand-túlkunar, heldur vegna kerfis."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Brand-respect",
+          desc: "Allt efni virðir kerfi brand-sins. Litir, fontur, spacing, ekki \"líka eins\" heldur nákvæmlega. Ef brand-ið er ekki frá HMD, lærum við það fyrst.",
+        },
+        {
+          name: "Format-mastery",
+          desc: "Print hefur eigin reglur (CMYK, bleed, paper stocks). Digital hefur eigin (RGB, retina, dark mode). Social hefur eigin (aspect ratios, safe zones). Við þekkjum allar.",
+        },
+        {
+          name: "Same hands",
+          desc: "Hauk er aðalhönnuður á öllum verkefnum. Engin \"junior designer fyrir social posts, senior fyrir print\". Þetta tryggir samhangandi smekk yfir öll efni.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Layout", value: "Figma + InDesign" },
+        { label: "Vector", value: "Illustrator" },
+        { label: "Photo", value: "Photoshop + LR" },
+        { label: "Print prep", value: "Acrobat Pro" },
+        { label: "Type", value: "Glyphs (þegar þarf)" },
+        { label: "Files", value: "Native + PDF/X" },
+        { label: "Repo", value: "Dropbox / Drive" },
+        { label: "Print partners", value: "Reykjavík + Akureyri" },
+      ]}
+    >
+      <h3>Brand-respect <span class="accent">fyrst,</span> alltaf.</h3>
+      <p>
+        Ef við hönnuðum brand-ið þitt, þekkjum við öll smáatriði kerfisins. Ef ekki, eyðum við 1–2 klst í að <strong>læra brand-bókina þína</strong> áður en við byrjum nokkurt verkefni. Litakóðar, leyfilegar leturgerðir, layout reglur, ljósmyndastíll.
+      </p>
+      <p>
+        Þetta er sjaldgæft í iðnaðinum. Flest stúdíó og freelancers fá brand bók, kíkja á hana, og fara síðan að hanna eftir eigin smekk. <strong>Við virðum kerfi brand-bókarinnar bókstaflega</strong>, og ef bókin er gallað, segjum við þér og lögum það áður en framkvæmd byrjar.
+      </p>
+
+      <h3>Hvert miðill hefur <span class="accent">sína reglu.</span></h3>
+      <p>
+        Print er ekki bara "stafrænt á blaði". Það hefur eigin reglur: <strong>CMYK litakerfi</strong>, bleed (3 mm yfir kant), paper weight, finishing (matt vs gloss vs uncoated), font hinting fyrir prentun. Við pökkum print-skjöl sem PDF/X-1a, með rétt litakerfi og bleed, tilbúið fyrir hvaða prentstofu sem er.
+      </p>
+      <p>
+        Digital er <strong>RGB</strong>, oft <strong>P3 fyrir retina-skjái</strong>, þarf að virka í dark mode, þarf að ræsast undir 100 ms (image weight), þarf að vera accessible (alt-texti, lit-andstaða). Social media hefur eigin <strong>aspect ratios</strong> per palli, og safe zones fyrir verðlaunarvélar.
+      </p>
+
+      <h3>Sömu hendur þýðir <span class="accent">samhangandi smekk.</span></h3>
+      <p>
+        Hauk vinnur öll grafísk verkefni hjá HMD. Ekki vegna ósveigjanleika, heldur vegna þess að <strong>brand er smekkjarmál</strong>. Smekkur einnar manneskju yfir 50 verkefnum hefur náttúrulega samhangandi þráð. Smekkur 10 freelancera yfir 50 verkefnum hefur 10 mismunandi þræði.
+      </p>
+      <p>
+        Þetta er kostur, ekki ófullkomleiki. Stærri stúdíó dreifa verkefnum yfir mörg teymi til að geta þjónað fleirum, og hver verkefni fær minni einstaklingsathygli. <strong>HMD tekur færri verkefni að sér en gefur hverjum þeirra meiri athygli.</strong>
+      </p>
+
+      <h3>Verkefni sem við vinnum <span class="accent">oft.</span></h3>
+      <p>
+        Plakat fyrir viðburði, bæklingar fyrir vörur eða þjónustur, ársskýrslur, presentation decks fyrir fjárfesta, social media kit (Instagram, LinkedIn, Facebook), email signatures, business cards, menu (fyrir veitingahús), umbúðir (fyrir vörufyrirtæki), pósthentus, banner hönnun fyrir vef og auglýsingar, infographics, illustrasjón fyrir innihald, og print þjónustusamhæfing.
+      </p>
+      <p>
+        Sumir þessara hluta vinnum við sjálf, aðrir krefjast samvinnu (t.d. flókin umbúðaverkefni krefjast prentþjónustu sem við hjálpum þér að velja).
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir þjónustuformi" />
+    <SectionHeading
+      heading={`Hvað er <span class="accent">innifalið.</span>`}
+      intro={`Innihald þjónustunnar fer eftir hvaða <a href="#engagements">þjónustuformi</a> þú velur. Þetta er það sem er sameiginlegt hjá öllum grafískum verkefnum.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Print",
+          items: [
+            { item: "Plakat (öll stærð)", spec: "Innifalið", emphasis: true },
+            { item: "Bæklingar / brochures", spec: "Innifalið", emphasis: true },
+            { item: "Ársskýrslur", spec: "Innifalið", emphasis: true },
+            { item: "Business cards / postcards", spec: "Innifalið", emphasis: true },
+            { item: "PDF/X-1a útflutningur", spec: "Sjálfvirkt" },
+            { item: "Print-aðstoð (þjónustusamhæfing)", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Digital",
+          items: [
+            { item: "Banner hönnun (vef + auglýsingar)", spec: "Innifalið", emphasis: true },
+            { item: "Email signatures", spec: "Innifalið", emphasis: true },
+            { item: "Infographics", spec: "Innifalið", emphasis: true },
+            { item: "Presentation decks (Keynote/Slides)", spec: "Innifalið", emphasis: true },
+            { item: "Newsletter design", spec: "Innifalið", emphasis: true },
+            { item: "Web graphics (heroes, illustrations)", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Social",
+          items: [
+            { item: "Instagram (post + story + reel covers)", spec: "Innifalið", emphasis: true },
+            { item: "LinkedIn (post + cover)", spec: "Innifalið", emphasis: true },
+            { item: "Facebook (post + cover)", spec: "Innifalið", emphasis: true },
+            { item: "TikTok / YouTube thumbnails", spec: "Innifalið", emphasis: true },
+            { item: "Sniðmát fyrir teymið", spec: "Figma library", emphasis: true },
+            { item: "Animated formats", spec: "Eftir þörfum" },
+          ],
+        },
+        {
+          category: "// Eign & afhending",
+          items: [
+            { item: "Allir vector-skjalir (AI/SVG)", spec: "Þú átt", emphasis: true },
+            { item: "Allir layout-skjalir (InDesign/Figma)", spec: "Þú átt", emphasis: true },
+            { item: "Print-tilbúin PDF", spec: "Innifalið", emphasis: true },
+            { item: "Web-tilbúin formats (PNG/WebP/SVG)", spec: "Innifalið", emphasis: true },
+            { item: "Sniðmát fyrir endurnotkun", spec: "Innifalið", emphasis: true },
+            { item: "30 daga fínstilling", spec: "Innifalið", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// SAME-HANDS PROMISE"
+      heading={`<span class="accent">Sömu hendur</span> á öllum verkefnum.`}
+      body={`Hauk hannar öll grafísk verkefni hjá HMD. Engin junior/senior skipting, engin "við úthlutum þessu á einhvern í teyminu". <strong>Þú færð sömu hendur á plakatið og á LinkedIn post-ið.</strong> Niðurstaðan er brand sem helst samhangandi yfir tíma og miðla.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "1", label: "Hönnuður" },
+          { num: "100%", label: "Brand-respect" },
+          { num: "0", label: "Outsourcing" },
+          { num: "10+ ár", label: "Brand-tengd hönnun" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Grafískt ferli" right="Brief → Sketch → Design → Deliver" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Brief", time: "// Dagur 1", desc: "30 mín brief, brand-respect verið kannað, deadline og umfang skilgreint. Skýrt skjal sem báðir aðilar samþykkja." },
+        { name: "Sketch", time: "// Dagur 2–4", desc: "Frumdrög í Figma eða pappír, hugmyndagreining. Þú færð ekki \"veldu eitt af þremur\", heldur eitt vandlega hugsað concept með rökum." },
+        { name: "Design", time: "// Dagur 4–10", desc: "Fullnaðan hönnun, með rétt litum, fontur, spacing. 1–2 endurmatur með athugasemdum, ekki endalaus rounds." },
+        { name: "Deliver", time: "// Dagur 10–14", desc: "Allir skjalir afhendir í réttum sniðum, print-skjöl tilbúin fyrir prentstofu, social media kit í Figma library. 30 daga fínstilling." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Grafísk verkefni" right="02 of 14 displayed" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/verkefni/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Mánaðarleg grafíska áskrift. Umbúðir nýrra bjóra, social posts, atburðatengd plakat, ársskýrsla."
+        meta="Áskrift síðan 2023"
+        thumbVariant="thumb-brewery"
+      />
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Quarterly fjárfestingaskýrslur. 60 síðu skjal, samhangandi við vef brand. Print + digital útgáfa."
+        meta="2024 · Quarterly retainer"
+        thumbVariant="thumb-fintech"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjár leiðir til að vinna saman" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjár leiðir til að <span class="accent">vinna saman.</span>`}
+      intro="Grafísk hönnun er ekki einn hlutur. Það fer eftir hvort þú þarft eitt verkefni, samvinnu yfir kampavín, eða stöðuga áskrift. Hér eru þrjú þjónustuform."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="Single Project"
+        nameEn="Project"
+        purpose={`Fyrir <strong>eitt verkefni</strong> sem þú þarft að klára, plakat, ársskýrslu, social campaign.`}
+        meta={[
+          { label: "// TÍMI", value: "1–4 vikur" },
+          { label: "// AFURÐ", value: "Skjöl", emphasis: true },
+        ]}
+        features={[
+          "Ein verkefnaáhersla",
+          "Brand-respect verið kannað",
+          "Eitt vandlega hugsað concept",
+          "1–2 endurmatur með athugasemdum",
+          "Allir skjalir afhendir",
+          "30 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=graphic-project"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="Campaign"
+        nameEn="Campaign"
+        purpose={`Fyrir fyrirtæki sem þurfa <strong>samhangandi efni</strong> fyrir launch, viðburð, eða árstíðabundna campaign.`}
+        meta={[
+          { label: "// TÍMI", value: "4–8 vikur" },
+          { label: "// AFURÐ", value: "Heildarpakki", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/01 sem grunnur",
+          "5–15 skyld verkefni",
+          "Sameiginleg sjónræn grunnur",
+          "Print + digital + social útgáfur",
+          "Sniðmát fyrir teymið",
+          "Coordination við aðrar deildir",
+          "60 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=graphic-campaign"
+        featured
+        featuredBadge="// VINSÆLAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="Design Retainer"
+        nameEn="Retainer"
+        purpose={`Fyrir vörufyrirtæki með <strong>stöðug grafíska þörf</strong>, mánaðarlegir social posts, ný markaðsefni, atburðir.`}
+        meta={[
+          { label: "// TÍMI", value: "Mánaðarleg áskrift" },
+          { label: "// AFURÐ", value: "Stöðug hönnun", emphasis: true },
+        ]}
+        features={[
+          "Skuldbinding 20–40 klst/mán",
+          "Forgangslisti uppfærður vikulega",
+          "Beint Slack samskipti",
+          "Mánaðarleg framkvæmd",
+          "Brand bók viðhaldin",
+          "Quarterly review",
+        ]}
+        ctaHref="/samband/?service=graphic-retainer"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Allir samningar eru <span class="accent">verkefnamiðaðir</span> nema áskriftin. Sömu hendur á öllum verkefnum, alltaf. <span class="accent">Ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="08 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Þarf brand-ið mitt að vera frá HMD til að þið vinnið grafísk verkefni?",
+          a: "Nei, þú getur komið með brand frá öðru stúdíói. Áður en við byrjum, eyðum við 1–2 klst í að <strong>læra brand-bókina þína</strong>, til að tryggja að við virðum kerfið rétt. Ef brand-bókin er ófullkomin, segjum við þér og <a href=\"/thjonusta/brand/\">bjóðum brand þjónustu</a> til að laga.",
+        },
+        {
+          q: "Vinnur þið með print-stofur?",
+          a: "Já. Við höfum reglulega samvinnu við <strong>Reykjavík og Akureyri prentstofur</strong> sem við treystum. Við pökkum print-skjöl í PDF/X-1a með rétt litakerfi og bleed, tilbúið fyrir hvaða prentstofu sem er. Við hjálpum þér líka að velja paper stock og finishing.",
+        },
+        {
+          q: "Hvað um stærri kampaníur með video?",
+          a: "Við hönnum thumbnails, intro screens, lower-thirds, og still frames. <strong>Við gerum ekki video editing</strong>, en við vinnum reglulega með video-aðilum sem við getum mælt með. Allir grafískir hlutir í video-kampaníum koma frá okkur.",
+        },
+        {
+          q: "Get ég uppfært sniðmát sjálf/ur?",
+          a: "Já. Við útvegum <strong>Figma library</strong> með templates fyrir social media, slide decks, og email. Teymið þitt getur uppfært þau með nýjum texta og myndum, og brand-ið helst samhangandi.",
+        },
+        {
+          q: "Hvernig vinnur áskrift-ferlið?",
+          a: "Þú færð <strong>20–40 klst á mánuði</strong> sem þú getur notað í hvaða grafíska verkefni sem er. Forgangslisti er uppfærður vikulega gegnum Slack. <strong>Ónotaðar klst flytjast ekki á næsta mánuð</strong>, þetta er ekki \"credit\" heldur skuldbinding um athygli.",
+        },
+        {
+          q: "Hvað um photo retouching og illustrasjón?",
+          a: "Photo retouching (litur, exposure, basic compositing) er innifalið. <strong>Heavy retouching</strong> (fjarlæging fólks, samsetningar) er sér tilboð. <strong>Illustrasjón</strong> (vector eða stafrænt málverk) er innifalið ef það samræmast brand-i. Custom illustrasjón-stíll fyrir nýtt brand er sér.",
+        },
+        {
+          q: "Hvað um motion / animated graphics?",
+          a: "Einfaldar animasjónir (loading states, hover effects, simple GIFs) eru innifaldar. <strong>Flóknari motion graphics</strong> (After Effects, complex sequences) eru sér tilboð, eða við tengjum þig við motion designer sem við vinnum oft með.",
+        },
+        {
+          q: "Hvað ef við þurfum eitthvað hraðar (rush)?",
+          a: "Stundum. Við tökum <strong>rush jobs með 50% álag</strong> ef þeir falla inn í dagskrána okkar. Áskriftaraðilar fá forgang. <strong>Stöðug pressure</strong> er ekki sjálfbær fyrir hvorugan aðila, og við erum heiðarleg um hvort við getum klárað á réttum tíma.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="grafisk" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í betra efni?"
+    headline={`Eigum við að <span class="accent">hanna</span> <span class="gold">eitthvað?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>

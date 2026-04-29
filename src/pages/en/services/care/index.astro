@@ -1,0 +1,430 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH WEB CARE SERVICE PAGE — secondary localization, /en/services/care/
+ * Copy source: docs/copy/services/vefumsjon.md (English section)
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/care/#service",
+  name: "Web care & maintenance",
+  alternateName: "Vefumsjón",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Website maintenance",
+  description:
+    "Monthly care for sites that need to keep working. Monitoring, security, performance, incident response. 99.9%+ uptime SLA.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="Web Care & Maintenance · Tune-up, Standard, Premium · HMD Reykjavík"
+  description="Web maintenance for sites that need to keep working. Monthly updates, security monitoring, performance optimization, and 24/7 incident response. Three tiers."
+  path="en/services/care/"
+  pathEn="thjonusta/vefumsjon/"
+  ogImage="/og/vefumsjon.jpg"
+  serviceName="Care"
+  keywords="web maintenance Iceland, website care, uptime monitoring, hosting Reykjavik, security patches, ongoing web support"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/06 — Care" },
+        { label: "// CATEGORY", value: "Maintenance + Monitoring" },
+        { label: "// MODEL", value: "Monthly subscription" },
+        { label: "// RESPONSE TIME", value: "1–4 hrs" },
+        { label: "// COVERAGE", value: "24/7 monitoring", emphasis: true },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 06 — Care"
+      headline={`Web<wbr/> care.<span class="en">Vefumsjón og viðhald</span>`}
+      brief="Monthly care for sites that need to keep working. Updates, security monitoring, performance fixes, and incident response when something breaks."
+      ctaLabel="View tiers"
+    />
+
+    <Lede text={`A site that works today <span class="accent">won't work in June</span> without care. <span class="gold">No excuses.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Web maintenance myths debunked" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`Why websites <span class="accent">decay.</span>`}
+      intro="A website isn't \"set-and-forget.\" It's a system that needs monitoring and maintenance like any other technical setup. Companies that think otherwise end up with broken sites at the worst time. Four common myths."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "The site is launched — nothing more to do.",
+          realityShort: "Every site needs maintenance, whether you see it or not.",
+          realityDetail:
+            "Dependencies update, security patches come out, hosting platforms change APIs, browsers get new versions. A site that sits 12 months without maintenance is a site with open security holes and probably something broken you haven't noticed.",
+        },
+        {
+          myth: "Cloudflare/Vercel handle everything.",
+          realityShort: "Hosting is infrastructure. Application-level maintenance is yours.",
+          realityDetail:
+            "Cloudflare handles hosting, SSL, CDN. It doesn't handle code dependencies, broken forms, broken links, content drift, performance regressions, or new SEO requirements from Google. That's on you, or someone you pay for.",
+        },
+        {
+          myth: "We'll see it right away if something breaks.",
+          realityShort: "Problems are usually discovered when a customer complains.",
+          realityDetail:
+            "A site can be down for hours before anyone notices. Forms can be broken for days. Payment systems can lose transactions without it showing up in normal traffic. Monitoring isn't \"nice to have\" — it's how you know what's happening.",
+        },
+        {
+          myth: "A retainer is just a recurring fee.",
+          realityShort: "A care retainer is insurance against expensive incidents.",
+          realityDetail:
+            "One hour of downtime on a Black Friday sale costs more than a year's retainer. A retainer buys you priority access to time, not just regular work. When something breaks, you want to know someone is ready to respond, not hope a freelancer happens to have time.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Three layers of care" right="Monitor · Maintain · Respond" />
+    <SectionHeading
+      heading={`Three layers of <span class="accent">care.</span>`}
+      intro="Care at HMD is built on three layers that work together. Missing one means the other two aren't enough."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Monitor",
+          desc: "Uptime checks, error tracking, performance monitoring, security scanning. You always know what's happening.",
+        },
+        {
+          name: "Maintain",
+          desc: "Monthly dependency updates, security patches, content tweaks, performance optimization. The site stays fresh.",
+        },
+        {
+          name: "Respond",
+          desc: "When something breaks, someone is there. SLA on response time — same evening or within an hour depending on tier.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Uptime", value: "Better Stack" },
+        { label: "Error tracking", value: "Sentry" },
+        { label: "Performance", value: "CF Analytics" },
+        { label: "Security", value: "Snyk + CF WAF" },
+        { label: "Backups", value: "GitHub + R2" },
+        { label: "Status page", value: "Better Stack" },
+        { label: "Communication", value: "Slack + Email" },
+        { label: "On-call", value: "HMD (Premium)" },
+      ]}
+    >
+      <h3>Monitoring is <span class="accent">infrastructure,</span> not optional.</h3>
+      <p>
+        Before we start maintaining the site, we set up the <strong>monitoring foundation</strong>. Better Stack checks uptime every 30 seconds, Sentry logs every JavaScript error with stack trace, Cloudflare Analytics shows performance metrics over time. You get a public status page you can show customers.
+      </p>
+      <p>
+        This means when something happens, <strong>we know first</strong>, not you. Many problems are solved before anyone notices, and when a customer does complain we can say "we're already working on it" with timestamps and incident report.
+      </p>
+
+      <h3>Monthly maintenance is <span class="accent">prevention,</span> not repair.</h3>
+      <p>
+        Every month includes the same routine: update <strong>npm dependencies</strong> (with testing), apply <strong>security patches</strong>, check <strong>broken links</strong> and fix them, verify <strong>Lighthouse scores</strong> and fix regressions, review <strong>Search Console</strong> and resolve 404 errors or indexing issues.
+      </p>
+      <p>
+        This isn't "fix bugs as they come up" — it's <strong>preventing problems before they happen</strong>. A site that gets monthly care rarely has major incidents, because small problems get fixed before they grow.
+      </p>
+
+      <h3>Incident response is <span class="accent">not heroics,</span> it's a system.</h3>
+      <p>
+        When something breaks, a <strong>system</strong> kicks in — not ad-hoc panic. Monitoring logs the incident, Slack notification reaches HMD, the on-call person confirms within SLA time (1 hour Premium, 4 hours Standard), incident is logged in Linear with all details. <strong>You get an update every 15 minutes until it's fixed.</strong>
+      </p>
+      <p>
+        After the incident, we run a <strong>post-mortem</strong>: what happened, why, how do we prevent it next time. This becomes part of the monitoring rules so the same problem doesn't repeat.
+      </p>
+
+      <h3>Backup and disaster recovery <span class="accent">before you need them.</span></h3>
+      <p>
+        All our sites have <strong>two backup paths</strong>: GitHub repo (code) snapshotted daily, and database backup on R2 replicated across regions. <strong>A site can be restored from scratch in 30 minutes</strong>, not "we hope there's a backup somewhere."
+      </p>
+      <p>
+        DNS records are documented, hosting credentials are in 1Password you have access to, and we run an <strong>annual disaster recovery test</strong> to confirm everything works. You don't want to discover the backup didn't work when you need it.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By tier" />
+    <SectionHeading
+      heading={`What's <span class="accent">included.</span>`}
+      intro={`What you get depends on which <a href="#engagements">tier</a> you choose. Here's what's shared across all tiers, the foundation every care engagement builds on.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Monitoring",
+          items: [
+            { item: "Uptime monitoring (30s checks)", spec: "All tiers", emphasis: true },
+            { item: "Error tracking (Sentry)", spec: "All tiers", emphasis: true },
+            { item: "Performance monitoring", spec: "All tiers", emphasis: true },
+            { item: "Security scanning", spec: "All tiers", emphasis: true },
+            { item: "Public status page", spec: "Included", emphasis: true },
+            { item: "SSL expiry alerts", spec: "Automatic" },
+          ],
+        },
+        {
+          category: "// Monthly maintenance",
+          items: [
+            { item: "Dependency updates", spec: "Monthly", emphasis: true },
+            { item: "Security patches", spec: "As needed" },
+            { item: "Broken links audit", spec: "Monthly" },
+            { item: "Lighthouse audit", spec: "Monthly", emphasis: true },
+            { item: "Search Console review", spec: "Monthly", emphasis: true },
+            { item: "Content tweaks", spec: "By tier" },
+          ],
+        },
+        {
+          category: "// Backup & security",
+          items: [
+            { item: "Daily GitHub snapshot", spec: "Automatic", emphasis: true },
+            { item: "Database backup on R2", spec: "Daily" },
+            { item: "Multi-region replication", spec: "Premium" },
+            { item: "1Password access", spec: "Included", emphasis: true },
+            { item: "Disaster recovery test", spec: "Annual" },
+            { item: "Cloudflare WAF rules", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Incident response",
+          items: [
+            { item: "Slack notification setup", spec: "Included", emphasis: true },
+            { item: "Response time SLA", spec: "By tier", emphasis: true },
+            { item: "24/7 on-call", spec: "Premium", emphasis: true },
+            { item: "Post-mortem documentation", spec: "Every incident" },
+            { item: "15 min updates during incidents", spec: "Included", emphasis: true },
+            { item: "Monthly reports", spec: "Everything that happened" },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// SLA PROMISE"
+      heading={`<span class="accent">99.9% uptime,</span> or you get money back.`}
+      body={`Every retainer includes a <strong>99.9% uptime SLA</strong>, meaning under 8.7 hours of downtime per year. If we don't hit it, you get a <strong>proportional refund</strong>. This isn't a target, it's a commitment we stand behind.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "99.9%", label: "Uptime SLA" },
+          { num: "1h", label: "Premium response" },
+          { num: "24/7", label: "Monitoring" },
+          { num: "100%", label: "Backup verified" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Care process" right="Onboarding → Monthly → Optimize → Respond" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Onboarding", time: "// Week 1", desc: "Technical audit of existing site, monitoring set up, backup verified, runbook written. One-time, free for retainer clients." },
+        { name: "Monthly run", time: "// Monthly", desc: "Dependency updates, security patches, Lighthouse audit, Search Console review, broken links fix. Monthly report with everything that was done." },
+        { name: "Optimization", time: "// Quarterly", desc: "Larger work, performance refactor, SEO regression fix, accessibility audit, infrastructure review. Time you decide where to put." },
+        { name: "Incident", time: "// 24/7 (Premium)", desc: "When something breaks, a system kicks in. Response SLA, 15 min updates, post-mortem documented. You don't stay awake, we do." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Care projects" right="02 of 06 displayed" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Investment firm on Premium tier. 24/7 monitoring, 1 hour response, multi-region backups. Zero incidents in 14 months."
+        meta="Premium · since 2024"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/en/work/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brewery on Standard tier. Monthly maintenance, 4 hour response. 99.97% uptime over 24 months."
+        meta="Standard · since 2023"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three care tiers" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three <span class="accent">care tiers.</span>`}
+      intro="Web care isn't one thing. It depends on how important the site is to the business, how fast you need incident response, and whether you need 24/7 on-call. Here are three tiers."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="Tune-Up"
+        nameEn="One-time"
+        purpose={`For sites needing <strong>one deep maintenance pass</strong> without a long-term contract.`}
+        meta={[
+          { label: "// TIME", value: "1–2 weeks" },
+          { label: "// DELIVERABLE", value: "Fixed site", emphasis: true },
+        ]}
+        features={[
+          "Technical audit",
+          "All dependencies updated",
+          "Security patches applied",
+          "Performance optimization",
+          "Broken links fix",
+          "SEO regression fix",
+          "Report with all changes",
+        ]}
+        ctaHref="/en/contact/?service=care-tuneup"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="Standard Care"
+        nameEn="Monthly"
+        purpose={`For most companies wanting <strong>continuous care</strong> without a tech person on the team.`}
+        meta={[
+          { label: "// TIME", value: "Monthly subscription" },
+          { label: "// DELIVERABLE", value: "Stable site", emphasis: true },
+        ]}
+        features={[
+          "Everything in Tune-Up as foundation",
+          "Monthly maintenance",
+          "24/7 monitoring + alerts",
+          "4 hour incident response",
+          "Email + Slack communication",
+          "Monthly reports",
+          "99.9% uptime SLA",
+          "Quarterly optimization",
+        ]}
+        ctaHref="/en/contact/?service=care-standard"
+        featured
+        featuredBadge="// MOST POPULAR"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="Premium Care"
+        nameEn="Priority"
+        purpose={`For sites that <strong>can't go down</strong>, e-commerce, investment systems, mission-critical apps.`}
+        meta={[
+          { label: "// TIME", value: "Monthly subscription" },
+          { label: "// DELIVERABLE", value: "Priority care", emphasis: true },
+        ]}
+        features={[
+          "Everything in Standard as foundation",
+          "1 hour incident response (24/7)",
+          "Slack + phone on-call",
+          "Multi-region backups",
+          "Quarterly disaster recovery test",
+          "Priority on optimization time",
+          "Direct access to Karl",
+          "99.95% uptime SLA",
+        ]}
+        ctaHref="/en/contact/?service=care-premium"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`All retainers include a <span class="accent">99.9%+ uptime SLA</span> with refund if we don't hit it. No commitments longer than 3 months, you can cancel any time. <span class="accent">No quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="08 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Does my site need to be from HMD for me to buy care?",
+          a: "No. We take on care for <strong>sites others have built</strong>, as long as they're on tech we know (Astro, Next.js, Nuxt, custom Node/Python). Onboarding includes a technical audit where we document everything and set up monitoring.",
+        },
+        {
+          q: "Can I cancel the retainer any time?",
+          a: "Yes. <strong>No commitments longer than 3 months</strong>. After the first 3 months, you can cancel with 30 days notice. We hand over all monitoring data, runbook, and 1Password access so the next provider can take over.",
+        },
+        {
+          q: "What's the difference between Standard and Premium?",
+          a: "<strong>Response time</strong> (4 hr vs 1 hr), <strong>backup architecture</strong> (single-region vs multi-region), <strong>SLA</strong> (99.9% vs 99.95%), and <strong>access</strong> (email/Slack vs Slack + phone). Premium is for sites that <strong>lose money</strong> on downtime. Standard is for most everything else.",
+        },
+        {
+          q: "What if the site breaks on a Sunday morning?",
+          a: "On <strong>Premium tier</strong> we're on-call 24/7 with 1 hour response, including weekends and holidays. On <strong>Standard tier</strong> we respond weekdays 8 AM–10 PM with 4 hour response, and weekends/holidays on a best-effort basis (usually under 8 hours). <strong>Tune-Up</strong> has no SLA, you'd need to request a new quote.",
+        },
+        {
+          q: "What's included in \"monthly maintenance\"?",
+          a: "<strong>Dependency updates</strong> (npm, pip, gem), <strong>security patches</strong>, <strong>broken links audit</strong>, <strong>Lighthouse score check</strong> with regression fixes, <strong>Search Console review</strong> with 404 fixes and indexing issues, <strong>SSL and DNS check</strong>, and <strong>backup verification</strong>. All documented in a monthly report.",
+        },
+        {
+          q: "What if I want to change something on the site?",
+          a: "<strong>Small changes</strong> (text, images, new blog posts) are included in Standard and Premium (up to 2 hrs/month). <strong>Larger changes</strong> (new page, new feature) are a separate quote, or you can upgrade to <a href=\"/en/services/cms/\">Ongoing Development retainer</a>.",
+        },
+        {
+          q: "Where's my data? Can I access it?",
+          a: "All <strong>monitoring tools</strong> (Better Stack, Sentry, Cloudflare) are in your own accounts, which we manage with access you share. <strong>Backups</strong> are on a GitHub repo you own and an R2 bucket in your Cloudflare account. <strong>You own everything</strong>, we just manage it for you.",
+        },
+        {
+          q: "What if HMD stops? Or you're busy?",
+          a: "All runbooks, credentials, and monitoring are in a <strong>1Password vault you have access to</strong>. Every site is documented so <strong>another developer can take over</strong> without starting from scratch. This is built into our onboarding, not a \"just in case\".",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="vefumsjon" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for a worry-free site?"
+    headline={`Should we <span class="accent">watch</span> <span class="gold">your site?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

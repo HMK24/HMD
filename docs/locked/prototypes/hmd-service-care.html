@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vefumsjón & viðhald · Tune-up, Standard, Premium · HMD Reykjavík</title>
+<meta name="description" content="Vefumsjón fyrir vefi sem þurfa að virka. Mánaðarleg uppfærsla, öryggismonitoring, performance optimization, og 24/7 incident response. Þrjú þjónustustig.">
+<meta name="keywords" content="vefumsjón, vefþjónusta, viðhald á vef, vefhýsing, website maintenance, security monitoring, performance, Reykjavík">
+<link rel="canonical" href="https://hmd.is/thjonusta/vefumsjon/">
+
+<link rel="alternate" hreflang="is" href="https://hmd.is/thjonusta/vefumsjon/">
+<link rel="alternate" hreflang="en" href="https://hmd.is/en/services/care/">
+<link rel="alternate" hreflang="x-default" href="https://hmd.is/thjonusta/vefumsjon/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vefumsjón · Þrjú þjónustustig · HMD">
+<meta property="og:description" content="Vefurinn þinn er ekki sett-og-gleymt — hann þarfnast viðhalds. Þrjú þjónustustig.">
+<meta property="og:url" content="https://hmd.is/thjonusta/vefumsjon/">
+<meta property="og:image" content="https://hmd.is/og/vefumsjon.jpg">
+<meta property="og:locale" content="is_IS">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vefumsjón · HMD Reykjavík">
+<meta name="twitter:description" content="Mánaðarleg umsjón fyrir vefi sem þurfa að virka.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://hmd.is/thjonusta/vefumsjon/#service",
+      "name": "Vefumsjón",
+      "alternateName": "Website Maintenance",
+      "provider": { "@type": "ProfessionalService", "name": "HMD — Haukur Már Design", "url": "https://hmd.is" },
+      "areaServed": ["IS", "EU"],
+      "serviceType": "Website Maintenance",
+      "description": "Mánaðarleg vefumsjón með öryggismonitoring, performance optimization og incident response. Þrjú þjónustustig fyrir mismunandi þarfir."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Hvers vegna þarf ég vefumsjón?", "acceptedAnswer": { "@type": "Answer", "text": "Vefur er ekki sett-og-gleymt. Tækni eldist, dependencies fá öryggisuppfærslur, content þarfnast uppfærslna, og performance hrakar smám saman ef enginn fylgist með. Vefur sem virkaði árið 2023 getur verið hægur eða óöruggur 2026 ef enginn hefur viðhaldið honum." } },
+        { "@type": "Question", "name": "Get ég gert þetta sjálf/ur?", "acceptedAnswer": { "@type": "Answer", "text": "Þú getur lært grunnatriðin og gert mörgu sjálf/ur — content updates, basic plugin/dependency uppfærslur. Það sem þú getur ekki gert sjálf/ur: 24/7 monitoring, security incident response, performance optimization á tæknilegu lagi. Þetta er það sem við bjóðum upp á í Standard og Premium pökkum." } },
+        { "@type": "Question", "name": "Hvað ef vefurinn minn er ekki gerður af HMD?", "acceptedAnswer": { "@type": "Answer", "text": "Það fer eftir tæknistakkanum. Við vinnum með Astro, Next.js, og static-first arkitektúr. Við vinnum ekki með WordPress (þú þarft annan partner fyrir það). Við gerum architecture review fyrst til að meta hvort við getum stutt vefinn þinn." } },
+        { "@type": "Question", "name": "Hver er munurinn á Tune-Up og Standard Care?", "acceptedAnswer": { "@type": "Answer", "text": "Tune-Up er ein-skipta tæknileg úttekt og fixar — hentar þegar þú þarft að bæta núverandi vef en vilt ekki binda þig í áskrift. Standard Care er mánaðarleg áskrift með stöðugri vinnu, monitoring, og support. Tune-Up gefur þér betri snapshot, Standard Care gefur þér betri þróun yfir tíma." } },
+        { "@type": "Question", "name": "Hvað er innifalið í incident response?", "acceptedAnswer": { "@type": "Answer", "text": "Þegar eitthvað brotnar (vefurinn dettur niður, security alert, performance issue) bregðumst við við innan svartímans (4 klst í Standard, 1 klst í Premium). Við greinum vandamálið, lögum það, og skrifum incident report. Við teljum ekki klst á slíkri vinnu — það er innifalið." } },
+        { "@type": "Question", "name": "Get ég bætt við klst eða breytt pakka?", "acceptedAnswer": { "@type": "Answer", "text": "Já. Aukatímar eru hægt að panta hvenær sem er. Pakkabreyting (frá Standard upp í Premium) virkar frá næsta mánuði. Niðurlengingar (frá Premium niður í Standard) krefjast 30 daga uppsagnar." } },
+        { "@type": "Question", "name": "Er hosting innifalið?", "acceptedAnswer": { "@type": "Answer", "text": "Hosting er ekki innifalið í verðinu en við hjálpum þér með setup á Cloudflare/Vercel/sambærilegu og greiðum hosting fyrir hönd þína ef þú vilt (við gefum þér nákvæman kostnað). Cloudflare er ódýrt — undir 1.500 ISK á mánuði fyrir flesta vefi." } },
+        { "@type": "Question", "name": "Hvað um GDPR og lagaleg atriði?", "acceptedAnswer": { "@type": "Answer", "text": "GDPR-samræmi er innbyggt í okkar vinnu — privacy policy, cookie consent, data handling. Við endurskoðum mánaðarlega og bætum við þegar reglur breytast. Cookie banners eru sett upp í Standard og Premium pökkum innifalið." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "HMD", "item": "https://hmd.is" },
+        { "@type": "ListItem", "position": 2, "name": "Þjónusta", "item": "https://hmd.is/thjonusta/" },
+        { "@type": "ListItem", "position": 3, "name": "Vefumsjón", "item": "https://hmd.is/thjonusta/vefumsjon/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hmd-navy: #030016;
+    --hmd-mint: #12DA86;
+    --hmd-gold: #FFCD27;
+    --hmd-cream: #FAFAF7;
+    --bg: #050010;
+    --bg-warm: #080018;
+    --bg-elevated: #0C0420;
+    --fg: var(--hmd-cream);
+    --fg-soft: rgba(250, 250, 247, 0.65);
+    --fg-mute: rgba(250, 250, 247, 0.4);
+    --rule: rgba(250, 250, 247, 0.12);
+    --rule-strong: rgba(250, 250, 247, 0.25);
+    --grid-line: rgba(250, 250, 247, 0.04);
+    --logo-fill: var(--hmd-cream);
+    --bad-color: #FF6B6B;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --bg: #F4F2EC; --bg-warm: #EDE9DD; --bg-elevated: #FAFAF7;
+      --fg: var(--hmd-navy); --fg-soft: rgba(3,0,22,0.7); --fg-mute: rgba(3,0,22,0.45);
+      --rule: rgba(3,0,22,0.15); --rule-strong: rgba(3,0,22,0.3);
+      --grid-line: rgba(3,0,22,0.04); --logo-fill: var(--hmd-navy);
+      --bad-color: #C53030;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F4F2EC; --bg-warm: #EDE9DD; --bg-elevated: #FAFAF7;
+    --fg: var(--hmd-navy); --fg-soft: rgba(3,0,22,0.7); --fg-mute: rgba(3,0,22,0.45);
+    --rule: rgba(3,0,22,0.15); --rule-strong: rgba(3,0,22,0.3);
+    --grid-line: rgba(3,0,22,0.04); --logo-fill: var(--hmd-navy);
+    --bad-color: #C53030;
+  }
+  :root[data-theme="dark"] {
+    --bg: #050010; --bg-warm: #080018; --bg-elevated: #0C0420;
+    --fg: var(--hmd-cream); --fg-soft: rgba(250,250,247,0.65); --fg-mute: rgba(250,250,247,0.4);
+    --rule: rgba(250,250,247,0.12); --rule-strong: rgba(250,250,247,0.25);
+    --grid-line: rgba(250,250,247,0.04); --logo-fill: var(--hmd-cream);
+    --bad-color: #FF6B6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: 'Manrope', system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px); background-size: calc((100vw - 96px) / 12) 100%; background-position: 48px 0; z-index: 1; }
+  ::selection { background: var(--hmd-mint); color: var(--hmd-navy); }
+  a { color: inherit; }
+
+  /* NAV */
+  nav.main-nav { position: fixed; top: 0; left: 0; right: 0; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); font-family: 'JetBrains Mono', monospace; }
+  .logo-mark { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+  .logo-svg { height: 28px; width: 28px; flex-shrink: 0; }
+  .logo-svg .letter { fill: var(--logo-fill); }
+  .logo-meta { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-mute); line-height: 1.3; }
+  .logo-meta strong { color: var(--fg); font-weight: 600; display: block; }
+  .nav-center { display: flex; gap: 28px; list-style: none; font-size: 11px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; }
+  .nav-center a { text-decoration: none; color: var(--fg); padding: 4px 0; transition: color 0.2s; }
+  .nav-center a:hover, .nav-center a.current { color: var(--hmd-mint); }
+  .nav-right { display: flex; gap: 14px; align-items: center; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .live-indicator { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-soft); }
+  .live-dot { width: 6px; height: 6px; background: var(--hmd-mint); border-radius: 50%; animation: pulse 2s ease infinite; box-shadow: 0 0 10px var(--hmd-mint); }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+  .lang-pill, .theme-toggle { border: 1px solid var(--rule-strong); padding: 5px 10px; border-radius: 2px; cursor: pointer; background: transparent; color: inherit; font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; transition: border-color 0.2s, color 0.2s; }
+  .lang-pill:hover, .theme-toggle:hover { border-color: var(--hmd-mint); color: var(--hmd-mint); }
+  .lang-pill .active { color: var(--hmd-mint); font-weight: 600; }
+
+  /* BREADCRUMB */
+  .breadcrumb { padding: 100px 48px 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-mute); position: relative; z-index: 2; }
+  .breadcrumb a { color: var(--fg-mute); text-decoration: none; transition: color 0.2s; }
+  .breadcrumb a:hover { color: var(--hmd-mint); }
+  .breadcrumb .sep { margin: 0 10px; color: var(--rule-strong); }
+  .breadcrumb .current { color: var(--hmd-mint); }
+
+  section { position: relative; z-index: 2; padding: 0 48px; }
+
+  /* HERO */
+  .service-hero { padding-top: 40px; padding-bottom: 80px; }
+  .service-spec { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 80px; }
+  .spec-item { display: flex; flex-direction: column; gap: 6px; }
+  .spec-label { color: var(--hmd-mint); }
+  .spec-value { font-family: 'Archivo', sans-serif; font-size: 14px; text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--fg); }
+
+  .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-bottom: 80px; }
+  .hero-headline { grid-column: 1 / 9; }
+  .hero-bracket { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+  .hero-bracket::before { content: ''; width: 16px; height: 1px; background: var(--hmd-mint); }
+  .service-h1 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(56px, 9vw, 156px); line-height: 0.92; letter-spacing: -0.025em; text-transform: uppercase; }
+  .service-h1 .accent { color: var(--hmd-mint); }
+  .service-h1 .gold { color: var(--hmd-gold); }
+  .service-h1 .en { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.13em; font-weight: 400; letter-spacing: 0.1em; color: var(--fg-soft); margin-top: 0.5em; text-transform: uppercase; }
+  .service-h1 .en::before { content: '// '; color: var(--hmd-mint); }
+  .hero-side { grid-column: 10 / 13; border-left: 1px solid var(--rule-strong); padding-left: 24px; }
+  .side-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .side-content { font-size: 14px; line-height: 1.6; color: var(--fg-soft); margin-bottom: 24px; }
+
+  .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; background: var(--hmd-mint); color: var(--hmd-navy); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; border-radius: 2px; transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); border: 1px solid var(--hmd-mint); }
+  .btn:hover { background: var(--hmd-cream); border-color: var(--hmd-cream); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--hmd-mint); }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--rule-strong); }
+  .btn-ghost:hover { background: transparent; border-color: var(--hmd-mint); color: var(--hmd-mint); box-shadow: 4px 4px 0 var(--hmd-mint); }
+
+  .lede { grid-column: 1 / 9; font-family: 'Archivo Narrow', sans-serif; font-weight: 400; font-size: clamp(24px, 3vw, 36px); line-height: 1.3; letter-spacing: -0.015em; color: var(--fg); margin-top: 48px; }
+  .lede .accent { color: var(--hmd-mint); }
+  .lede .gold { color: var(--hmd-gold); }
+
+  /* SECTION */
+  .case-section { padding-bottom: 120px; padding-top: 60px; }
+  .section-spec-strip { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; align-items: center; margin-bottom: 60px; }
+  .section-spec-strip .num { color: var(--hmd-mint); }
+  .section-spec-strip .center { text-align: center; color: var(--fg-soft); }
+  .section-spec-strip .right { text-align: right; color: var(--fg-soft); }
+  .section-h2 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(40px, 5.5vw, 80px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 48px; }
+  .section-h2 .accent { color: var(--hmd-mint); }
+  .section-h2 .gold { color: var(--hmd-gold); }
+  .section-intro { font-family: 'Archivo Narrow', sans-serif; font-weight: 400; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.4; letter-spacing: -0.01em; color: var(--fg); max-width: 900px; margin-bottom: 64px; }
+  .section-intro .accent { color: var(--hmd-mint); }
+
+  /* MYTH vs REALITY (replaces comparison block) */
+  .myth-list { margin-top: 60px; border-top: 1px solid var(--rule-strong); }
+  .myth-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .myth-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.15em;
+    color: var(--hmd-mint);
+  }
+  .myth-claim {
+    position: relative;
+    padding-left: 28px;
+  }
+  .myth-claim::before {
+    content: '✕';
+    position: absolute; left: 0; top: 0;
+    color: var(--bad-color);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .myth-claim .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--bad-color); margin-bottom: 8px;
+  }
+  .myth-claim .text {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg-soft);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule-strong);
+    line-height: 1.4;
+  }
+
+  .reality-claim {
+    position: relative;
+    padding-left: 28px;
+  }
+  .reality-claim::before {
+    content: '✓';
+    position: absolute; left: 0; top: 0;
+    color: var(--hmd-mint);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .reality-claim .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--hmd-mint); margin-bottom: 8px;
+  }
+  .reality-claim .text {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--fg);
+    line-height: 1.4;
+  }
+  .reality-claim .detail {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.55;
+    margin-top: 8px;
+  }
+
+  /* DEEP CONTENT */
+  .deep-content { display: grid; grid-template-columns: 1fr 2fr; gap: 64px; align-items: start; }
+  .deep-aside { border-top: 2px solid var(--hmd-mint); padding-top: 24px; position: sticky; top: 100px; }
+  .deep-aside .label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .deep-aside .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.05em; color: var(--fg-soft); line-height: 1.7; }
+  .deep-aside .meta-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .deep-aside .meta-item:last-child { border-bottom: none; }
+  .deep-aside .meta-item .v { color: var(--fg); font-weight: 600; }
+  .deep-body p { font-size: 17px; line-height: 1.7; margin-bottom: 24px; max-width: 720px; }
+  .deep-body p strong { color: var(--fg); font-weight: 600; }
+  .deep-body p .accent { color: var(--hmd-mint); }
+  .deep-body h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em; text-transform: uppercase; margin: 48px 0 16px; }
+  .deep-body h3 .accent { color: var(--hmd-mint); }
+  .deep-body h3:first-child { margin-top: 0; }
+
+  .three-layers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+  }
+  .layer-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .layer-card .layer-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em;
+    color: var(--hmd-mint); margin-bottom: 12px;
+  }
+  .layer-card .layer-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .layer-card .layer-desc {
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+
+  /* CHECKLIST */
+  .checklist-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+  .check-block { border-top: 1px solid var(--rule-strong); padding-top: 24px; }
+  .check-category { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 20px; }
+  .check-list { list-style: none; }
+  .check-list li { padding: 12px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list .item { font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+  .check-list .spec { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); text-align: right; flex-shrink: 0; }
+  .check-list .spec.mint { color: var(--hmd-mint); }
+
+  /* PROMISE BLOCK — ADAPTED FOR SEO */
+  .promise-block { margin-top: 60px; padding: 48px; background: var(--bg-warm); border: 1px solid var(--rule-strong); border-radius: 6px; display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: center; }
+  .promise-content .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 16px; }
+  .promise-content h3 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(28px, 3.5vw, 44px); line-height: 1.1; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 16px; }
+  .promise-content h3 .accent { color: var(--hmd-mint); }
+  .promise-content p { font-size: 16px; line-height: 1.6; color: var(--fg-soft); }
+
+  .report-preview {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .promise-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .score-tile {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    padding: 18px 14px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .score-tile:hover { border-color: var(--hmd-mint); }
+  .score-tile .num {
+    display: block;
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--hmd-mint);
+    margin-bottom: 6px;
+  }
+  .score-tile .lbl {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+  .report-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 11px; letter-spacing: 0.05em; border-bottom: 1px solid var(--rule); color: var(--fg-soft); }
+  .report-line:last-child { border-bottom: none; }
+  .report-line .key { color: var(--fg-mute); }
+  .report-line .val { color: var(--fg); font-weight: 600; }
+  .report-line .val.up { color: var(--hmd-mint); }
+  .report-line.header { color: var(--hmd-mint); font-weight: 600; padding-bottom: 12px; border-bottom: 1px solid var(--hmd-mint); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.15em; }
+
+  /* MINI PROCESS */
+  .mini-process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 60px; }
+  .step { border-top: 2px solid var(--hmd-mint); padding-top: 24px; }
+  .step-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 12px; }
+  .step-name { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .step-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 12px; }
+  .step-desc { font-size: 14px; color: var(--fg-soft); line-height: 1.55; }
+
+  /* RELATED WORK */
+  .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 60px; }
+  .related-case { text-decoration: none; color: inherit; cursor: pointer; display: block; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .related-case:hover { transform: translateY(-6px); }
+  .related-thumb { aspect-ratio: 16/9; border-radius: 4px; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--rule); transition: border-color 0.3s, box-shadow 0.3s; position: relative; }
+  .related-case:hover .related-thumb { border-color: var(--hmd-mint); box-shadow: 6px 6px 0 var(--hmd-mint); }
+
+  .related-thumb-fintech {
+    background: linear-gradient(135deg, #0a0a25 0%, #030016 100%);
+    padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+    color: var(--hmd-cream); position: relative; overflow: hidden;
+  }
+  .related-thumb-fintech::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(18,218,134,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,218,134,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .related-thumb-fintech > * { position: relative; }
+  .related-thumb-fintech .top { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); }
+  .related-thumb-fintech .top .ticker { color: var(--hmd-mint); }
+  .related-thumb-fintech .big-num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.04em; }
+  .related-thumb-fintech .big-num .pct { color: var(--hmd-mint); font-style: italic; }
+  .related-thumb-fintech .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); }
+
+  .related-thumb-tourism {
+    background: linear-gradient(180deg, #050010 0%, #0a0a25 100%);
+    color: var(--hmd-cream);
+    padding: 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .related-thumb-tourism .badge {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--hmd-mint);
+    border: 1px solid var(--hmd-mint);
+    padding: 4px 10px; border-radius: 2px;
+  }
+  .related-thumb-tourism .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .related-thumb-tourism .stat-cell { border-top: 1px solid rgba(250,250,247,0.25); padding-top: 12px; }
+  .related-thumb-tourism .stat-cell .num { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -0.02em; }
+  .related-thumb-tourism .stat-cell .num .mint { color: var(--hmd-mint); }
+  .related-thumb-tourism .stat-cell .lbl { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.5); margin-top: 6px; }
+
+  .related-meta { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-soft); margin-bottom: 8px; }
+  .related-meta .id { color: var(--hmd-mint); }
+  .related-title { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .related-desc { font-size: 14px; color: var(--fg-soft); }
+
+  /* ENGAGEMENT TYPES (replaces pricing tiers) */
+  .engagements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+
+  .engagement {
+    border: 1px solid var(--rule-strong);
+    padding: 36px 32px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    background: var(--bg-warm);
+  }
+  .engagement:hover {
+    border-color: var(--hmd-mint);
+    transform: translateY(-4px);
+  }
+  .engagement.featured {
+    border-color: var(--hmd-mint);
+    background: linear-gradient(180deg, rgba(18,218,134,0.06) 0%, var(--bg-warm) 100%);
+  }
+  .engagement.featured::before {
+    content: '// ALGENGAST';
+    position: absolute; top: -10px; left: 24px;
+    background: var(--hmd-mint); color: var(--hmd-navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em;
+    padding: 4px 10px; border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .engagement-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 12px;
+  }
+
+  .engagement-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1; letter-spacing: -0.02em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .engagement-name .en {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.3em;
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    color: var(--fg-soft);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .engagement-purpose {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--fg);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .engagement-purpose strong { color: var(--hmd-mint); font-weight: 600; }
+
+  .engagement-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .engagement-meta .label { color: var(--fg-mute); margin-bottom: 4px; display: block; }
+  .engagement-meta .v {
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    color: var(--fg);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+  .engagement-meta .v.mint { color: var(--hmd-mint); }
+
+  .engagement-features {
+    list-style: none; flex: 1;
+    margin-bottom: 28px;
+  }
+  .engagement-features li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--fg-soft);
+    display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+  }
+  .engagement-features li::before {
+    content: '→';
+    color: var(--hmd-mint);
+    flex-shrink: 0;
+  }
+
+  .engagement-cta {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .quote-note {
+    margin-top: 32px;
+    padding: 20px;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .quote-note .accent { color: var(--hmd-mint); font-weight: 600; }
+
+  /* FAQ */
+  .faq-list { margin-top: 40px; border-top: 1px solid var(--rule-strong); }
+  details.faq-item { border-bottom: 1px solid var(--rule); padding: 24px 0; cursor: pointer; }
+  details.faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; transition: color 0.2s; }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::marker { display: none; }
+  details.faq-item summary:hover .faq-q { color: var(--hmd-mint); }
+  details.faq-item[open] .faq-q { color: var(--hmd-mint); }
+  .faq-q { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg); transition: color 0.2s; flex: 1; }
+  .faq-toggle { flex-shrink: 0; width: 32px; height: 32px; border: 1px solid var(--rule-strong); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 14px; transition: all 0.2s; color: var(--hmd-mint); }
+  details.faq-item[open] .faq-toggle { background: var(--hmd-mint); color: var(--hmd-navy); border-color: var(--hmd-mint); transform: rotate(45deg); }
+  .faq-a { margin-top: 16px; padding-right: 56px; font-size: 16px; line-height: 1.6; color: var(--fg-soft); max-width: 800px; }
+  .faq-a strong { color: var(--fg); font-weight: 600; }
+  .faq-a a { color: var(--hmd-mint); }
+
+  /* OTHER SERVICES */
+  .other-services-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 48px; }
+  .other-service { text-decoration: none; color: inherit; padding: 24px 16px; border: 1px solid var(--rule); border-radius: 4px; transition: all 0.3s; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .other-service:hover { border-color: var(--hmd-mint); transform: translateY(-4px); }
+  .other-service .id { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--hmd-mint); }
+  .other-service .name { font-family: 'Archivo', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: -0.01em; line-height: 1.2; }
+  .other-service .en { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-soft); }
+
+  /* FINAL CTA */
+  .final-cta { padding: 140px 48px; text-align: center; background: var(--hmd-navy); color: var(--hmd-cream); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); position: relative; overflow: hidden; }
+  .final-cta::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(18,218,134,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(18,218,134,0.04) 1px, transparent 1px); background-size: 32px 32px; pointer-events: none; }
+  .final-cta-inner { position: relative; z-index: 2; }
+  .final-cta .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--hmd-mint); margin-bottom: 24px; display: inline-flex; align-items: center; gap: 12px; }
+  .final-cta .eyebrow::before, .final-cta .eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--hmd-mint); }
+  .final-cta h2 { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: clamp(48px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.025em; text-transform: uppercase; margin-bottom: 24px; }
+  .final-cta h2 .accent { color: var(--hmd-mint); }
+  .final-cta h2 .gold { color: var(--hmd-gold); }
+  .final-cta .sub { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(250,250,247,0.6); margin-bottom: 48px; }
+  .final-cta .btn-ghost { color: var(--hmd-cream); border-color: rgba(250,250,247,0.3); }
+  .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer { padding: 60px 48px 32px; background: var(--bg); border-top: 1px solid var(--rule); font-family: 'JetBrains Mono', monospace; position: relative; z-index: 2; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 48px; }
+  .footer-brand .logo-svg { height: 40px; width: 40px; }
+  .footer-brand .name { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; text-transform: uppercase; margin: 16px 0 4px; color: var(--fg); }
+  .footer-brand .name span { color: var(--hmd-mint); }
+  .footer-brand .tagline { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-soft); line-height: 1.6; max-width: 280px; }
+  .footer-col h4 { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; color: var(--hmd-mint); margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a { color: var(--fg-soft); text-decoration: none; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--hmd-mint); }
+  .footer-meta { border-top: 1px solid var(--rule); padding-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-mute); }
+  .footer-meta .center { text-align: center; }
+  .footer-meta .right { text-align: right; }
+  .footer-meta .accent { color: var(--hmd-mint); }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.2,0.8,0.2,1), transform 0.9s cubic-bezier(0.2,0.8,0.2,1); }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    body::before { display: none; }
+    nav.main-nav { padding: 14px 20px; }
+    .logo-meta, .nav-center { display: none; }
+    .nav-right { gap: 8px; }
+    .live-indicator span:not(.live-dot) { display: none; }
+    section, .breadcrumb { padding-left: 20px; padding-right: 20px; }
+    .service-spec { grid-template-columns: 1fr 1fr; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-headline, .hero-side, .lede { grid-column: 1; }
+    .hero-side { border-left: none; padding-left: 0; padding-top: 24px; border-top: 1px solid var(--rule-strong); margin-top: 32px; }
+    .myth-row { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+    .myth-id { font-size: 10px; }
+    .deep-content { grid-template-columns: 1fr; gap: 32px; }
+    .deep-aside { position: relative; top: 0; }
+    .three-layers { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+    .promise-block { grid-template-columns: 1fr; gap: 32px; padding: 32px; }
+    .mini-process { grid-template-columns: 1fr 1fr; }
+    .related-grid { grid-template-columns: 1fr; }
+    .engagements-grid { grid-template-columns: 1fr; }
+    .other-services-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / 3; }
+    .footer-meta { grid-template-columns: 1fr; }
+    .footer-meta .center, .footer-meta .right { text-align: left; }
+    .faq-q { font-size: 18px; }
+    .faq-a { padding-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="hmd-logo" viewBox="0 0 100 100">
+      <path class="letter" d="M19 31H13V59H19V48H28V59H34V31H28V42H19V31Z"/>
+      <path class="letter" d="M64 59V31H75C82.72 31 88 37.08 88 45C88 52.92 82.72 59 75 59H64ZM70 37H75C79.4 37 82.5 40.2 82.5 45C82.5 49.8 79.4 53 75 53H70V37Z"/>
+      <path class="letter" d="M35 31H41L48 42.5V53.5L41 42V59H35V31Z"/>
+      <path class="letter" d="M63 31H57L50 42.5V53.5L57 42V59H63V31Z"/>
+      <path d="M42.5 47.5L48.5 57L49 35L49.5 57L55.5 47.5V61H42.5V47.5Z" fill="#FFCD27"/>
+      <path d="M52 31C52 32.66 50.66 34 49 34C47.34 34 46 32.66 46 31C46 29.34 47.34 28 49 28C50.66 28 52 29.34 52 31Z" fill="#12DA86"/>
+      <rect x="21" y="63" width="56" height="1.5" fill="#12DA86"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="/" class="logo-mark">
+    <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+    <span class="logo-meta"><strong>HMD</strong>Haukur Már Design</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="/verkefni/">Verkefni</a></li>
+    <li><a href="/thjonusta/" class="current">Þjónusta</a></li>
+    <li><a href="/ferli/">Ferli</a></li>
+    <li><a href="/stofa/">Stofa</a></li>
+    <li><a href="/samband/">Samband</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="live-indicator">
+      <span class="live-dot"></span>
+      <span>Tökum við verkefnum</span>
+    </span>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Skipta um þema">
+      <span id="theme-icon">◐</span>
+    </button>
+    <button class="lang-pill"><span class="active">IS</span> / EN</button>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">HMD</a>
+  <span class="sep">/</span>
+  <a href="/thjonusta/">Þjónusta</a>
+  <span class="sep">/</span>
+  <span class="current">Vefumsjón</span>
+</div>
+
+<!-- HERO -->
+<section class="service-hero">
+  <div class="service-spec">
+    <div class="spec-item">
+      <span class="spec-label">// SERVICE ID</span>
+      <span class="spec-value">S/06 — Care</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// CATEGORY</span>
+      <span class="spec-value">Maintenance + Monitoring</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// MODEL</span>
+      <span class="spec-value">Mánaðarleg áskrift</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// RESPONSE TIME</span>
+      <span class="spec-value">1–4 klst</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// COVERAGE</span>
+      <span class="spec-value" style="color: var(--hmd-mint);">24/7 monitoring</span>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-headline">
+      <div class="hero-bracket">Þjónusta 06 — Care</div>
+      <h1 class="service-h1">
+        Vefumsjón.
+        <span class="en">Website maintenance &amp; care</span>
+      </h1>
+    </div>
+    <div class="hero-side">
+      <div class="side-label">// Brief</div>
+      <div class="side-content">
+        Mánaðarleg umsjón fyrir vefi sem þurfa að virka. Monitoring, security patches, performance optimization, incident response. Þrjú þjónustustig — eftir þörfum.
+      </div>
+      <a href="#engagements" class="btn">Skoða þjónustu →</a>
+    </div>
+  </div>
+
+  <p class="lede">
+    Vefur er <span class="accent">ekki sett-og-gleymt.</span> Hann <span class="gold">þarfnast</span> viðhalds.
+  </p>
+</section>
+
+<!-- 01 — THE PROBLEM -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 01</span> The problem</span>
+    <span class="center">Hvers vegna vefir hrakast</span>
+    <span class="right">Hreinskilið</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Hvers vegna vefir <span class="accent">hrakast.</span></h2>
+
+  <p class="section-intro reveal">
+    Vefur sem virkaði fullkomlega árið 2023 getur verið hægur, óöruggur, og bilun-prone árið 2026 ef enginn hefur viðhaldið honum. Þetta er ekki vegna þess að vefurinn er slæmur — það er vegna þess að <strong style="color: var(--fg);">tækni eldist</strong>.
+  </p>
+
+  <div class="myth-list">
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/01 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Ef vefurinn virkar, þarf ekki að snerta hann."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Dependencies fá öryggisuppfærslur vikulega. Sleppa þeim þýðir veikleika.</div>
+        <div class="detail">Hver vefur er byggður á hundruðum af opensource-pökkum (npm, frameworks). Á hverri viku finnast veikleikar, og uppfærslur eru gefnar út. Sleppa þeim þýðir að vefurinn er með þekktum öryggisholum sem árásarmenn skanna virkjan.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/02 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Hosting partner fylgist með öryggi."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Hosting fylgist með infrastructure. Þú berð ábyrgð á þínum kóða.</div>
+        <div class="detail">Cloudflare, Vercel, AWS — þeir fylgjast með að serverarnir virki, en ekki að þinn kóði sé öruggur. SQL injection, XSS, CSRF — þetta eru þín mál að passa upp á. Ef þú ferð í gegnum security incident, hosting partner mun ekki hjálpa þér.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/03 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Performance var góð við launch — það breytist ekki."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Performance hrakast smám saman ef enginn fylgist með.</div>
+        <div class="detail">Þú bætir við myndum, plug-in tracking scripts, content stækkar, dependencies bætast við. Lighthouse 95 við launch verður oft 70 eftir 18 mánuði ef enginn fer reglulega yfir og hreinsar. Notendur upplifa hægari síðu, conversion rate fellur, SEO ranking lækkar.</div>
+      </div>
+    </div>
+
+    <div class="myth-row reveal">
+      <div class="myth-id">[ M/04 ]</div>
+      <div class="myth-claim">
+        <div class="label">// Goðsögn</div>
+        <div class="text">"Ég ræð innri þróunaraðila þegar þarf."</div>
+      </div>
+      <div class="reality-claim">
+        <div class="label">// Raunveruleiki</div>
+        <div class="text">Þá er það of seint — vefurinn er þegar bilaður þegar þú þarft hjálp.</div>
+        <div class="detail">Vefur sem hefur verið viðhaldaður reglulega (mánaðarlegir security patches, dependency updates, performance tuning) er sjaldan í krísu. Vefur sem hefur ekki — þegar eitthvað brotnar, brotnar oft margt í einu. "Ég ráði þegar þarf" þýðir í praxi "ég ráði þegar krísa er á".</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — APPROACH -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 02</span> Approach</span>
+    <span class="center">Þrjú lög af umsjón</span>
+    <span class="right">Monitor · Maintain · Optimize</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Þrjú lög af <span class="accent">umsjón.</span></h2>
+
+  <p class="section-intro reveal">
+    Vefumsjón sem virkar byggir á þremur lögum sem vinna saman. Sleppa einu þeirra þýðir að vefurinn hrakast smám saman.
+  </p>
+
+  <div class="three-layers">
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 01</div>
+      <div class="layer-name">Monitoring</div>
+      <div class="layer-desc">24/7 uptime monitoring, error tracking, security alerts, performance benchmarks. Þú veist um vandamál áður en notendur sjá þau.</div>
+    </div>
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 02</div>
+      <div class="layer-name">Maintenance</div>
+      <div class="layer-desc">Mánaðarlegar security patches, dependency updates, content updates, backup verification. Ekkert kerfi er sjálfgefið öruggt.</div>
+    </div>
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer 03</div>
+      <div class="layer-name">Optimization</div>
+      <div class="layer-desc">Performance tuning, SEO health, conversion optimization, accessibility audits. Vefurinn batnar yfir tíma — ekki hrakar.</div>
+    </div>
+  </div>
+
+  <div class="deep-content">
+    <aside class="deep-aside reveal">
+      <div class="label">// Tools we use</div>
+      <div class="meta">
+        <div class="meta-item"><span>Uptime</span><span class="v">UptimeRobot</span></div>
+        <div class="meta-item"><span>Errors</span><span class="v">Sentry</span></div>
+        <div class="meta-item"><span>Performance</span><span class="v">Lighthouse CI</span></div>
+        <div class="meta-item"><span>Security</span><span class="v">npm audit · Snyk</span></div>
+        <div class="meta-item"><span>Backups</span><span class="v">Daily automated</span></div>
+        <div class="meta-item"><span>Analytics</span><span class="v">Plausible / GA4</span></div>
+        <div class="meta-item"><span>Hosting</span><span class="v">Cloudflare</span></div>
+        <div class="meta-item"><span>Communication</span><span class="v">Slack / Email</span></div>
+      </div>
+    </aside>
+
+    <div class="deep-body reveal">
+      <h3>Fyrst <span class="accent">monitoring</span> — annars veistu ekki neitt.</h3>
+      <p>
+        Áður en við gerum nokkurt viðhald, setjum við upp <strong>monitoring stack</strong>. UptimeRobot fyrir uptime (pingar á 1 mín tíðni), Sentry fyrir error tracking (bæði backend og frontend), Lighthouse CI fyrir performance benchmarks, og security scanning á dependencies.
+      </p>
+      <p>
+        Þú færð <strong>mánaðarlegan dashboard</strong> með stöðu vefsins, og <strong>strax notification</strong> þegar eitthvað brotnar. Engar overpunktar — bara raunveruleg vandamál.
+      </p>
+
+      <h3>Síðan <span class="accent">maintenance</span> — reglulega, ekki neyðarlega.</h3>
+      <p>
+        Mánaðarlega förum við yfir: dependency updates (security + minor versions), backup verification (að backups séu raunverulega endurheimtanlegir, ekki bara til), content updates sem þú hefur beðið um, SSL certificate renewal, og almennt heilsufar.
+      </p>
+      <p>
+        Þetta er <strong>ferli sem virkar</strong>, ekki hraðri reaktion við krísu. Vefur sem hefur verið viðhaldaður reglulega er sjaldan í krísu — hann er bara stöðugur.
+      </p>
+
+      <h3>Loks <span class="accent">optimization</span> — vefurinn á að batna.</h3>
+      <p>
+        Quarterly fyrir Standard (mánaðarlega fyrir Premium), gerum við optimization-pass: performance tuning (image compression, lazy loading, bundle size), SEO health check, accessibility audit (WCAG AA), og conversion analysis.
+      </p>
+      <p>
+        Markmið er ekki að vefurinn standi í stað — heldur að hann <strong>batni yfir tíma</strong>. Eftir 12 mánaða vefumsjón með HMD á vefurinn að vera hraðari, öruggari, og með betri conversion en hann var við launch.
+      </p>
+
+      <h3>Incident response — <span class="accent">þegar eitthvað brotnar.</span></h3>
+      <p>
+        Þegar eitthvað brotnar (vefurinn dettur niður, security alert, performance issue), bregðumst við við innan svartímans: <strong>4 klst í Standard, 1 klst í Premium</strong>. Við greinum vandamálið, lögum það, og skrifum incident report.
+      </p>
+      <p>
+        <strong>Við teljum ekki klst</strong> á slíkri vinnu — það er innifalið. Ef það er fjárhagslega skaðlegt vandamál (ofan á technical), bregðumst við líka við áhrifum á viðskipti.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — INCLUDED -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 03</span> Included</span>
+    <span class="center">Hvað er innifalið</span>
+    <span class="right">Eftir þjónustustigi</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Hvað er <span class="accent">innifalið.</span></h2>
+
+  <p class="section-intro reveal">
+    Innihald þjónustunnar fer eftir hvaða <a href="#engagements" style="color: var(--hmd-mint);">þjónustustigi</a> þú velur. Þetta er það sem er sameiginlegt í Standard og Premium pökkum.
+  </p>
+
+  <div class="checklist-grid">
+    <div class="check-block reveal">
+      <div class="check-category">// Monitoring</div>
+      <ul class="check-list">
+        <li><span class="item">Uptime monitoring</span><span class="spec mint">24/7 · 1 mín</span></li>
+        <li><span class="item">Error tracking (Sentry)</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">Performance monitoring</span><span class="spec">Daglega</span></li>
+        <li><span class="item">Security scanning</span><span class="spec mint">Vikulega</span></li>
+        <li><span class="item">SSL certificate alerts</span><span class="spec">30 dögum fyrir</span></li>
+        <li><span class="item">Mánaðarlegur status</span><span class="spec mint">Innifalið</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// Maintenance</div>
+      <ul class="check-list">
+        <li><span class="item">Dependency updates</span><span class="spec">Mánaðarlega</span></li>
+        <li><span class="item">Security patches</span><span class="spec mint">Strax</span></li>
+        <li><span class="item">Backup verification</span><span class="spec mint">Mánaðarlega</span></li>
+        <li><span class="item">Content updates</span><span class="spec">X klst / mán</span></li>
+        <li><span class="item">CMS user management</span><span class="spec mint">Innifalið</span></li>
+        <li><span class="item">SSL renewal</span><span class="spec mint">Sjálfvirkt</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// Optimization</div>
+      <ul class="check-list">
+        <li><span class="item">Performance tuning</span><span class="spec">Quarterly · Mán</span></li>
+        <li><span class="item">SEO health check</span><span class="spec">Quarterly · Mán</span></li>
+        <li><span class="item">Accessibility audit</span><span class="spec">Annual · Quarterly</span></li>
+        <li><span class="item">Conversion analysis</span><span class="spec">Premium</span></li>
+        <li><span class="item">Image optimization</span><span class="spec mint">Sjálfvirkt</span></li>
+        <li><span class="item">Bundle size review</span><span class="spec">Quarterly</span></li>
+      </ul>
+    </div>
+
+    <div class="check-block reveal">
+      <div class="check-category">// Support</div>
+      <ul class="check-list">
+        <li><span class="item">Incident response</span><span class="spec">4 klst · 1 klst</span></li>
+        <li><span class="item">Email support</span><span class="spec mint">Virkir dagar</span></li>
+        <li><span class="item">Slack channel</span><span class="spec">Premium</span></li>
+        <li><span class="item">Phone support</span><span class="spec">Premium</span></li>
+        <li><span class="item">Beint aðgang að HMK / KJK</span><span class="spec">Premium</span></li>
+        <li><span class="item">Quarterly review call</span><span class="spec mint">Innifalið</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="promise-block reveal">
+    <div class="promise-content">
+      <div class="label">// UPTIME PROMISE</div>
+      <h3><span class="accent">99.9%</span> uptime — eða pening til baka.</h3>
+      <p>
+        Á Standard og Premium pökkum lofum við 99.9% uptime á vefnum þínum. Það þýðir hámark <strong>43 mínútur niðurtíma á mánuði</strong>. Ef við náum því ekki vegna okkar mistaka (ekki hosting partner eða þriðja aðila), endurgreiðum við hluta af mánaðarlega gjaldinu pro-rata.
+      </p>
+    </div>
+    <div class="promise-scores">
+      <div class="score-tile">
+        <span class="num">99.9%</span>
+        <span class="lbl">Uptime SLA</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">1h</span>
+        <span class="lbl">Premium response</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">24/7</span>
+        <span class="lbl">Monitoring</span>
+      </div>
+      <div class="score-tile">
+        <span class="num">100%</span>
+        <span class="lbl">Backup verified</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 — PROCESS -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 04</span> Process</span>
+    <span class="center">Mánaðarleg vinnu-ritma</span>
+    <span class="right">Monitor → Patch → Optimize → Report</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Ferlið í <span class="accent">stuttu</span> máli.</h2>
+
+  <div class="mini-process">
+    <div class="step reveal">
+      <div class="step-num">// Step 01</div>
+      <div class="step-name">Onboarding</div>
+      <div class="step-time">// Vika 1</div>
+      <div class="step-desc">Audit á núverandi vef, monitoring uppsetning, backup verification, document handoff. Þú færð fullt picture af stöðunni.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 02</div>
+      <div class="step-name">Monthly run</div>
+      <div class="step-time">// Mánaðarlega</div>
+      <div class="step-desc">Security patches, dependency updates, content updates, backup verification. Sama dag á hverjum mánuði — fyrirsjáanlegt.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 03</div>
+      <div class="step-name">Optimization</div>
+      <div class="step-time">// Quarterly · Mán</div>
+      <div class="step-desc">Performance tuning, SEO health, accessibility check. Standard quarterly, Premium mánaðarlega. Afurð: action list.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 04</div>
+      <div class="step-name">Incident</div>
+      <div class="step-time">// Þegar þarf</div>
+      <div class="step-desc">Þegar eitthvað brotnar, bregðumst við innan svartímans. Greining, fix, incident report. Innifalið — engar viðbótarklst.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — RELATED WORK -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 05</span> Related work</span>
+    <span class="center">Vefumsjónarsamningar</span>
+    <span class="right">02 of 06 ongoing</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Verkefni á <span class="accent">þessari</span> þjónustu.</h2>
+
+  <div class="related-grid">
+    <a href="/verkefni/nordurljos-capital/" class="related-case reveal">
+      <div class="related-thumb related-thumb-fintech">
+        <div class="top">
+          <span>NORD-2024 / PREMIUM CARE</span>
+          <span class="ticker">// 99.99% UPTIME</span>
+        </div>
+        <div>
+          <div class="big-num"><span class="pct">847</span></div>
+          <div class="lbl">Days continuous uptime</div>
+        </div>
+      </div>
+      <div class="related-meta">
+        <span class="id">[ V/01 ]</span>
+        <span>2024 · Premium Care</span>
+      </div>
+      <div class="related-title">Norðurljós Capital</div>
+      <div class="related-desc">Premium Care frá launch. 847 dagar continuous uptime. Mánaðarleg performance tuning, weekly security patches.</div>
+    </a>
+
+    <a href="/verkefni/reykjavik-adventures/" class="related-case reveal">
+      <div class="related-thumb related-thumb-tourism">
+        <div>
+          <div class="badge">// STANDARD CARE</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <div class="num"><span class="mint">100</span></div>
+            <div class="lbl">Lighthouse · maintained</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num">24mo</div>
+            <div class="lbl">Continuous</div>
+          </div>
+        </div>
+      </div>
+      <div class="related-meta">
+        <span class="id">[ V/03 ]</span>
+        <span>2023–nú · Standard</span>
+      </div>
+      <div class="related-title">Reykjavík Adventures</div>
+      <div class="related-desc">Standard Care í 24 mánuði. Lighthouse 100 viðhaldið allan tímann. 0 security incidents.</div>
+    </a>
+  </div>
+</section>
+
+<!-- 06 — ENGAGEMENT TYPES -->
+<section id="engagements" class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 06</span> Engagement types</span>
+    <span class="center">Þrjú þjónustustig</span>
+    <span class="right">Velja eftir þörfum</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Þrjú <span class="accent">þjónustustig.</span></h2>
+
+  <p class="section-intro reveal">
+    Vefumsjón er ekki einn hlutur. Lítil fyrirtæki þurfa kannski tune-up á 6 mánaða fresti. Stór fyrirtæki þurfa 24/7 monitoring og forgangsaðgang. Hér eru þrjú stig.
+  </p>
+
+  <div class="engagements-grid">
+    <div class="engagement reveal">
+      <div class="engagement-id">[ E/01 ]</div>
+      <div class="engagement-name">Tune-Up<span class="en">// One-time</span></div>
+      <div class="engagement-purpose">Fyrir <strong>einstaka úttekt og fixar</strong> án að binda þig í áskrift. Hentar lítil fyrirtæki sem þurfa að bæta vefinn af og til.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// MODEL</span>
+          <span class="v">Ein-skipta</span>
+        </div>
+        <div>
+          <span class="label">// AFURÐ</span>
+          <span class="v mint">Bættur vefur</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>Tæknileg úttekt á núverandi vef</li>
+        <li>Performance tuning</li>
+        <li>Security audit + patches</li>
+        <li>SEO health check</li>
+        <li>Accessibility audit</li>
+        <li>Allar fixar gerðar</li>
+        <li>Skýrsla með áframhaldandi tillögum</li>
+      </ul>
+      <a href="/samband/?service=care-tuneup" class="btn btn-ghost engagement-cta">Fá tilboð →</a>
+    </div>
+
+    <div class="engagement featured reveal">
+      <div class="engagement-id">[ E/02 ]</div>
+      <div class="engagement-name">Standard Care<span class="en">// Monthly</span></div>
+      <div class="engagement-purpose">Fyrir <strong>flest fyrirtæki</strong> sem reka vef sem þarf að virka. Mánaðarleg umsjón með skýrum SLA.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// MODEL</span>
+          <span class="v">Mánaðarleg áskrift</span>
+        </div>
+        <div>
+          <span class="label">// SLA</span>
+          <span class="v mint">99.9% · 4h</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>24/7 uptime + error monitoring</li>
+        <li>Mánaðarlegir security patches</li>
+        <li>Dependency updates</li>
+        <li>Daglegir backups (verified mán.)</li>
+        <li>X klst content updates á mán</li>
+        <li>Quarterly performance + SEO review</li>
+        <li>Incident response: 4 klst svartími</li>
+        <li>Mánaðarleg skýrsla</li>
+        <li>Email support virkir dagar</li>
+      </ul>
+      <a href="/samband/?service=care-standard" class="btn engagement-cta">Fá tilboð →</a>
+    </div>
+
+    <div class="engagement reveal">
+      <div class="engagement-id">[ E/03 ]</div>
+      <div class="engagement-name">Premium Care<span class="en">// Priority</span></div>
+      <div class="engagement-purpose">Fyrir <strong>vefi sem geta ekki dottið niður</strong> — fintech, e-verslun, mission-critical applications.</div>
+      <div class="engagement-meta">
+        <div>
+          <span class="label">// MODEL</span>
+          <span class="v">Mánaðarleg áskrift</span>
+        </div>
+        <div>
+          <span class="label">// SLA</span>
+          <span class="v mint">99.95% · 1h</span>
+        </div>
+      </div>
+      <ul class="engagement-features">
+        <li>Allt í Standard sem grunnur</li>
+        <li>Mánaðarleg performance + SEO review</li>
+        <li>Mánaðarlegur accessibility audit</li>
+        <li>Conversion optimization</li>
+        <li>Incident response: 1 klst svartími</li>
+        <li>Beint Slack channel með HMK + KJK</li>
+        <li>Phone support 24/7 (real emergencies)</li>
+        <li>Forgang á þróunartíma okkar</li>
+        <li>Quarterly architecture review</li>
+      </ul>
+      <a href="/samband/?service=care-premium" class="btn btn-ghost engagement-cta">Fá tilboð →</a>
+    </div>
+  </div>
+
+  <div class="quote-note">
+    Allir samningar eru <span class="accent">mánaðarlegir</span>. 30 daga uppsögn — engar langtímaskuldbindingar. Þú getur upgrade-að eða downgrade-að milli pakka frá næsta mánuði — <span class="accent">ekkert tilboð án 30 mín samtals</span>.
+  </div>
+</section>
+
+<!-- 07 — FAQ -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 07</span> FAQ</span>
+    <span class="center">Algengar spurningar</span>
+    <span class="right">08 questions</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Algengar <span class="accent">spurningar.</span></h2>
+
+  <div class="faq-list">
+    <details class="faq-item reveal"><summary><span class="faq-q">Hvers vegna þarf ég vefumsjón?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Vefur er <strong>ekki sett-og-gleymt</strong>. Tækni eldist, dependencies fá öryggisuppfærslur, content þarfnast uppfærslna, og performance hrakar smám saman ef enginn fylgist með. Vefur sem virkaði árið 2023 getur verið hægur eða óöruggur 2026 ef enginn hefur viðhaldið honum.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Get ég gert þetta sjálf/ur?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Þú getur lært grunnatriðin og gert mörgu sjálf/ur — <strong>content updates, basic plugin/dependency uppfærslur</strong>. Það sem þú getur ekki gert sjálf/ur: 24/7 monitoring, security incident response, performance optimization á tæknilegu lagi. Þetta er það sem við bjóðum upp á í Standard og Premium pökkum.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Hvað ef vefurinn minn er ekki gerður af HMD?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Það fer eftir tæknistakkanum. Við vinnum með <strong>Astro, Next.js, og static-first arkitektúr</strong>. Við vinnum ekki með WordPress (þú þarft annan partner fyrir það). Við gerum architecture review fyrst til að meta hvort við getum stutt vefinn þinn — stundum þarf migration fyrst.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Hver er munurinn á Tune-Up og Standard Care?</span><span class="faq-toggle">+</span></summary><div class="faq-a"><strong>Tune-Up</strong> er ein-skipta tæknileg úttekt og fixar — hentar þegar þú þarft að bæta núverandi vef en vilt ekki binda þig í áskrift. <strong>Standard Care</strong> er mánaðarleg áskrift með stöðugri vinnu, monitoring, og support. Tune-Up gefur þér betri snapshot, Standard Care gefur þér betri þróun yfir tíma.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Hvað er innifalið í incident response?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Þegar eitthvað brotnar (vefurinn dettur niður, security alert, performance issue) bregðumst við við innan svartímans (<strong>4 klst í Standard, 1 klst í Premium</strong>). Við greinum vandamálið, lögum það, og skrifum incident report. <strong>Við teljum ekki klst</strong> á slíkri vinnu — það er innifalið.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Get ég bætt við klst eða breytt pakka?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Já. <strong>Aukatímar</strong> eru hægt að panta hvenær sem er. <strong>Pakkabreyting</strong> (frá Standard upp í Premium) virkar frá næsta mánuði. <strong>Niðurlengingar</strong> (frá Premium niður í Standard) krefjast 30 daga uppsagnar.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Er hosting innifalið?</span><span class="faq-toggle">+</span></summary><div class="faq-a">Hosting er <strong>ekki innifalið</strong> í verðinu en við hjálpum þér með setup á Cloudflare/Vercel/sambærilegu og greiðum hosting fyrir hönd þína ef þú vilt (við gefum þér nákvæman kostnað). <strong>Cloudflare er ódýrt</strong> — undir 1.500 ISK á mánuði fyrir flesta vefi.</div></details>
+    <details class="faq-item reveal"><summary><span class="faq-q">Hvað um GDPR og lagaleg atriði?</span><span class="faq-toggle">+</span></summary><div class="faq-a">GDPR-samræmi er <strong>innbyggt í okkar vinnu</strong> — privacy policy, cookie consent, data handling. Við endurskoðum mánaðarlega og bætum við þegar reglur breytast. Cookie banners eru sett upp í Standard og Premium pökkum innifalið.</div></details>
+  </div>
+</section>
+
+<!-- 08 — OTHER SERVICES -->
+<section class="case-section">
+  <div class="section-spec-strip">
+    <span><span class="num">// 08</span> Other services</span>
+    <span class="center">Aðrar þjónustur</span>
+    <span class="right">05 disciplines</span>
+  </div>
+
+  <h2 class="section-h2 reveal">Aðrar <span class="accent">þjónustur.</span></h2>
+
+  <div class="other-services-grid">
+    <a href="/thjonusta/vefhonnun/" class="other-service">
+      <span class="id">[ S/01 ]</span><span class="name">Vefhönnun</span><span class="en">// Web design</span>
+    </a>
+    <a href="/thjonusta/seo/" class="other-service">
+      <span class="id">[ S/02 ]</span><span class="name">Leitarvélabestun</span><span class="en">// SEO</span>
+    </a>
+    <a href="/thjonusta/brand/" class="other-service">
+      <span class="id">[ S/03 ]</span><span class="name">Merkjasköpun</span><span class="en">// Brand</span>
+    </a>
+    <a href="/thjonusta/cms/" class="other-service">
+      <span class="id">[ S/04 ]</span><span class="name">Sérsniðin kerfi</span><span class="en">// CMS</span>
+    </a>
+    <a href="/thjonusta/grafisk/" class="other-service">
+      <span class="id">[ S/05 ]</span><span class="name">Grafísk hönnun</span><span class="en">// Graphic</span>
+    </a>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="final-cta-inner">
+    <div class="eyebrow">Tilbúin í áreiðanlegan vef?</div>
+    <h2>Eigum við að <span class="accent">passa upp á</span> <span class="gold">vefinn þinn?</span></h2>
+    <p class="sub">// 30 mínútna samtal · ekkert tilboð án samtals</p>
+
+    <div class="cta-buttons">
+      <a href="/samband/" class="btn">Bóka 30 mín samtal →</a>
+      <a href="mailto:hello@hmd.is" class="btn btn-ghost">hello@hmd.is</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+      <div class="name">HMD<span>.</span></div>
+      <div class="tagline">Haukur Már Design — Stafræn smíði fyrir alvöru verkefni. Reykjavík, Ísland.</div>
+    </div>
+    <div class="footer-col">
+      <h4>// Navigate</h4>
+      <ul>
+        <li><a href="/verkefni/">Verkefni</a></li>
+        <li><a href="/thjonusta/">Þjónusta</a></li>
+        <li><a href="/ferli/">Ferli</a></li>
+        <li><a href="/stofa/">Stofa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Services</h4>
+      <ul>
+        <li><a href="/thjonusta/vefhonnun/">Vefhönnun</a></li>
+        <li><a href="/thjonusta/seo/">SEO</a></li>
+        <li><a href="/thjonusta/brand/">Brand</a></li>
+        <li><a href="/thjonusta/cms/">Custom CMS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Connect</h4>
+      <ul>
+        <li><a href="mailto:hello@hmd.is">hello@hmd.is</a></li>
+        <li><a href="tel:+354">+354 xxx xxxx</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Studio</h4>
+      <ul>
+        <li><a href="#">Reykjavík, IS</a></li>
+        <li><a href="#">64.1466° N</a></li>
+        <li><a href="#">21.9426° W</a></li>
+        <li><a href="#">By appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <span>© 2026 HMD <span class="accent">/</span> Allur réttur áskilinn.</span>
+    <span class="center">// Hannað &amp; smíðað í Reykjavík</span>
+    <span class="right">Lighthouse <span class="accent">100/100</span> · Carbon-aware</span>
+  </div>
+</footer>
+
+<script>
+  function getInitialTheme() { return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function applyTheme(theme) { document.documentElement.setAttribute('data-theme', theme); const i = document.getElementById('theme-icon'); if (i) i.textContent = theme === 'dark' ? '◐' : '◑'; }
+  function toggleTheme() { const c = document.documentElement.getAttribute('data-theme') || getInitialTheme(); applyTheme(c === 'dark' ? 'light' : 'dark'); }
+  applyTheme(getInitialTheme());
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => applyTheme(e.matches ? 'light' : 'dark'));
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1453 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import FinalCta from "@components/FinalCta.astro";
+import { SITE, SERVICES, getServicePath } from "@data/site";
+
+/**
+ * 🇬🇧 ENGLISH HOMEPAGE — secondary localization, lives at /en/
+ *
+ * Source of truth for structure: docs/locked/prototypes/hmd-engineering-v3.html
+ * The Icelandic counterpart lives at src/pages/index.astro and is the primary version.
+ * See docs/language-policy.md.
+ */
+
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: SITE.fullName,
+  url: SITE.url,
+  email: SITE.email,
+  description: SITE.taglineEn,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: SITE.location.city,
+    addressCountry: SITE.location.countryCode,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: SITE.location.coords.lat,
+    longitude: SITE.location.coords.lng,
+  },
+  founder: [
+    { "@type": "Person", name: "Haukur Már Karlsson" },
+    { "@type": "Person", name: "Karl Jóhann Karlsson" },
+  ],
+  knowsAbout: [
+    "Web design",
+    "Search engine optimization",
+    "Brand identity",
+    "Custom CMS development",
+    "Graphic design",
+    "Website maintenance",
+  ],
+  areaServed: ["IS", "EU"],
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="HMD — Digital Craft for Real Projects · Reykjavík"
+  description="A boutique studio in Reykjavík. Web design, SEO, brand identity, and custom systems. Two brothers, six disciplines, no middlemen."
+  path="en/"
+  pathEn=""
+  ogImage="/og/home.jpg"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(localBusinessSchema)} />
+
+  {/* ============ HERO ============ */}
+  <section class="home-hero">
+    <div class="hero-spec">
+      <div class="spec-item">
+        <span class="spec-label">// LOCATION</span>
+        <span class="spec-value">64.1466° N · 21.9426° W</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">// LOCAL TIME</span>
+        <span class="spec-value live"><span class="live-dot"></span><span id="local-time">--:--</span> GMT</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">// HEADCOUNT</span>
+        <span class="spec-value">02 · Brothers</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">// LIGHTHOUSE</span>
+        <span class="spec-value">100 / 100 / 100 / 100</span>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-headline">
+        <div class="hero-bracket">Index 01 — Studio</div>
+        <h1>
+          Designed for<br />
+          <span class="accent">humans.</span> Built<br />
+          for <span class="gold">search engines.</span>
+        </h1>
+        <div class="hero-en">Digital craft for real projects · Reykjavík</div>
+      </div>
+      <div class="hero-side">
+        <div class="side-label">// Brief</div>
+        <div class="side-content">
+          Two brothers in Reykjavík. Web design, development, SEO, and brand identity for companies that need real solutions, not templates.<br /><br />
+          16 years of programming. A decade of design. No middlemen.
+        </div>
+        <a href="/en/contact/" class="btn">Start a conversation →</a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-label">// Projects</div>
+        <div class="stat-num">100<span class="small">+</span></div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">// Years in field</div>
+        <div class="stat-num">16<span class="accent">+</span></div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">// Avg. Lighthouse</div>
+        <div class="stat-num"><span class="accent">98</span></div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-label">// Languages</div>
+        <div class="stat-num">02<span class="small"> · IS/EN</span></div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ WORK ============ */}
+  <section id="work" class="home-work">
+    <div class="section-head">
+      <div class="section-spec-strip">
+        <span><span class="num">// 02</span> Selected Work</span>
+        <span class="center">Recent engagements</span>
+        <span class="right">04 of 32 displayed</span>
+      </div>
+      <div class="section-title-block">
+        <h2 class="reveal">Work that <span class="accent">speaks</span> for <span class="gold">itself.</span></h2>
+        <div class="descriptor reveal">
+          <span class="label">// Filter</span>
+          End-to-end engagements, from first concept to final delivery. See performance metrics, SEO results, and design process in every project.
+        </div>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      <a href="/en/work/nordurljos-capital/" class="case case-1 reveal">
+        <div class="case-thumb thumb-fintech">
+          <div class="top">
+            <span>NORÐ-001 / FINTECH</span>
+            <span class="ticker">▲ +428%</span>
+          </div>
+          <div class="chart">
+            <div class="bar" style="height:20%"></div>
+            <div class="bar" style="height:32%"></div>
+            <div class="bar" style="height:28%"></div>
+            <div class="bar" style="height:48%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar tall" style="height:72%"></div>
+            <div class="bar tall" style="height:88%"></div>
+            <div class="bar tall" style="height:100%"></div>
+          </div>
+          <div class="big-num">+<span class="pct">428%</span><br />traffic</div>
+        </div>
+        <div class="case-meta">
+          <span class="id">[ V/01 ]</span>
+          <span>2024 · 12 mo</span>
+        </div>
+        <div class="case-title">Norðurljós Capital</div>
+        <div class="case-desc">Ground-up rebuild for an Icelandic financial firm. PageSpeed from 42 to 100. Organic traffic quadrupled in 12 months.</div>
+        <div class="case-tags">
+          <span class="case-tag">Web design</span>
+          <span class="case-tag">Development</span>
+          <span class="case-tag">SEO</span>
+          <span class="case-tag">CMS</span>
+        </div>
+      </a>
+
+      <a href="/en/work/eldfjall-brugghus/" class="case case-2 reveal">
+        <div class="case-thumb thumb-brewery">
+          <div>
+            <div class="word">ELDFJALL<br />BRUGGHÚS</div>
+            <div class="deco"></div>
+            <div class="sub">Reykjavík · Est. 2024</div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="id">[ V/02 ]</span>
+          <span>2024 · Brand</span>
+        </div>
+        <div class="case-title">Eldfjall Brugghús</div>
+        <div class="case-desc">Complete brand identity for a craft brewery. Logo, packaging, design system, and a custom store from scratch.</div>
+        <div class="case-tags">
+          <span class="case-tag">Brand</span>
+          <span class="case-tag">Logo</span>
+          <span class="case-tag">E-commerce</span>
+        </div>
+      </a>
+
+      <a href="/en/work/reykjavik-adventures/" class="case case-3 reveal">
+        <div class="case-thumb thumb-tourism">
+          <div>
+            <div class="browser-bar">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="badge">// LIVE</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-cell">
+              <div class="num"><span class="mint">2.4M</span></div>
+              <div class="lbl">Annual visits</div>
+            </div>
+            <div class="stat-cell">
+              <div class="num">47</div>
+              <div class="lbl">Top-3 keywords</div>
+            </div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="id">[ V/03 ]</span>
+          <span>2023–2024</span>
+        </div>
+        <div class="case-title">Reykjavík Adventures</div>
+        <div class="case-desc">Custom CMS, trilingual site, and content strategy for a tourism operator. 2.4M annual visits. 47 keywords in Google's top 3.</div>
+        <div class="case-tags">
+          <span class="case-tag">Custom CMS</span>
+          <span class="case-tag">SEO</span>
+          <span class="case-tag">i18n</span>
+        </div>
+      </a>
+
+      <a href="/en/work/fjordur-architects/" class="case case-4 reveal">
+        <div class="case-thumb thumb-arch">
+          <div>
+            <div class="word">Fjörður<br />Architects</div>
+            <div class="sub">// Built portfolio</div>
+          </div>
+          <div class="meta-block">
+            <div>
+              // PROJECTS
+              <strong>32</strong>
+            </div>
+            <div>
+              // AWARDS
+              <strong>05</strong>
+            </div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <span class="id">[ V/04 ]</span>
+          <span>2023 · Portfolio</span>
+        </div>
+        <div class="case-title">Fjörður Architects</div>
+        <div class="case-desc">Premium portfolio for an architecture firm. Fast page loads despite heavy imagery. Custom image handling and design system.</div>
+        <div class="case-tags">
+          <span class="case-tag">Portfolio</span>
+          <span class="case-tag">Performance</span>
+          <span class="case-tag">Design system</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="work-cta">
+      <span class="label">// 04 projects · 28 in archive</span>
+      <a href="/en/work/" class="btn btn-ghost">View all work →</a>
+    </div>
+  </section>
+
+  {/* ============ SERVICES ============ */}
+  <section id="services" class="home-services">
+    <div class="section-head">
+      <div class="section-spec-strip">
+        <span><span class="num">// 03</span> Services</span>
+        <span class="center">06 disciplines</span>
+        <span class="right">All in-house</span>
+      </div>
+      <div class="section-title-block">
+        <h2 class="reveal">Everything needed, <span class="accent">nothing</span> that isn't.</h2>
+        <div class="descriptor reveal">
+          <span class="label">// Specification</span>
+          Six disciplines, all done in-house, no middlemen or subcontractors. Every line is categorized and quoted separately.
+        </div>
+      </div>
+    </div>
+
+    <div class="services-list">
+      <a href={getServicePath("en", SERVICES[0])} class="service-row">
+        <div class="service-id">[ S/01 ]</div>
+        <div class="service-name">Web design &amp; development<span class="en">// Vefhönnun &amp; þróun</span></div>
+        <div class="service-spec-row"><span class="key">Lighthouse:</span> 100 · <span class="key">Stack:</span> Astro/Custom CMS</div>
+        <div class="service-arrow">→</div>
+      </a>
+      <a href={getServicePath("en", SERVICES[1])} class="service-row">
+        <div class="service-id">[ S/02 ]</div>
+        <div class="service-name">Search engine optimization<span class="en">// Leitarvélabestun</span></div>
+        <div class="service-spec-row"><span class="key">Type:</span> Technical · Content · Local</div>
+        <div class="service-arrow">→</div>
+      </a>
+      <a href={getServicePath("en", SERVICES[2])} class="service-row">
+        <div class="service-id">[ S/03 ]</div>
+        <div class="service-name">Brand identity<span class="en">// Merkjasköpun</span></div>
+        <div class="service-spec-row"><span class="key">Output:</span> Logo · Guide · Full system</div>
+        <div class="service-arrow">→</div>
+      </a>
+      <a href={getServicePath("en", SERVICES[3])} class="service-row">
+        <div class="service-id">[ S/04 ]</div>
+        <div class="service-name">Custom CMS &amp; admin<span class="en">// Sérsniðin kerfi</span></div>
+        <div class="service-spec-row"><span class="key">Built:</span> From scratch · No WordPress</div>
+        <div class="service-arrow">→</div>
+      </a>
+      <a href={getServicePath("en", SERVICES[4])} class="service-row">
+        <div class="service-id">[ S/05 ]</div>
+        <div class="service-name">Graphic design &amp; motion<span class="en">// Grafísk hönnun</span></div>
+        <div class="service-spec-row"><span class="key">Scope:</span> Print · Digital · Animation</div>
+        <div class="service-arrow">→</div>
+      </a>
+      <a href={getServicePath("en", SERVICES[5])} class="service-row">
+        <div class="service-id">[ S/06 ]</div>
+        <div class="service-name">Maintenance &amp; care<span class="en">// Vefumsjón</span></div>
+        <div class="service-spec-row"><span class="key">Plans:</span> Monthly · Quarterly · Ad-hoc</div>
+        <div class="service-arrow">→</div>
+      </a>
+    </div>
+  </section>
+
+  {/* ============ PROCESS ============ */}
+  <section id="process" class="home-process">
+    <div class="section-head">
+      <div class="section-spec-strip">
+        <span><span class="num">// 04</span> Process</span>
+        <span class="center">04 stages</span>
+        <span class="right">Avg. duration: 8–14 weeks</span>
+      </div>
+      <div class="section-title-block">
+        <h2 class="reveal">How <span class="accent">we</span> work.</h2>
+        <div class="descriptor reveal">
+          <span class="label">// Methodology</span>
+          The same process on every project. No exceptions, no shortcuts — a tested method that delivers predictable results.
+        </div>
+      </div>
+    </div>
+
+    <div class="process-grid">
+      <div class="step reveal">
+        <div class="step-num">// Step 01</div>
+        <div class="step-name">Discovery<span class="en">Kynning</span></div>
+        <div class="step-desc">We meet, listen, and ask questions until we understand the work. Goals, audience, competition, metrics. You don't get a brochure — you get a clear brief.</div>
+        <div class="step-deliverables">
+          <span class="item">Brief</span>
+          <span class="item">Audit</span>
+          <span class="item">Strategy</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">// Step 02</div>
+        <div class="step-name">Design<span class="en">Hönnun</span></div>
+        <div class="step-desc">Sketches, concept design, design system. Iterated until it works, not until it looks nice.</div>
+        <div class="step-deliverables">
+          <span class="item">Wireframes</span>
+          <span class="item">Mockups</span>
+          <span class="item">System</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">// Step 03</div>
+        <div class="step-name">Build<span class="en">Smíði</span></div>
+        <div class="step-desc">Built from scratch with focus on speed, accessibility, and SEO. You see progress in real time, not just meeting notes.</div>
+        <div class="step-deliverables">
+          <span class="item">Code</span>
+          <span class="item">CMS</span>
+          <span class="item">QA</span>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">// Step 04</div>
+        <div class="step-name">Launch<span class="en">Útgáfa</span></div>
+        <div class="step-desc">Launch, SEO, metrics set up. The site keeps improving from real data — the work doesn't end on launch day.</div>
+        <div class="step-deliverables">
+          <span class="item">Deploy</span>
+          <span class="item">SEO</span>
+          <span class="item">Optimize</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ STUDIO / BROTHERS ============ */}
+  <section id="studio" class="home-studio">
+    <div class="section-head">
+      <div class="section-spec-strip">
+        <span><span class="num">// 05</span> Studio</span>
+        <span class="center">02 brothers</span>
+        <span class="right">Reykjavík, IS</span>
+      </div>
+      <p class="studio-intro reveal">
+        Two brothers. Two crafts.<br />
+        <span class="accent">One</span> studio, <span class="gold">no</span> middleman.
+      </p>
+    </div>
+
+    <div class="brothers">
+      <div class="person reveal">
+        <div class="person-header">
+          <span class="person-id">[ P/01 — DESIGNER ]</span>
+          <span class="person-status"><span class="dot"></span>Taking on projects</span>
+        </div>
+        <div class="person-portrait">
+          <div class="initials">H<span class="accent">M</span>K</div>
+          <div class="marker">// Photo placeholder</div>
+        </div>
+        <h3 class="person-name">Haukur Már<br />Karlsson</h3>
+        <div class="person-role">// Web · Design · SEO · Brand</div>
+        <p class="person-bio">
+          Designer and SEO specialist with a decade of experience. Handles the studio's visual side — websites, identities, graphics — and SEO from the ground up.
+        </p>
+        <div class="person-skills">
+          <div class="skill-item"><span>Web design</span><span class="yrs">10+ yrs</span></div>
+          <div class="skill-item"><span>Graphic design</span><span class="yrs">12+ yrs</span></div>
+          <div class="skill-item"><span>SEO</span><span class="yrs">8+ yrs</span></div>
+          <div class="skill-item"><span>Brand identity</span><span class="yrs">10+ yrs</span></div>
+        </div>
+      </div>
+      <div class="person reveal">
+        <div class="person-header">
+          <span class="person-id">[ P/02 — DEVELOPER ]</span>
+          <span class="person-status"><span class="dot"></span>Taking on projects</span>
+        </div>
+        <div class="person-portrait">
+          <div class="initials">K<span class="accent">J</span>K</div>
+          <div class="marker">// Photo placeholder</div>
+        </div>
+        <h3 class="person-name">Karl Jóhann<br />Karlsson</h3>
+        <div class="person-role">// Code · UI · Systems · Games</div>
+        <p class="person-bio">
+          Programmer with 16 years of experience in development, UI engineering, and game development. Handles the studio's technical architecture, custom systems, and implementation.
+        </p>
+        <div class="person-skills">
+          <div class="skill-item"><span>Programming</span><span class="yrs">16+ yrs</span></div>
+          <div class="skill-item"><span>UI development</span><span class="yrs">14+ yrs</span></div>
+          <div class="skill-item"><span>Custom CMS</span><span class="yrs">12+ yrs</span></div>
+          <div class="skill-item"><span>Game dev</span><span class="yrs">8+ yrs</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ============ WRITING ============ */}
+  <section id="writing" class="home-writing">
+    <div class="section-head">
+      <div class="section-spec-strip">
+        <span><span class="num">// 06</span> Writing</span>
+        <span class="center">Build log &amp; thinking</span>
+        <span class="right">Updated weekly</span>
+      </div>
+      <div class="section-title-block">
+        <h2 class="reveal">Notes and <span class="accent">observations.</span></h2>
+        <div class="descriptor reveal">
+          <span class="label">// Index</span>
+          Articles on web design, SEO, and the industry. Our thinking, real data, no marketing fluff.
+        </div>
+      </div>
+    </div>
+
+    <div class="writing-grid">
+      <a href="/en/journal/cost-of-slow-website/" class="article reveal">
+        <div class="article-meta">
+          <span class="cat">// SEO</span>
+          <span>2026-01-15</span>
+        </div>
+        <h3 class="article-title">What does a slow website cost in 2026? Real numbers.</h3>
+        <div class="article-foot">
+          <span>HMK · 8 min</span>
+          <span class="read">Read →</span>
+        </div>
+      </a>
+      <a href="/en/journal/wordpress-vs-custom/" class="article reveal">
+        <div class="article-meta">
+          <span class="cat">// CMS</span>
+          <span>2026-01-08</span>
+        </div>
+        <h3 class="article-title">Why we don't use WordPress (and when you still should).</h3>
+        <div class="article-foot">
+          <span>KJK · 12 min</span>
+          <span class="read">Read →</span>
+        </div>
+      </a>
+      <a href="/en/journal/seo-icelandic-market/" class="article reveal">
+        <div class="article-meta">
+          <span class="cat">// SEO</span>
+          <span>2025-12-22</span>
+        </div>
+        <h3 class="article-title">SEO for the Icelandic market — where Google behaves differently.</h3>
+        <div class="article-foot">
+          <span>HMK · 15 min</span>
+          <span class="read">Read →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Let's talk"
+    headline={'Should we<br /><span class="accent">build</span> <span class="gold">something?</span>'}
+    sub="// Two-person studio · new projects every 6–12 weeks"
+    primaryCta="Book a call"
+    primaryHref="/en/contact/"
+  />
+
+  <script is:inline>
+    (function () {
+      function update() {
+        const el = document.getElementById("local-time");
+        if (!el) return;
+        const now = new Date();
+        const h = String(now.getUTCHours()).padStart(2, "0");
+        const m = String(now.getUTCMinutes()).padStart(2, "0");
+        el.textContent = h + ":" + m;
+      }
+      update();
+      setInterval(update, 30000);
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  /* ============================================ */
+  /* HERO                                         */
+  /* ============================================ */
+  .home-hero {
+    padding: 120px var(--space-12) 80px;
+    position: relative;
+  }
+
+  .hero-spec {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-20);
+  }
+  .hero-spec .spec-item { display: flex; flex-direction: column; gap: 6px; }
+  .hero-spec .spec-label { color: var(--hmd-mint); }
+  .hero-spec .spec-value {
+    font-family: var(--font-sans);
+    font-size: var(--type-body-sm);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .hero-spec .spec-value.live { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-spec .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--hmd-mint);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--hmd-mint);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-spec .live-dot { animation: none; }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-6);
+    align-items: end;
+    margin-bottom: 100px;
+  }
+
+  .hero-headline { grid-column: 1 / 9; }
+
+  .hero-bracket {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .hero-bracket::before, .hero-bracket::after {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--hmd-mint);
+  }
+
+  .home-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 9.5vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .home-hero h1 .accent { color: var(--hmd-mint); }
+  .home-hero h1 .gold { color: var(--hmd-gold); }
+
+  .hero-en {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: var(--space-8);
+    color: var(--fg-soft);
+    max-width: 600px;
+  }
+  .hero-en::before { content: "// "; color: var(--hmd-mint); }
+
+  .hero-side {
+    grid-column: 10 / 13;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: var(--space-6);
+  }
+
+  .side-label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  .side-content {
+    font-size: var(--type-body-sm);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-6);
+  }
+  .stat-block .stat-label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    margin-bottom: 8px;
+  }
+  .stat-num {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+  .stat-num .accent { color: var(--hmd-mint); }
+  .stat-num .gold { color: var(--hmd-gold); }
+  .stat-num .small { font-size: 0.5em; color: var(--fg-soft); font-weight: 400; }
+
+  /* ============================================ */
+  /* SECTION HEADERS                              */
+  /* ============================================ */
+  .section-head {
+    padding: 100px var(--space-12) 60px;
+  }
+
+  .section-spec-strip {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: var(--space-6);
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    align-items: center;
+  }
+  .section-spec-strip .num { color: var(--hmd-mint); }
+  .section-spec-strip .center { text-align: center; color: var(--fg-soft); }
+  .section-spec-strip .right { text-align: right; color: var(--fg-soft); }
+
+  .section-title-block {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-6);
+    align-items: end;
+    margin-top: var(--space-12);
+  }
+  .section-title-block h2 {
+    grid-column: 1 / 9;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .section-title-block h2 .accent { color: var(--hmd-mint); }
+  .section-title-block h2 .gold { color: var(--hmd-gold); }
+  .section-title-block .descriptor {
+    grid-column: 10 / 13;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: var(--space-6);
+    font-size: var(--type-body-sm);
+    color: var(--fg-soft);
+    line-height: 1.55;
+    padding-bottom: 8px;
+  }
+  .section-title-block .descriptor .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* ============================================ */
+  /* WORK                                         */
+  /* ============================================ */
+  .home-work { padding: 0 var(--space-12) 100px; }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-8);
+    row-gap: 80px;
+  }
+  .case { text-decoration: none; color: inherit; cursor: pointer; display: block; }
+  .case-1 { grid-column: 1 / 8; }
+  .case-2 { grid-column: 8 / 13; padding-top: 60px; }
+  .case-3 { grid-column: 1 / 6; }
+  .case-4 { grid-column: 6 / 13; }
+
+  .case-thumb {
+    aspect-ratio: 4/3;
+    border-radius: var(--radius-base);
+    overflow: hidden;
+    margin-bottom: var(--space-5);
+    position: relative;
+    border: 1px solid var(--rule);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+  }
+  .case:hover .case-thumb {
+    transform: translate(-4px, -4px);
+    border-color: var(--hmd-mint);
+    box-shadow: 8px 8px 0 var(--hmd-mint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case:hover .case-thumb { transform: none; box-shadow: none; }
+  }
+
+  .thumb-fintech {
+    background: linear-gradient(135deg, #0a0a25 0%, var(--hmd-navy) 100%);
+    color: var(--hmd-cream);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .thumb-fintech::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18, 218, 134, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 218, 134, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .thumb-fintech > * { position: relative; }
+  .thumb-fintech .top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 247, 0.5);
+  }
+  .thumb-fintech .top .ticker { color: var(--hmd-mint); }
+  .thumb-fintech .chart {
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin: var(--space-6) 0;
+  }
+  .thumb-fintech .bar {
+    flex: 1;
+    background: var(--hmd-mint);
+    border-radius: 1px;
+    opacity: 0.4;
+  }
+  .thumb-fintech .bar.tall { opacity: 1; }
+  .thumb-fintech .big-num {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .thumb-fintech .big-num .pct { color: var(--hmd-mint); font-style: italic; }
+
+  .thumb-brewery {
+    background: var(--hmd-gold);
+    color: var(--hmd-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  .thumb-brewery .word {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .thumb-brewery .sub {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: var(--space-4);
+  }
+  .thumb-brewery .deco {
+    width: 40px;
+    height: 4px;
+    background: var(--hmd-navy);
+    margin: var(--space-4) auto;
+  }
+
+  .thumb-tourism {
+    background: linear-gradient(180deg, var(--hmd-navy) 0%, #0a0a25 100%);
+    color: var(--hmd-cream);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .thumb-tourism .browser-bar { display: flex; gap: 6px; margin-bottom: var(--space-4); }
+  .thumb-tourism .browser-bar .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(250, 250, 247, 0.2);
+  }
+  .thumb-tourism .browser-bar .dot.active { background: var(--hmd-mint); }
+  .thumb-tourism .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: auto;
+  }
+  .thumb-tourism .stat-cell {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 12px;
+  }
+  .thumb-tourism .stat-cell .num {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .thumb-tourism .stat-cell .num .mint { color: var(--hmd-mint); }
+  .thumb-tourism .stat-cell .lbl {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250, 250, 247, 0.5);
+    margin-top: 6px;
+  }
+  .thumb-tourism .badge {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    border: 1px solid var(--hmd-mint);
+    padding: 4px 10px;
+    border-radius: var(--radius-tight);
+  }
+
+  .thumb-arch {
+    background: var(--hmd-cream);
+    color: var(--hmd-navy);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb-arch::after {
+    content: "";
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 200px;
+    height: 200px;
+    border: 1px solid var(--hmd-navy);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .thumb-arch .word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .thumb-arch .sub {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .thumb-arch .meta-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .thumb-arch .meta-block strong {
+    display: block;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  .case-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    margin-bottom: 10px;
+  }
+  .case-meta .id { color: var(--hmd-mint); }
+
+  .case-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .case-desc {
+    font-size: var(--type-body-sm);
+    color: var(--fg-soft);
+    max-width: 400px;
+    margin-bottom: 14px;
+  }
+
+  .case-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .case-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    color: var(--fg-soft);
+  }
+
+  .work-cta {
+    margin-top: 80px;
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .work-cta .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+  }
+
+  /* ============================================ */
+  /* SERVICES                                     */
+  /* ============================================ */
+  .home-services { padding: 0 var(--space-12) 100px; }
+
+  .services-list { border-top: 1px solid var(--rule-strong); }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 280px 80px;
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: center;
+    cursor: pointer;
+    transition: padding 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+  }
+  .service-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: var(--hmd-mint);
+    transition: width 0.4s ease;
+  }
+  .service-row:hover { padding-left: var(--space-6); }
+  .service-row:hover::before { width: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .service-row,
+    .service-row::before { transition: none; }
+  }
+
+  .service-id {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--hmd-mint);
+  }
+
+  .service-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .service-name .en {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: 8px;
+  }
+
+  .service-spec-row {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+  .service-spec-row .key { color: var(--hmd-mint); }
+
+  .service-arrow {
+    text-align: right;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    color: var(--fg-mute);
+    transition: all 0.3s;
+  }
+  .service-row:hover .service-arrow {
+    color: var(--hmd-mint);
+    transform: translateX(8px);
+  }
+
+  /* ============================================ */
+  /* PROCESS                                      */
+  /* ============================================ */
+  .home-process {
+    padding: 0 var(--space-12) 120px;
+    background: var(--bg-warm);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-top: 60px;
+  }
+  .home-process .section-head { padding-left: 0; padding-right: 0; }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-8);
+  }
+
+  .step {
+    border-top: 2px solid var(--hmd-mint);
+    padding-top: var(--space-6);
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+  .step-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    color: var(--fg);
+  }
+  .step-name .en {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .step-desc {
+    font-size: var(--type-body-sm);
+    color: var(--fg-soft);
+    line-height: 1.55;
+    margin-top: var(--space-4);
+  }
+  .step-deliverables {
+    margin-top: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .step-deliverables .item {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    padding: 3px 6px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-tight);
+  }
+
+  /* ============================================ */
+  /* STUDIO / BROTHERS                            */
+  /* ============================================ */
+  .home-studio { padding: 0 var(--space-12) 120px; }
+
+  .studio-intro {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    text-transform: uppercase;
+    margin-top: var(--space-12);
+    max-width: 900px;
+  }
+  .studio-intro .accent { color: var(--hmd-mint); }
+  .studio-intro .gold { color: var(--hmd-gold); }
+
+  .brothers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+  }
+
+  .person {
+    border: 1px solid var(--rule-strong);
+    padding: var(--space-8);
+    border-radius: var(--radius-base);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .person:hover { border-color: var(--hmd-mint); }
+
+  .person-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+  .person-id {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+  }
+  .person-status {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .person-status .dot {
+    width: 6px;
+    height: 6px;
+    background: var(--hmd-mint);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .person-status .dot { animation: none; }
+  }
+
+  .person-portrait {
+    aspect-ratio: 1;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-tight);
+    margin-bottom: var(--space-6);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .person-portrait::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18, 218, 134, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 218, 134, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .person-portrait .initials {
+    font-family: var(--font-sans);
+    font-weight: 900;
+    font-size: 96px;
+    color: var(--fg);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    z-index: 2;
+    position: relative;
+  }
+  .person-portrait .initials .accent { color: var(--hmd-mint); }
+  .person-portrait .marker {
+    position: absolute;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    z-index: 2;
+  }
+
+  .person-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--fg);
+  }
+  .person-role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-5);
+  }
+  .person-bio {
+    font-size: var(--type-body-sm);
+    line-height: 1.6;
+    color: var(--fg-soft);
+    margin-bottom: var(--space-6);
+  }
+  .person-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-5);
+  }
+  .skill-item {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+  .skill-item .yrs { color: var(--hmd-mint); font-weight: 600; }
+
+  /* ============================================ */
+  /* WRITING                                      */
+  /* ============================================ */
+  .home-writing { padding: 0 var(--space-12) 120px; }
+
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+  }
+
+  .article {
+    border: 1px solid var(--rule);
+    padding: var(--space-7, 28px);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+  }
+  .article:hover {
+    border-color: var(--hmd-mint);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--hmd-mint);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .article:hover { transform: none; box-shadow: none; }
+  }
+
+  .article-meta {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    color: var(--fg-mute);
+  }
+  .article-meta .cat { color: var(--hmd-mint); }
+
+  .article-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    flex-grow: 1;
+    color: var(--fg);
+  }
+
+  .article-foot {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-4);
+    display: flex;
+    justify-content: space-between;
+  }
+  .article-foot .read { color: var(--hmd-mint); }
+
+  /* ============================================ */
+  /* MOBILE                                       */
+  /* ============================================ */
+  @media (max-width: 900px) {
+    .home-hero { padding: 100px var(--space-5) 60px; }
+    .hero-spec { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-headline,
+    .hero-side { grid-column: 1; }
+    .hero-side {
+      border-left: none;
+      padding-left: 0;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--rule-strong);
+      margin-top: var(--space-10);
+    }
+    .hero-stats { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+
+    .section-head { padding: 60px var(--space-5) 40px; }
+    .section-spec-strip { grid-template-columns: 1fr; gap: var(--space-2); }
+    .section-spec-strip .center,
+    .section-spec-strip .right { text-align: left; }
+    .section-title-block { grid-template-columns: 1fr; }
+    .section-title-block h2,
+    .section-title-block .descriptor { grid-column: 1; }
+    .section-title-block .descriptor {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--rule-strong);
+      padding-top: var(--space-4);
+    }
+
+    .home-work,
+    .home-services,
+    .home-studio,
+    .home-writing { padding-left: var(--space-5); padding-right: var(--space-5); }
+    .home-process { padding-left: var(--space-5); padding-right: var(--space-5); }
+
+    .work-grid { grid-template-columns: 1fr; row-gap: 60px; }
+    .case-1, .case-2, .case-3, .case-4 {
+      grid-column: 1;
+      padding-top: 0;
+    }
+
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      padding: var(--space-6) 0;
+    }
+    .service-arrow { display: none; }
+
+    .process-grid { grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+    .brothers { grid-template-columns: 1fr; gap: var(--space-8); }
+    .writing-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .process-grid { grid-template-columns: 1fr; }
+  }
+</style>

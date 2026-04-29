@@ -1,0 +1,93 @@
+{
+  "$schema": "https://docs.claude.com/schemas/claude-code-settings.json",
+  "_comment": "Project-level Claude Code settings for HMD website. Read CLAUDE.md before any task.",
+
+  "permissions": {
+    "allow": [
+      "Bash(npm install)",
+      "Bash(npm run dev)",
+      "Bash(npm run build)",
+      "Bash(npm run preview)",
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run test)",
+      "Bash(npm run check)",
+      "Bash(npx astro:*)",
+      "Bash(npx prettier:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx tsc:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git branch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git stash:*)",
+      "Read(**/*)",
+      "Write(src/**/*)",
+      "Write(public/**/*)",
+      "Write(docs/copy/**/*)",
+      "Write(docs/case-studies/**/*)",
+      "Write(docs/decision-log.md)",
+      "Edit(src/**/*)",
+      "Edit(public/**/*)",
+      "Edit(docs/copy/**/*)",
+      "Edit(docs/case-studies/**/*)",
+      "Edit(docs/decision-log.md)",
+      "Edit(astro.config.mjs)",
+      "Edit(package.json)",
+      "Edit(tsconfig.json)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/secrets/**)",
+      "Write(.env)",
+      "Write(.env.*)",
+      "Write(docs/locked/**/*)",
+      "Edit(docs/locked/**/*)",
+      "Edit(CLAUDE.md)",
+      "Edit(docs/language-policy.md)",
+      "Edit(docs/design-system.md)",
+      "Edit(docs/component-patterns.md)",
+      "Edit(docs/copy-voice.md)",
+      "Edit(docs/seo-keyword-map.md)",
+      "Edit(src/styles/tokens.css)",
+      "Bash(git push:*)",
+      "Bash(git push --force:*)",
+      "Bash(rm -rf:*)",
+      "Bash(npm publish:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ],
+    "ask": [
+      "Write(CLAUDE.md)",
+      "Write(docs/language-policy.md)",
+      "Write(docs/design-system.md)",
+      "Write(docs/component-patterns.md)",
+      "Write(docs/copy-voice.md)",
+      "Write(docs/seo-keyword-map.md)",
+      "Write(src/styles/tokens.css)",
+      "Bash(npm install --save:*)",
+      "Bash(npm install -g:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git rebase:*)"
+    ]
+  },
+
+  "_notes": {
+    "deny_rationale": {
+      "locked_files": "docs/locked/ contains finalized prototypes that should never be edited",
+      "system_files": "Files like CLAUDE.md, design-system.md are protected from accidental edits — use ask: list to allow with confirmation",
+      "tokens": "src/styles/tokens.css is protected because changes cascade across the entire site",
+      "secrets": "Never read or write env files",
+      "git_push": "Never push without explicit human action — feature branches are safe locally"
+    },
+    "ask_rationale": {
+      "context_files": "Editing CLAUDE.md and other docs/ files requires confirmation because they're high-impact",
+      "tokens": "Token changes cascade — confirm intent",
+      "npm_install": "Adding dependencies has performance budget implications"
+    }
+  }
+}

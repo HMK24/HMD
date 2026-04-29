@@ -1,0 +1,70 @@
+---
+/**
+ * ScoreTiles — 2x2 grid of stat tiles.
+ * Used inside PromiseBlock to display Lighthouse scores, SLA stats, etc.
+ * Documented in docs/component-patterns.md §10.
+ *
+ * Pass exactly 4 tiles (or fewer; grid will adapt).
+ */
+
+interface Tile {
+  num: string;       // "100", "99.9%", "1h", "∞"
+  label: string;     // "Performance"
+}
+
+interface Props {
+  tiles: Tile[];
+}
+
+const { tiles } = Astro.props;
+---
+
+<div class="promise-scores">
+  {tiles.map((tile) => (
+    <div class="score-tile">
+      <span class="num">{tile.num}</span>
+      <span class="lbl">{tile.label}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .promise-scores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-3);
+  }
+
+  .score-tile {
+    background: var(--bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-base);
+    padding: 18px 14px;
+    text-align: center;
+    transition: border-color var(--duration-fast);
+  }
+
+  .score-tile:hover {
+    border-color: var(--hmd-mint);
+  }
+
+  .num {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-2);
+  }
+
+  .lbl {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-xs);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+</style>

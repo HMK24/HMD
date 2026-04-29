@@ -1,0 +1,79 @@
+---
+/**
+ * ThreeLayers — three-card grid pattern used in Approach sections.
+ * Documented in docs/component-patterns.md §7.
+ *
+ * Pass an array of exactly 3 layers with name + description.
+ * The numbering ("// Layer 01", etc.) is automatic.
+ */
+
+interface Layer {
+  name: string;
+  desc: string;
+}
+
+interface Props {
+  layers: [Layer, Layer, Layer]; // exactly 3
+}
+
+const { layers } = Astro.props;
+---
+
+<div class="three-layers">
+  {layers.map((layer, idx) => (
+    <div class="layer-card reveal">
+      <div class="layer-num">// Layer {String(idx + 1).padStart(2, "0")}</div>
+      <div class="layer-name">{layer.name}</div>
+      <div class="layer-desc">{layer.desc}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .three-layers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-8);
+  }
+
+  .layer-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-base);
+    padding: var(--space-6);
+  }
+
+  .layer-num {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-3);
+  }
+
+  .layer-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+    line-height: 1.1;
+    color: var(--fg);
+  }
+
+  .layer-desc {
+    font-size: 13px;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .three-layers {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

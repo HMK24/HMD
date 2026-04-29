@@ -1,0 +1,426 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH GRAPHIC DESIGN SERVICE PAGE — secondary localization, /en/services/graphic/
+ * Copy source: docs/copy/services/grafisk.md (English section)
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/graphic/#service",
+  name: "Graphic design",
+  alternateName: "Grafísk hönnun",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Graphic design",
+  description:
+    "Graphic design for print, digital media, and social. The same hands that design brand design content.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="Graphic Design · Print, Digital, Social · HMD Reykjavík"
+  description="Graphic design for print, digital media, and social. The same hands that design brand design content. No middlemen, coherent visual identity."
+  path="en/services/graphic/"
+  pathEn="thjonusta/grafisk/"
+  ogImage="/og/grafisk.jpg"
+  serviceName="Graphic design"
+  keywords="graphic design Iceland, print design Reykjavik, social media design, poster design, brochure design, illustration, design studio Iceland"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/05 — Graphic" },
+        { label: "// CATEGORY", value: "Print + digital + social" },
+        { label: "// MEDIA", value: "All media" },
+        { label: "// DELIVERABLE", value: "Files + templates", emphasis: true },
+        { label: "// ENGAGEMENT", value: "Per-project or retainer" },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 05 — Graphic"
+      headline={`Graphic<wbr/> design.<span class="en">Grafísk hönnun</span>`}
+      brief="Design for print, digital media, social, and anywhere else your brand appears. The same hands that built your brand design your content."
+      ctaLabel="View service"
+    />
+
+    <Lede text={`<span class="accent">Same hands,</span> every medium. <span class="gold">No brand drift.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Graphic design myths debunked" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`Why brands <span class="accent">break</span> in day-to-day content.`}
+      intro="You get a great brand book. Six months later, you look at LinkedIn, the poster, and the brochures, and they all look different. It wasn't the brand — it was the execution. Four common reasons."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "We use freelancers per project — cheaper.",
+          realityShort: "Every freelancer has their own taste and the brand breaks bit by bit.",
+          realityDetail:
+            "You get a poster from freelance A, social posts from freelance B, a brochure from freelance C. All capable designers, all with their own taste. The result is a brand that's closer to their taste than your strategy.",
+        },
+        {
+          myth: "The brand book itself should be enough.",
+          realityShort: "A brand book is a manual, not an executor.",
+          realityDetail:
+            "A brand book says how things should look. It doesn't design. Someone needs to understand the strategy, have taste, and execute correctly. If the executor doesn't have deeper understanding of the brand, drift creeps in.",
+        },
+        {
+          myth: "Canva and templates solve this.",
+          realityShort: "Canva templates are generic — they don't respect the specific rules of your brand.",
+          realityDetail:
+            "Canva is useful for individuals needing simple graphics. For companies with a brand, Canva templates are actually a problem — they look too generic and often break brand rules. You end up with a \"social media style\" everyone else uses.",
+        },
+        {
+          myth: "Anyone can do graphic design in 1 hour.",
+          realityShort: "There's a difference between \"arranging things\" and \"designing with strategy.\"",
+          realityDetail:
+            "Anyone can put text over an image. What an experienced designer does is choose the right image, the right typography, the right spacing, the right colors, based on what's being said and to whom. This takes time and requires the same strategic understanding as the brand work itself.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="How we work" right="Brand-respect · System-first" />
+    <SectionHeading
+      heading={`How we <span class="accent">work.</span>`}
+      intro="Every graphic project we do rests on the same three layers. That's why our content looks consistent across every medium — not from freehand interpretation, but from system."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Brand-respect",
+          desc: "All content respects the brand's system. Colors, type, spacing — not \"similar\" but exact. If the brand isn't from HMD, we learn it first.",
+        },
+        {
+          name: "Format mastery",
+          desc: "Print has its own rules (CMYK, bleed, paper stocks). Digital has its own (RGB, retina, dark mode). Social has its own (aspect ratios, safe zones). We know them all.",
+        },
+        {
+          name: "Same hands",
+          desc: "Haukur is the lead designer on every project. No \"junior designer for social, senior for print.\" This ensures consistent taste across everything.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Layout", value: "Figma + InDesign" },
+        { label: "Vector", value: "Illustrator" },
+        { label: "Photo", value: "Photoshop + LR" },
+        { label: "Print prep", value: "Acrobat Pro" },
+        { label: "Type", value: "Glyphs (when needed)" },
+        { label: "Files", value: "Native + PDF/X" },
+        { label: "Repo", value: "Dropbox / Drive" },
+        { label: "Print partners", value: "Reykjavík + Akureyri" },
+      ]}
+    >
+      <h3>Brand-respect <span class="accent">first,</span> always.</h3>
+      <p>
+        If we designed your brand, we know every detail of the system. If not, we spend 1–2 hours <strong>learning your brand book</strong> before starting any project. Color codes, allowed typefaces, layout rules, photography style.
+      </p>
+      <p>
+        This is rare in the industry. Most studios and freelancers get a brand book, glance at it, and design from their own taste. <strong>We respect the brand book's system literally</strong>, and if the book has flaws, we tell you and fix them before execution starts.
+      </p>
+
+      <h3>Every medium has <span class="accent">its own rules.</span></h3>
+      <p>
+        Print isn't just "digital on paper." It has its own rules: <strong>CMYK color space</strong>, bleed (3mm over edge), paper weight, finishing (matt vs gloss vs uncoated), font hinting for print. We package print files as PDF/X-1a, with correct color space and bleed, ready for any printer.
+      </p>
+      <p>
+        Digital is <strong>RGB</strong>, often <strong>P3 for retina screens</strong>, needs to work in dark mode, needs to load under 100ms (image weight), needs to be accessible (alt text, color contrast). Social media has its own <strong>aspect ratios</strong> per platform, and safe zones for award reels.
+      </p>
+
+      <h3>Same hands means <span class="accent">consistent taste.</span></h3>
+      <p>
+        Haukur handles every graphic project at HMD. Not from inflexibility, but because <strong>brand is a matter of taste</strong>. One person's taste across 50 projects has a naturally consistent thread. Ten freelancers' taste across 50 projects has 10 different threads.
+      </p>
+      <p>
+        This is a feature, not a flaw. Larger studios spread work across teams to serve more clients, and each project gets less individual attention. <strong>HMD takes fewer projects but gives each one more attention.</strong>
+      </p>
+
+      <h3>Projects we do <span class="accent">often.</span></h3>
+      <p>
+        Posters for events, brochures for products or services, annual reports, presentation decks for investors, social media kits (Instagram, LinkedIn, Facebook), email signatures, business cards, menus (for restaurants), packaging (for product companies), postcards, banner design for web and ads, infographics, illustrations for content, and print production coordination.
+      </p>
+      <p>
+        Some of this we do ourselves, some requires collaboration (e.g., complex packaging projects require print specialists we help you select).
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By engagement type" />
+    <SectionHeading
+      heading={`What's <span class="accent">included.</span>`}
+      intro={`What you get depends on which <a href="#engagements">engagement type</a> you choose. Here's what's shared across all graphic projects.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Print",
+          items: [
+            { item: "Posters (any size)", spec: "Included", emphasis: true },
+            { item: "Brochures", spec: "Included", emphasis: true },
+            { item: "Annual reports", spec: "Included", emphasis: true },
+            { item: "Business cards / postcards", spec: "Included", emphasis: true },
+            { item: "PDF/X-1a export", spec: "Automatic" },
+            { item: "Print coordination", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Digital",
+          items: [
+            { item: "Banner design (web + ads)", spec: "Included", emphasis: true },
+            { item: "Email signatures", spec: "Included", emphasis: true },
+            { item: "Infographics", spec: "Included", emphasis: true },
+            { item: "Presentation decks (Keynote/Slides)", spec: "Included", emphasis: true },
+            { item: "Newsletter design", spec: "Included", emphasis: true },
+            { item: "Web graphics (heroes, illustrations)", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Social",
+          items: [
+            { item: "Instagram (post + story + reel covers)", spec: "Included", emphasis: true },
+            { item: "LinkedIn (post + cover)", spec: "Included", emphasis: true },
+            { item: "Facebook (post + cover)", spec: "Included", emphasis: true },
+            { item: "TikTok / YouTube thumbnails", spec: "Included", emphasis: true },
+            { item: "Templates for the team", spec: "Figma library", emphasis: true },
+            { item: "Animated formats", spec: "As needed" },
+          ],
+        },
+        {
+          category: "// Ownership & delivery",
+          items: [
+            { item: "All vector files (AI/SVG)", spec: "You own", emphasis: true },
+            { item: "All layout files (InDesign/Figma)", spec: "You own", emphasis: true },
+            { item: "Print-ready PDFs", spec: "Included", emphasis: true },
+            { item: "Web-ready formats (PNG/WebP/SVG)", spec: "Included", emphasis: true },
+            { item: "Templates for reuse", spec: "Included", emphasis: true },
+            { item: "30 days of tuning", spec: "Included", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// SAME-HANDS PROMISE"
+      heading={`<span class="accent">Same hands</span> on every project.`}
+      body={`Haukur designs every graphic project at HMD. No junior/senior split, no "we'll assign this to someone on the team". <strong>You get the same hands on the poster as on the LinkedIn post.</strong> The result is a brand that stays consistent over time and across media.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "1", label: "Designer" },
+          { num: "100%", label: "Brand respect" },
+          { num: "0", label: "Outsourcing" },
+          { num: "10+ yrs", label: "Brand-aware design" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Graphic process" right="Brief → Sketch → Design → Deliver" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Brief", time: "// Day 1", desc: "30 min brief, brand-respect verified, deadline and scope defined. Clear document both sides sign off on." },
+        { name: "Sketch", time: "// Day 2–4", desc: "Initial sketches in Figma or paper, concept exploration. You don't get \"pick one of three\" — you get one carefully considered concept with reasoning." },
+        { name: "Design", time: "// Day 4–10", desc: "Complete design, with correct colors, type, spacing. 1–2 review rounds with notes — not endless rounds." },
+        { name: "Deliver", time: "// Day 10–14", desc: "All files delivered in correct formats, print files ready for printer, social media kit in Figma library. 30 days of tuning." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Graphic projects" right="02 of 14 displayed" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/en/work/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Monthly graphic retainer. New beer packaging, social posts, event posters, annual report."
+        meta="Retainer since 2023"
+        thumbVariant="thumb-brewery"
+      />
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Quarterly investment reports. 60-page document, consistent with web brand. Print + digital editions."
+        meta="2024 · Quarterly retainer"
+        thumbVariant="thumb-fintech"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three ways to work together" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three ways to <span class="accent">work together.</span>`}
+      intro="Graphic design isn't one thing. It depends on whether you need one project, collaboration across a campaign, or an ongoing retainer. Here are three engagement types."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="Single Project"
+        nameEn="Project"
+        purpose={`For <strong>one project</strong> you need to deliver, a poster, an annual report, a social campaign.`}
+        meta={[
+          { label: "// TIME", value: "1–4 weeks" },
+          { label: "// DELIVERABLE", value: "Files", emphasis: true },
+        ]}
+        features={[
+          "Single-project focus",
+          "Brand-respect verified",
+          "One carefully considered concept",
+          "1–2 review rounds with notes",
+          "All files delivered",
+          "30 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=graphic-project"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="Campaign"
+        nameEn="Campaign"
+        purpose={`For companies needing <strong>consistent content</strong> for a launch, event, or seasonal campaign.`}
+        meta={[
+          { label: "// TIME", value: "4–8 weeks" },
+          { label: "// DELIVERABLE", value: "Complete package", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/01 as foundation",
+          "5–15 related pieces",
+          "Shared visual foundation",
+          "Print + digital + social variants",
+          "Team templates",
+          "Coordination with other departments",
+          "60 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=graphic-campaign"
+        featured
+        featuredBadge="// MOST POPULAR"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="Design Retainer"
+        nameEn="Retainer"
+        purpose={`For product companies with <strong>continuous graphic needs</strong>, monthly social posts, new marketing material, events.`}
+        meta={[
+          { label: "// TIME", value: "Monthly subscription" },
+          { label: "// DELIVERABLE", value: "Ongoing design", emphasis: true },
+        ]}
+        features={[
+          "Commitment 20–40 hrs/month",
+          "Priority list updated weekly",
+          "Direct Slack communication",
+          "Monthly delivery",
+          "Brand book maintained",
+          "Quarterly review",
+        ]}
+        ctaHref="/en/contact/?service=graphic-retainer"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`All engagements are <span class="accent">project-based</span> except the retainer. Same hands on every project, always. <span class="accent">No quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="08 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Does my brand need to be from HMD for you to do graphic work?",
+          a: "No, you can bring a brand from another studio. Before we start, we spend 1–2 hours <strong>learning your brand book</strong> to ensure we respect the system correctly. If the brand book is incomplete, we tell you and <a href=\"/en/services/brand/\">offer brand services</a> to fix it.",
+        },
+        {
+          q: "Do you work with print shops?",
+          a: "Yes. We regularly collaborate with <strong>print shops in Reykjavík and Akureyri</strong> we trust. We package print files as PDF/X-1a with correct color space and bleed, ready for any printer. We also help you choose paper stock and finishing.",
+        },
+        {
+          q: "What about larger campaigns with video?",
+          a: "We design thumbnails, intro screens, lower-thirds, and still frames. <strong>We don't do video editing</strong>, but we regularly work with video producers we can recommend. All graphic elements in video campaigns come from us.",
+        },
+        {
+          q: "Can I update templates myself?",
+          a: "Yes. We deliver a <strong>Figma library</strong> with templates for social media, slide decks, and email. Your team can update them with new text and images, and the brand stays consistent.",
+        },
+        {
+          q: "How does the retainer work?",
+          a: "You get <strong>20–40 hours per month</strong> you can use on any graphic work. Priority list is updated weekly via Slack. <strong>Unused hours don't roll over</strong>, this isn't \"credit\", it's a commitment of attention.",
+        },
+        {
+          q: "What about photo retouching and illustration?",
+          a: "Photo retouching (color, exposure, basic compositing) is included. <strong>Heavy retouching</strong> (removing people, compositing) is a separate quote. <strong>Illustration</strong> (vector or digital painting) is included if it aligns with the brand. Custom illustration style for a new brand is separate.",
+        },
+        {
+          q: "What about motion / animated graphics?",
+          a: "Simple animations (loading states, hover effects, simple GIFs) are included. <strong>More complex motion graphics</strong> (After Effects, complex sequences) are a separate quote, or we connect you with a motion designer we often work with.",
+        },
+        {
+          q: "What if we need something fast (rush)?",
+          a: "Sometimes. We accept <strong>rush jobs with a 50% surcharge</strong> if they fit our schedule. Retainer clients get priority. <strong>Constant pressure</strong> isn't sustainable for either side, and we're honest about whether we can deliver on time.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="grafisk" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for better content?"
+    headline={`Should we <span class="accent">design</span> <span class="gold">something?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

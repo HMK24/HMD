@@ -1,0 +1,167 @@
+---
+/**
+ * FaqAccordion — accessible details/summary FAQ list.
+ * Documented in docs/component-patterns.md §14.
+ *
+ * Pass an array of question/answer pairs. Component renders the visible accordion
+ * AND emits FAQPage JSON-LD schema automatically.
+ *
+ * Answer text supports basic HTML (<strong>, <a>) — pass as string with HTML.
+ */
+
+interface FaqItem {
+  q: string;
+  /** Answer with optional inline HTML (<strong>, <a>) */
+  a: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  /** Whether to emit FAQPage schema (default true). Set to false if schema is emitted elsewhere on page. */
+  emitSchema?: boolean;
+}
+
+const { items, emitSchema = true } = Astro.props;
+
+// Build FAQPage schema
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      // Strip HTML for the schema text
+      text: item.a.replace(/<[^>]+>/g, ""),
+    },
+  })),
+};
+---
+
+<div class="faq-list">
+  {items.map((item) => (
+    <details class="faq-item reveal">
+      <summary>
+        <span class="faq-q">{item.q}</span>
+        <span class="faq-toggle" aria-hidden="true">+</span>
+      </summary>
+      <div class="faq-a">
+        <Fragment set:html={item.a} />
+      </div>
+    </details>
+  ))}
+</div>
+
+{emitSchema && (
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+)}
+
+<style>
+  .faq-list {
+    margin-top: var(--space-10);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--rule);
+    padding: var(--space-6) 0;
+    cursor: pointer;
+  }
+
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-6);
+    transition: color var(--duration-fast);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover .faq-q {
+    color: var(--hmd-mint);
+  }
+
+  .faq-item[open] .faq-q {
+    color: var(--hmd-mint);
+  }
+
+  .faq-q {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    transition: color var(--duration-fast);
+    flex: 1;
+  }
+
+  .faq-toggle {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    transition: all var(--duration-fast);
+    color: var(--hmd-mint);
+  }
+
+  .faq-item[open] .faq-toggle {
+    background: var(--hmd-mint);
+    color: var(--hmd-navy);
+    border-color: var(--hmd-mint);
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item[open] .faq-toggle {
+      transform: none;
+    }
+  }
+
+  .faq-a {
+    margin-top: var(--space-4);
+    padding-right: 56px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-soft);
+    max-width: 800px;
+  }
+
+  .faq-a :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .faq-a :global(a) {
+    color: var(--hmd-mint);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--duration-fast);
+  }
+
+  .faq-a :global(a:hover) {
+    border-bottom-color: var(--hmd-mint);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .faq-q {
+      font-size: 18px;
+    }
+    .faq-a {
+      padding-right: 0;
+    }
+  }
+</style>

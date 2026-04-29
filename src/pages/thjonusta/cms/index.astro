@@ -1,0 +1,426 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC CUSTOM CMS SERVICE PAGE — primary, /thjonusta/cms/
+ * Copy source: docs/copy/services/cms.md
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/cms/#service",
+  name: "Sérsniðin kerfi & Custom CMS",
+  alternateName: "Custom CMS & web systems",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Custom CMS development",
+  description:
+    "Sérsniðin vefkerfi byggð frá grunni. Astro frontendi, custom admin, þú átt allan kóðann.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Sérsniðin kerfi & Custom CMS · Frá grunni · HMD Reykjavík"
+  description="Sérsniðin vefkerfi sem þú átt frá fyrsta degi. Astro frontendi, custom admin, engin lock-in. Tveir bræður í Reykjavík byggja kerfi sem virka."
+  path="thjonusta/cms/"
+  pathEn="services/cms/"
+  ogImage="/og/cms.jpg"
+  serviceName="Sérsniðin kerfi"
+  keywords="custom CMS, sérsniðið CMS, vefkerfi, Astro, headless CMS, content management Iceland, sérsmíðaður vefur"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/04 — CMS" },
+        { label: "// FLOKKUR", value: "Bakendi + frontendi" },
+        { label: "// STAKKUR", value: "Astro · D1 · Workers" },
+        { label: "// EIGN", value: "Þú átt allt", emphasis: true },
+        { label: "// AFHENDING", value: "8–24 vikur" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 04 — CMS"
+      headline={`Sérsniðin<wbr/> kerfi.<span class="en">Custom CMS & web systems</span>`}
+      brief="Vefkerfi sem eru sniðin að þínu efni, ekki almenn CMS sem reyna að þjóna öllum. Karl byggir, þú átt kóðann."
+      ctaLabel="Skoða þjónustu"
+    />
+
+    <Lede text={`Engir milliliðir. <span class="accent">Engin lock-in.</span> Bara <span class="gold">kerfi sem virkar.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um CMS" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Hvers vegna <span class="accent">WordPress</span> brotnar.`}
+      intro="Almenn CMS reyna að þjóna öllum, og þjóna engum vel. Þeir sem velja Wix eða Webflow halda þau hafi sparað tíma, en endurkoma síðar með reikning sem þeir bjuggust ekki við. Fjórar algengar goðsagnir."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "WordPress er ókeypis og hefur plugin fyrir allt.",
+          realityShort: "WordPress kostar 50–200 þús/ár í hosting og plugins. Plugin-chaos brotnar reglulega.",
+          realityDetail:
+            "Hver plugin er kóðinn frá öðrum. Þeir uppfærast misjafnlega, brotna saman, hafa öryggisholum. WordPress vefur með 20+ plugin er hús byggt úr 20 mismunandi byggingaraðilum sem aldrei töluðu saman. Endurnýjun, viðhald og brot eru reglubundnir kostnaðir.",
+        },
+        {
+          myth: "Wix og Webflow eru hraðir og einfaldir.",
+          realityShort: "Þeir eru hraðir að setja upp en hægir að keyra og dýrir til langs tíma.",
+          realityDetail:
+            "Lighthouse score er sjaldan yfir 70 á Wix. Webflow er betri en hefur takmarkanir á CMS sem birtast þegar þú vilt eitthvað sérsniðið. Báðir læsa þér í pall, þú getur ekki flutt vefinn ef þú vilt skipta. 30+ þús/mánuði ævilangt.",
+        },
+        {
+          myth: "Caching og CDN leysa hraðavandamál.",
+          realityShort: "Caching er band-aid á arkitektúr-vandamáli. Hröð vefur byrjar á réttri arkitektúr.",
+          realityDetail:
+            "Static-first vefur (Astro, Next.js static) er hraður vegna þess að það er ekkert sem getur tafið. Cache-d WordPress síða er enn að bíða eftir database query, render-pipeline, plugin-execution. Caching gerir hægan vef aðeins minna hægan, ekki hraðan.",
+        },
+        {
+          myth: "Þú átt vefinn af því þú borgaðir fyrir hann.",
+          realityShort: "Á flestum CMS-pöllum áttu ekki kóðann, gögnin, eða útgáfuna.",
+          realityDetail:
+            "Á Wix áttu ekki HTML þitt. Á Webflow áttu CMS-data en ekki kóða. Á WordPress áttu plugin-license en ekki sjálft framkerfi. Þegar þú borgar 30 þús/mánuði fyrir CMS, ert þú að leigja vefinn þinn. Hjá HMD áttu allt frá fyrsta degi.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Hvernig við byggjum" right="Static-first · Custom · Owned" />
+    <SectionHeading
+      heading={`Hvernig við <span class="accent">byggjum.</span>`}
+      intro="Hver kerfi sem við byggjum byggir á sömu þremur lögum. Þetta eru ekki málamiðlanir, þetta eru val sem skilar mælanlegum árangri og lágum langtíma kostnaði."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Static-first frontendi",
+          desc: "Astro framleiðir stöðugt HTML sem hleðst úr CDN. Ekki SSR, ekki client-side rendering, ekki database query í runtime fyrir flesta síðu.",
+        },
+        {
+          name: "Sérsniðið admin",
+          desc: "CMS sniðinn að þínu efni, ekki almennt \"skrifaðu allt í blocks\". Þrír reitir ef þú þarft þrjá reiti, ekki 30 sem þú þarft að ignora.",
+        },
+        {
+          name: "Þú átt allan kóðann",
+          desc: "GitHub repo þitt, hosting partner sem þú getur skipt um, database staðla-rétt og flytjanleg. Engar lock-in punktar.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Frontend", value: "Astro 4+" },
+        { label: "Admin UI", value: "Custom (Karl)" },
+        { label: "Database", value: "D1 / Postgres" },
+        { label: "Hosting", value: "Cloudflare Pages" },
+        { label: "Functions", value: "Cloudflare Workers" },
+        { label: "Auth", value: "Lucia / Clerk" },
+        { label: "Storage", value: "R2 / CF Images" },
+        { label: "Repo", value: "GitHub (þú átt)" },
+      ]}
+    >
+      <h3>Static-first er <span class="accent">öryggi</span> + <span class="accent">hraði.</span></h3>
+      <p>
+        WordPress er PHP sem keyrir í hvert skipti sem einhver heimsækir vefinn. Þetta þýðir: database query, plugin execution, theme rendering, allt í runtime. Hver eining er hugsanlegt vandamál, hægð, öryggishola, brotið plugin.
+      </p>
+      <p>
+        Static-first vefur er <strong>HTML</strong> sem hefur þegar verið byggður. Notandi heimsækir, fær HTML úr CDN, allt á 100 ms. <strong>Engin runtime áhætta</strong>, engin database query að mistakast, engin plugin að uppfæra. Vefurinn brotnar ekki vegna þess að það er ekkert að brjóta.
+      </p>
+
+      <h3>CMS sniðinn að <span class="accent">þínu efni,</span> ekki almennt.</h3>
+      <p>
+        Almenn CMS gefa þér 1000 valkosti, þú þarft 10. Þetta býr til ringulreið fyrir teymið og dýrar villur (rangur reitur fylltur, óþekkt einkenni notuð). <strong>Sérsniðið CMS gefur þér nákvæmlega þá reiti sem þú þarft</strong>, og engan annan.
+      </p>
+      <p>
+        Karl skoðar efnistegundirnar þínar (blogg, verkefni, vörur, atburðir, hvað sem þú hefur), og byggir admin sem hefur einn reit fyrir hverja raunverulega þörf. Niðurstaðan: teymið þitt skilur kerfið á <strong>15 mínútum</strong>, ekki 4 klst þjálfun og 6 mánaða learning curve.
+      </p>
+
+      <h3>Þú átt allt: <span class="accent">kóða, gögn, hosting.</span></h3>
+      <p>
+        GitHub repo er þitt. Database er PostgreSQL á Cloudflare D1 eða Supabase, sem fylgir SQL stöðlum og er flytjanleg. Hosting er Cloudflare Pages eða Vercel, sem þú getur skipt um. <strong>Engir lock-in punktar í okkar arkitektúr.</strong>
+      </p>
+      <p>
+        Þetta þýðir að ef þú vilt skipta um þróunaraðila eftir 2 ár, þá getur næsti aðili tekið við án vandræða. Ef þú vilt selja fyrirtækið, þá er codebase tilbúinn fyrir due diligence. Ef við hættum (sem við munum ekki) þá er allt í höndum þínum, ekki læst inni á einhverjum lokuðum palli.
+      </p>
+
+      <h3>Notum <span class="accent">Cloudflare</span> sem grunn.</h3>
+      <p>
+        Cloudflare gefur okkur (og þér) static hosting (Pages), edge functions (Workers), database (D1), object storage (R2), image hosting (Cloudflare Images), og CDN. Allt fyrir minna en 1.500 ISK/mánuði fyrir flest verkefni.
+      </p>
+      <p>
+        Þetta er ekki bara verðmunur, þetta er arkitektúr-val. Cloudflare er <strong>edge-first</strong>, sem þýðir að allt keyrir nálægt notandanum landfræðilega. Síða frá Reykjavík hleðst hraðar fyrir notanda í Tokyo en flest WordPress-vefur í íslensku hosting.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir umfangi" />
+    <SectionHeading
+      heading={`Hvað er <span class="accent">innifalið.</span>`}
+      intro={`Innihald þjónustunnar fer eftir hvaða <a href="#engagements">þjónustuformi</a> þú velur. Þetta er það sem er sameiginlegt hjá öllum CMS verkefnum.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Frontendi",
+          items: [
+            { item: "Astro 4+ framework", spec: "Staðlað", emphasis: true },
+            { item: "Sérsniðin hönnun", spec: "Innifalið", emphasis: true },
+            { item: "Mobile-first responsive", spec: "Allar síður", emphasis: true },
+            { item: "Lighthouse 95+ tryggjað", spec: "Allar síður", emphasis: true },
+            { item: "Schema markup", spec: "Sjálfvirkt" },
+            { item: "SEO innleiðing", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Admin & CMS",
+          items: [
+            { item: "Sérsniðnar gagnagerðir", spec: "Eftir efni", emphasis: true },
+            { item: "Live preview", spec: "Innifalið", emphasis: true },
+            { item: "Markdown + WYSIWYG", spec: "Bæði stutt" },
+            { item: "Image upload + cropping", spec: "Innifalið", emphasis: true },
+            { item: "Notendakerfi", spec: "Multi-user" },
+            { item: "Audit log", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Bakendi & gögn",
+          items: [
+            { item: "PostgreSQL/D1 database", spec: "Þú átt", emphasis: true },
+            { item: "Backup á GitHub", spec: "Daglega" },
+            { item: "API endpoints", spec: "Eftir þörfum" },
+            { item: "Email-tenging", spec: "Resend" },
+            { item: "Form handling", spec: "Innifalið", emphasis: true },
+            { item: "3rd-party integration", spec: "Eftir þörfum" },
+          ],
+        },
+        {
+          category: "// Útgáfa & viðhald",
+          items: [
+            { item: "Cloudflare Pages setup", spec: "Innifalið", emphasis: true },
+            { item: "CI/CD pipeline", spec: "GitHub Actions", emphasis: true },
+            { item: "Environment management", spec: "Dev/Staging/Prod" },
+            { item: "30 daga fínstilling", spec: "Innifalið", emphasis: true },
+            { item: "Þjálfun á CMS", spec: "4 klst innifalið", emphasis: true },
+            { item: "Þróunarhandbók", spec: "Innifalið", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// TECH PROMISE"
+      heading={`<span class="accent">Engin lock-in,</span> aldrei.`}
+      body={`Allur kóði á <strong>GitHub repo þú átt</strong>. Database flytjanleg. Hosting skiptanlegt. <strong>Þú getur sagt skilið við HMD á hverri stundu</strong> og næsti þróunaraðili getur tekið við án vandræða. Þetta er innbyggt í arkitektúr okkar, ekki loforð.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100", label: "Performance" },
+          { num: "100", label: "Accessibility" },
+          { num: "100", label: "Best Practices" },
+          { num: "100", label: "SEO" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="CMS-ferli" right="Discover → Architect → Build → Ship" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Discover", time: "// Vika 1–2", desc: "Greining á efnistegundum, notendaflæði, gagnagerðum. Skýr arkitektúr-skjal sem báðir aðilar samþykkja." },
+        { name: "Architect", time: "// Vika 2–4", desc: "Database design, API design, admin UI design, hosting arkitektúr. Þetta er þungavinnan, hér ákveðum við hvernig kerfið vinnur." },
+        { name: "Build", time: "// Vika 4–18", desc: "Frontend smíði, admin smíði, gagnaflutningur (ef migration), CI/CD setup, testing. Þú sérð staging útgáfu í rauntíma." },
+        { name: "Ship", time: "// Vika 18–24", desc: "Útgáfa, þjálfun, þróunarhandbók, 30 daga fínstilling. Eftir það, valfrjáls vefumsjón eða þróunaraðstoð." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Custom CMS verkefni" right="02 of 04 displayed" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Fjárfestingafyrirtæki með sérsniðnu CMS fyrir fjárfestingaskýrslur. Notendakerfi með multi-tenant aðgangi."
+        meta="2024 · 18 vikur"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/verkefni/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brugghús með e-verslun. CMS sniðinn að bjórum, atburðum og dreifingaraðilum, byggð á Astro + D1."
+        meta="2023 · 14 vikur"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjár leiðir til að vinna saman" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjár leiðir til að <span class="accent">vinna saman.</span>`}
+      intro="Sérsniðin kerfi eru ekki einn hlutur. Það fer eftir hvort þú þarft litla CMS á núverandi vef, fullnaðan custom-bygginu, eða langtímasamstarf í þróun. Hér eru þrjú þjónustuform."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="Architecture Review"
+        nameEn="Audit"
+        purpose={`Fyrir þá sem vilja <strong>vita stöðuna</strong> á núverandi kerfi áður en þeir taka ákvarðanir.`}
+        meta={[
+          { label: "// TÍMI", value: "2–3 vikur" },
+          { label: "// AFURÐ", value: "Skýrsla", emphasis: true },
+        ]}
+        features={[
+          "Tæknileg úttekt á núverandi kerfi",
+          "Performance analýsa",
+          "Öryggis-úttekt",
+          "Migration plan (ef þarf)",
+          "Forgangslisti",
+          "30 mín kynningarfundur",
+        ]}
+        ctaHref="/samband/?service=cms-audit"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="Custom CMS Build"
+        nameEn="Build"
+        purpose={`Fyrir flest fyrirtæki sem vilja <strong>fullnaðan kerfi</strong> sniðinn að efninu þeirra.`}
+        meta={[
+          { label: "// TÍMI", value: "8–18 vikur" },
+          { label: "// AFURÐ", value: "Fullt kerfi", emphasis: true },
+        ]}
+        features={[
+          "Astro frontendi sniðinn",
+          "Sérsniðnir admin reitir",
+          "Database hannaður fyrir efni",
+          "Notendakerfi (þegar á við)",
+          "API endpoints (þegar á við)",
+          "CI/CD pipeline",
+          "4 klst þjálfun",
+        ]}
+        ctaHref="/samband/?service=cms-build"
+        featured
+        featuredBadge="// VINSÆLAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="Ongoing Development"
+        nameEn="Retainer"
+        purpose={`Fyrir vörufyrirtæki með <strong>stöðug þróunarþörf</strong>, viðbætur, gagnaflutningur, integration vinnu.`}
+        meta={[
+          { label: "// TÍMI", value: "Mánaðarleg áskrift" },
+          { label: "// AFURÐ", value: "Stöðug þróun", emphasis: true },
+        ]}
+        features={[
+          "Skuldbinding 20–40 klst/mán",
+          "Forgangslisti uppfærður vikulega",
+          "Beint Slack samskipti",
+          "Mánaðarleg framkvæmd",
+          "Quarterly arkitektúr-review",
+          "Vefumsjón innifalin",
+        ]}
+        ctaHref="/samband/?service=cms-retainer"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Þú átt allt frá <span class="accent">fyrsta degi</span>. Engar áskriftir á CMS, engin lock-in. <span class="accent">Ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="08 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Af hverju ekki nota WordPress eða Webflow?",
+          a: "Þeir hafa stað, en oft eru þeir <strong>málamiðlun</strong>. WordPress er hægur og þarfnast endalauss viðhalds. Webflow er læstur að palli og hefur takmarkanir. Sérsniðið kerfi gefur þér <strong>nákvæmlega það sem þú þarft</strong>, hraða, eign, og engin lock-in.",
+        },
+        {
+          q: "Hvað kostar custom CMS?",
+          a: "Architecture Review er minnst í umfangi (úttekt). Custom CMS Build er það sem flestir velja og kostnaður fer eftir umfangi (fjölda gagnagerða, complexity af notendakerfi, integrations). Áskriftin Ongoing Development er fyrir langtímasamstarf. <strong>Ekkert tilboð án 30 mín samtals.</strong>",
+        },
+        {
+          q: "Hver getur uppfært vefinn? Þarf ég þróunaraðila?",
+          a: "Þú færð <strong>sérsniðnu admin</strong> sem allir í teyminu þínu geta notað. Engin þörf á þróunaraðila fyrir daglega innslátt. Þróunaraðila þarf bara fyrir <strong>nýjar gagnagerðir, breytingar á arkitektúr, eða nýjar features</strong>. Það er hvað Ongoing Development áskriftin er fyrir.",
+        },
+        {
+          q: "Get ég flutt vefinn ef ég vil skipta?",
+          a: "<strong>Já, alltaf.</strong> Allur kóði er á GitHub repo sem þú átt. Database er PostgreSQL (staðla-rétt og flytjanleg). Hosting er Cloudflare/Vercel (skiptanlegt). <strong>Engir lock-in punktar í okkar arkitektúr.</strong> Þú getur sagt skilið við HMD á hverri stundu.",
+        },
+        {
+          q: "Hvað um performance?",
+          a: "Allir vefir okkar hitta <strong>Lighthouse 95+ á öllum síðum</strong> og oft 100/100/100/100. Þetta er ekki tilviljun, þetta er innbyggt í arkitektúr okkar (static-first, edge hosting, image optimization, no client-side JS bloat). Sjá <a href=\"/verkefni/\">verkefni okkar</a> fyrir staðfestingu.",
+        },
+        {
+          q: "Get ég byggt e-verslun á þessu?",
+          a: "Já. Við notum oft <strong>Stripe</strong> fyrir greiðslur, <strong>D1 eða Postgres</strong> fyrir vörur og pantanir, og sérsniðin admin fyrir lagerstjórnun. Sjá <a href=\"/verkefni/eldfjall-brugghus/\">Eldfjall Brugghús</a> sem dæmi.",
+        },
+        {
+          q: "Hvað um security?",
+          a: "Static-first vefur er <strong>mjög öruggur</strong> því það er nánast ekkert á að ráðast. Fyrir hluta með database (login, e-verslun) notum við besta-praxís: prepared statements, CSRF tokens, secure cookies, rate limiting, audit logs. <strong>Allir form og endpoints eru hannaðir með security í huga.</strong>",
+        },
+        {
+          q: "Hvað ef ég þarf integration við önnur kerfi (Salesforce, HubSpot, etc.)?",
+          a: "Mjög algengt. Við byggjum <strong>API endpoints</strong> sem tengjast við önnur kerfi gegnum REST eða GraphQL. Cloudflare Workers eru fullkomnir fyrir þetta, þeir keyra á edge og kosta minna en Lambda. <strong>Integration með 3rd-party kerfum er reglulegur hluti af okkar vinnu.</strong>",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="cms" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í betra kerfi?"
+    headline={`Eigum við að <span class="accent">byggja</span> <span class="gold">eitthvað sniðið?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>

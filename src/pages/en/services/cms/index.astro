@@ -1,0 +1,426 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH CUSTOM CMS SERVICE PAGE — secondary localization, /en/services/cms/
+ * Copy source: docs/copy/services/cms.md (English section)
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/cms/#service",
+  name: "Custom CMS & web systems",
+  alternateName: "Sérsniðin kerfi",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Custom CMS development",
+  description:
+    "Custom web systems built from scratch. Astro frontend, custom admin, you own all the code.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="Custom CMS & Web Systems · Built from Scratch · HMD Reykjavík"
+  description="Custom website systems and CMS. No WordPress, no subscriptions, no lock-in. Karl builds systems tailored to your needs — you own all the code."
+  path="en/services/cms/"
+  pathEn="thjonusta/cms/"
+  ogImage="/og/cms.jpg"
+  serviceName="Custom CMS"
+  keywords="custom CMS Iceland, headless CMS, Astro CMS, custom web application, Reykjavik developer, bespoke website system"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/04 — CMS" },
+        { label: "// CATEGORY", value: "Backend + frontend" },
+        { label: "// STACK", value: "Astro · D1 · Workers" },
+        { label: "// OWNERSHIP", value: "You own everything", emphasis: true },
+        { label: "// DELIVERY", value: "8–24 weeks" },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 04 — CMS"
+      headline={`Custom<wbr/> systems.<span class="en">Sérsniðin kerfi og custom CMS</span>`}
+      brief="Web systems tailored to your content — not generic CMSs trying to serve everyone. Karl builds, you own the code."
+      ctaLabel="View service"
+    />
+
+    <Lede text={`No middlemen. <span class="accent">No lock-in.</span> Just <span class="gold">systems that work.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="CMS myths debunked" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`Why <span class="accent">WordPress</span> breaks.`}
+      intro="Generic CMSs try to serve everyone and serve no one well. Those who pick Wix or Webflow think they saved time, then come back later with bills they didn't expect. Four common myths."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "WordPress is free and has a plugin for everything.",
+          realityShort: "WordPress costs 50–200k ISK/year in hosting and plugins. Plugin chaos breaks regularly.",
+          realityDetail:
+            "Every plugin is code from someone else. They update unevenly, break each other, and have security holes. A WordPress site with 20+ plugins is a house built by 20 different builders who never talked to each other. Renewal, maintenance, and breakage are regular costs.",
+        },
+        {
+          myth: "Wix and Webflow are fast and simple.",
+          realityShort: "They're fast to set up but slow to run and expensive long-term.",
+          realityDetail:
+            "Lighthouse scores rarely exceed 70 on Wix. Webflow is better but has CMS limitations that surface when you want anything custom. Both lock you into the platform — you can't migrate the site if you want to switch. 30+k/month forever.",
+        },
+        {
+          myth: "Caching and CDN solve speed problems.",
+          realityShort: "Caching is a band-aid on an architecture problem. Fast sites start with the right architecture.",
+          realityDetail:
+            "A static-first site (Astro, Next.js static) is fast because there's nothing that can slow it down. A cached WordPress site is still waiting on database queries, render pipelines, plugin execution. Caching makes a slow site slightly less slow, not fast.",
+        },
+        {
+          myth: "You own the site because you paid for it.",
+          realityShort: "On most CMS platforms you don't own the code, the data, or the deployment.",
+          realityDetail:
+            "On Wix you don't own your HTML. On Webflow you own the CMS data but not the code. On WordPress you own plugin licenses but not the framework. When you pay 30k/month for a CMS, you're renting your website. At HMD, you own everything from day one.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="How we build" right="Static-first · Custom · Owned" />
+    <SectionHeading
+      heading={`How we <span class="accent">build.</span>`}
+      intro="Every system we build rests on the same three layers. They're not compromises — they're choices that deliver measurable results and low long-term cost."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Static-first frontend",
+          desc: "Astro generates static HTML served from CDN. No SSR, no client-side rendering, no database queries at runtime for most pages.",
+        },
+        {
+          name: "Custom admin",
+          desc: "CMS tailored to your content, not a generic \"write everything in blocks\". Three fields if you need three fields, not 30 you have to ignore.",
+        },
+        {
+          name: "You own all the code",
+          desc: "Your GitHub repo, swappable hosting, standards-compliant portable database. No lock-in points.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Frontend", value: "Astro 4+" },
+        { label: "Admin UI", value: "Custom (Karl)" },
+        { label: "Database", value: "D1 / Postgres" },
+        { label: "Hosting", value: "Cloudflare Pages" },
+        { label: "Functions", value: "Cloudflare Workers" },
+        { label: "Auth", value: "Lucia / Clerk" },
+        { label: "Storage", value: "R2 / CF Images" },
+        { label: "Repo", value: "GitHub (yours)" },
+      ]}
+    >
+      <h3>Static-first is <span class="accent">security</span> + <span class="accent">speed.</span></h3>
+      <p>
+        WordPress is PHP running every time someone visits. That means: database queries, plugin execution, theme rendering — all at runtime. Every component is a potential problem, slowdown, security hole, broken plugin.
+      </p>
+      <p>
+        A static-first site is <strong>HTML</strong> that's already been built. The user visits, gets HTML from CDN, everything in 100ms. <strong>No runtime risk</strong>, no database queries to fail, no plugins to update. The site doesn't break because there's nothing to break.
+      </p>
+
+      <h3>A CMS tailored to <span class="accent">your content,</span> not generic.</h3>
+      <p>
+        Generic CMSs give you 1,000 options when you need 10. This creates noise for the team and expensive mistakes (wrong field filled, unknown feature used). <strong>A custom CMS gives you exactly the fields you need</strong>, and nothing else.
+      </p>
+      <p>
+        Karl looks at your content types (blog, projects, products, events — whatever you have) and builds an admin with one field per real need. The result: your team understands the system in <strong>15 minutes</strong>, not a 4-hour training and 6-month learning curve.
+      </p>
+
+      <h3>You own it all: <span class="accent">code, data, hosting.</span></h3>
+      <p>
+        The GitHub repo is yours. The database is PostgreSQL on Cloudflare D1 or Supabase, SQL-standards-compliant and portable. Hosting is Cloudflare Pages or Vercel, swappable. <strong>No lock-in points in our architecture.</strong>
+      </p>
+      <p>
+        This means if you want to switch developers in 2 years, the next person can take over without trouble. If you want to sell the company, the codebase is ready for due diligence. If we stop (we won't), everything is in your hands — not locked into some closed platform.
+      </p>
+
+      <h3>We use <span class="accent">Cloudflare</span> as the foundation.</h3>
+      <p>
+        Cloudflare gives us (and you) static hosting (Pages), edge functions (Workers), database (D1), object storage (R2), image hosting (Cloudflare Images), and CDN. All for under 1,500 ISK/month for most projects.
+      </p>
+      <p>
+        This isn't just a price difference — it's an architecture choice. Cloudflare is <strong>edge-first</strong>, meaning everything runs geographically close to the user. A site from Reykjavík loads faster for a user in Tokyo than most WordPress sites on Icelandic hosting.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By scope" />
+    <SectionHeading
+      heading={`What's <span class="accent">included.</span>`}
+      intro={`What you get depends on which <a href="#engagements">engagement type</a> you choose. Here's what's shared across all CMS projects.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Frontend",
+          items: [
+            { item: "Astro 4+ framework", spec: "Standard", emphasis: true },
+            { item: "Custom design", spec: "Included", emphasis: true },
+            { item: "Mobile-first responsive", spec: "All pages", emphasis: true },
+            { item: "Lighthouse 95+ guaranteed", spec: "All pages", emphasis: true },
+            { item: "Schema markup", spec: "Automatic" },
+            { item: "SEO setup", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Admin & CMS",
+          items: [
+            { item: "Custom data models", spec: "By content", emphasis: true },
+            { item: "Live preview", spec: "Included", emphasis: true },
+            { item: "Markdown + WYSIWYG", spec: "Both supported" },
+            { item: "Image upload + cropping", spec: "Included", emphasis: true },
+            { item: "User system", spec: "Multi-user" },
+            { item: "Audit log", spec: "Included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Backend & data",
+          items: [
+            { item: "PostgreSQL/D1 database", spec: "You own", emphasis: true },
+            { item: "Backup on GitHub", spec: "Daily" },
+            { item: "API endpoints", spec: "As needed" },
+            { item: "Email integration", spec: "Resend" },
+            { item: "Form handling", spec: "Included", emphasis: true },
+            { item: "3rd-party integration", spec: "As needed" },
+          ],
+        },
+        {
+          category: "// Launch & maintenance",
+          items: [
+            { item: "Cloudflare Pages setup", spec: "Included", emphasis: true },
+            { item: "CI/CD pipeline", spec: "GitHub Actions", emphasis: true },
+            { item: "Environment management", spec: "Dev/Staging/Prod" },
+            { item: "30 days of tuning", spec: "Included", emphasis: true },
+            { item: "CMS training", spec: "4 hours included", emphasis: true },
+            { item: "Developer handbook", spec: "Included", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// TECH PROMISE"
+      heading={`<span class="accent">No lock-in,</span> ever.`}
+      body={`All code on <strong>a GitHub repo you own</strong>. Portable database. Swappable hosting. <strong>You can leave HMD at any time</strong> and the next developer can take over without trouble. This is built into our architecture, not a promise.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100", label: "Performance" },
+          { num: "100", label: "Accessibility" },
+          { num: "100", label: "Best Practices" },
+          { num: "100", label: "SEO" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="CMS process" right="Discover → Architect → Build → Ship" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Discover", time: "// Week 1–2", desc: "Analysis of content types, user flows, data models. Clear architecture document both sides sign off on." },
+        { name: "Architect", time: "// Week 2–4", desc: "Database design, API design, admin UI design, hosting architecture. This is the heavy lifting — where we decide how the system works." },
+        { name: "Build", time: "// Week 4–18", desc: "Frontend build, admin build, data migration (if migrating), CI/CD setup, testing. You see a staging version in real time." },
+        { name: "Ship", time: "// Week 18–24", desc: "Launch, training, developer handbook, 30 days of tuning. Then optional ongoing care or development support." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Custom CMS projects" right="02 of 04 displayed" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Investment firm with custom CMS for investment reports. Multi-tenant user system with access controls."
+        meta="2024 · 18 weeks"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/en/work/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brewery with e-commerce. CMS tailored to beers, events, and distributors, built on Astro + D1."
+        meta="2023 · 14 weeks"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three ways to work together" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three ways to <span class="accent">work together.</span>`}
+      intro="Custom systems aren't one thing. It depends on whether you need a small CMS for an existing site, a complete custom build, or long-term development partnership. Here are three engagement types."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="Architecture Review"
+        nameEn="Audit"
+        purpose={`For those who want to <strong>know where you stand</strong> with an existing system before making decisions.`}
+        meta={[
+          { label: "// TIME", value: "2–3 weeks" },
+          { label: "// DELIVERABLE", value: "Report", emphasis: true },
+        ]}
+        features={[
+          "Technical audit of existing system",
+          "Performance analysis",
+          "Security audit",
+          "Migration plan (if needed)",
+          "Prioritized list",
+          "30 min presentation",
+        ]}
+        ctaHref="/en/contact/?service=cms-audit"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="Custom CMS Build"
+        nameEn="Build"
+        purpose={`For most companies wanting a <strong>complete system</strong> tailored to their content.`}
+        meta={[
+          { label: "// TIME", value: "8–18 weeks" },
+          { label: "// DELIVERABLE", value: "Full system", emphasis: true },
+        ]}
+        features={[
+          "Tailored Astro frontend",
+          "Custom admin fields",
+          "Database designed for content",
+          "User system (when relevant)",
+          "API endpoints (when relevant)",
+          "CI/CD pipeline",
+          "4 hour training",
+        ]}
+        ctaHref="/en/contact/?service=cms-build"
+        featured
+        featuredBadge="// MOST POPULAR"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="Ongoing Development"
+        nameEn="Retainer"
+        purpose={`For product companies with <strong>continuous development needs</strong>, additions, data migrations, integration work.`}
+        meta={[
+          { label: "// TIME", value: "Monthly subscription" },
+          { label: "// DELIVERABLE", value: "Ongoing development", emphasis: true },
+        ]}
+        features={[
+          "Commitment 20–40 hrs/month",
+          "Priority list updated weekly",
+          "Direct Slack communication",
+          "Monthly delivery",
+          "Quarterly architecture review",
+          "Care included",
+        ]}
+        ctaHref="/en/contact/?service=cms-retainer"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`You own everything from <span class="accent">day one</span>. No CMS subscriptions, no lock-in. <span class="accent">No quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="08 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Why not use WordPress or Webflow?",
+          a: "They have their place, but they're often a <strong>compromise</strong>. WordPress is slow and needs constant maintenance. Webflow is platform-locked with limitations. A custom system gives you <strong>exactly what you need</strong>, speed, ownership, no lock-in. See <a href=\"/en/journal/wordpress-vs-custom/\">comparison</a>.",
+        },
+        {
+          q: "What does custom CMS cost?",
+          a: "Architecture Review is cheapest (audit). Custom CMS Build is what most clients choose, with cost depending on scope (number of data models, complexity of user system, integrations). Ongoing Development is for long-term partnerships. <strong>No quote without a 30 min conversation.</strong>",
+        },
+        {
+          q: "Who can update the site? Do I need a developer?",
+          a: "You get a <strong>custom admin</strong> anyone on your team can use. No developer needed for day-to-day content. Developers are only needed for <strong>new data models, architecture changes, or new features</strong>. That's what the Ongoing Development retainer is for.",
+        },
+        {
+          q: "Can I migrate the site if I want to switch?",
+          a: "<strong>Yes, always.</strong> All code is on a GitHub repo you own. Database is PostgreSQL (standards-compliant and portable). Hosting is Cloudflare/Vercel (swappable). <strong>No lock-in points in our architecture.</strong> You can leave HMD at any time.",
+        },
+        {
+          q: "What about performance?",
+          a: "All our sites hit <strong>Lighthouse 95+ on every page</strong> and often 100/100/100/100. This isn't accidental, it's built into our architecture (static-first, edge hosting, image optimization, no client-side JS bloat). See <a href=\"/en/work/\">our work</a> for confirmation.",
+        },
+        {
+          q: "Can I build e-commerce on this?",
+          a: "Yes. We often use <strong>Stripe</strong> for payments, <strong>D1 or Postgres</strong> for products and orders, and custom admin for inventory management. See <a href=\"/en/work/eldfjall-brugghus/\">Eldfjall Brugghús</a> as an example.",
+        },
+        {
+          q: "What about security?",
+          a: "Static-first sites are <strong>very secure</strong> because there's almost nothing to attack. For parts with database (login, e-commerce) we use best practices: prepared statements, CSRF tokens, secure cookies, rate limiting, audit logs. <strong>All forms and endpoints are designed with security in mind.</strong>",
+        },
+        {
+          q: "What if I need integration with other systems (Salesforce, HubSpot, etc.)?",
+          a: "Very common. We build <strong>API endpoints</strong> connecting to other systems via REST or GraphQL. Cloudflare Workers are perfect for this, they run on the edge and cost less than Lambda. <strong>3rd-party integration is a regular part of our work.</strong>",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="cms" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for a better system?"
+    headline={`Should we <span class="accent">build</span> <span class="gold">something tailored?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

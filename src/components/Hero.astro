@@ -1,0 +1,155 @@
+---
+import type { Language } from "@data/site";
+
+/**
+ * Hero pattern — used at top of every service page.
+ * Documented in docs/component-patterns.md §4.
+ *
+ * 12-col grid: headline 1-9, side panel 10-13.
+ * Bracket eyebrow above headline. Optional EN subtitle inside H1.
+ * Side panel has brief + CTA.
+ */
+
+interface Props {
+  lang: Language;
+  bracket: string;          // "Þjónusta 02 — SEO"
+  /** H1 with optional <wbr/> and <span class="en">...</span> for subtitle */
+  headline: string;         // pass HTML; rendered with set:html
+  /** Side panel "// Brief" content */
+  brief: string;
+  /** CTA button label */
+  ctaLabel: string;
+  /** CTA href, defaults to #engagements */
+  ctaHref?: string;
+}
+
+const {
+  lang,
+  bracket,
+  headline,
+  brief,
+  ctaLabel,
+  ctaHref = "#engagements",
+} = Astro.props;
+
+const briefLabel = lang === "is" ? "// Stutt lýsing" : "// Brief";
+---
+
+<div class="hero-grid">
+  <div class="hero-headline">
+    <div class="hero-bracket">{bracket}</div>
+    <h1 class="service-h1" set:html={headline} />
+  </div>
+  <div class="hero-side">
+    <div class="side-label">{briefLabel}</div>
+    <div class="side-content">{brief}</div>
+    <a href={ctaHref} class="btn">{ctaLabel} →</a>
+  </div>
+</div>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-6);
+    align-items: end;
+    margin-bottom: var(--space-20);
+  }
+
+  .hero-headline {
+    grid-column: 1 / 9;
+  }
+
+  .hero-bracket {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-8);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .hero-bracket::before {
+    content: "";
+    width: 16px;
+    height: 1px;
+    background: var(--hmd-mint);
+  }
+
+  .service-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--type-h1);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .service-h1 :global(.accent) {
+    color: var(--hmd-mint);
+  }
+
+  .service-h1 :global(.gold) {
+    color: var(--hmd-gold);
+  }
+
+  .service-h1 :global(.en) {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.13em;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: 0.5em;
+    text-transform: uppercase;
+  }
+
+  .service-h1 :global(.en::before) {
+    content: "// ";
+    color: var(--hmd-mint);
+  }
+
+  .hero-side {
+    grid-column: 10 / 13;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: var(--space-6);
+  }
+
+  .side-label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  .side-content {
+    font-size: var(--type-body-sm);
+    line-height: 1.6;
+    color: var(--fg-soft);
+    margin-bottom: var(--space-6);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-headline,
+    .hero-side {
+      grid-column: 1;
+    }
+    .hero-side {
+      border-left: none;
+      padding-left: 0;
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--rule-strong);
+      margin-top: var(--space-8);
+    }
+  }
+</style>

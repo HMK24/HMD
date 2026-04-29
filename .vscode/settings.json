@@ -1,0 +1,128 @@
+{
+  "// HMD VS Code workspace settings": "Defaults that match this project's conventions",
+
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.rulers": [100],
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "files.associations": {
+    "*.astro": "astro",
+    "CLAUDE.md": "markdown"
+  },
+
+  "[astro]": {
+    "editor.defaultFormatter": "astro-build.astro-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "comments": "off",
+      "strings": "off",
+      "other": "off"
+    }
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  "// Markdown-friendly settings for context docs": "",
+  "markdown.preview.fontSize": 14,
+  "markdown.preview.lineHeight": 1.6,
+  "markdown.extension.toc.levels": "2..4",
+
+  "// Spell check": "",
+  "cSpell.language": "en,is",
+  "cSpell.words": [
+    "Akureyri",
+    "Astro",
+    "Borgun",
+    "Brugghús",
+    "Capital",
+    "Cloudflare",
+    "Eldfjall",
+    "Fjörður",
+    "Haukur",
+    "hmd",
+    "hreflang",
+    "Hugsmiðjan",
+    "Karlsson",
+    "Kosmos",
+    "Manrope",
+    "Merkjasköpun",
+    "Mórán",
+    "Norðurljós",
+    "Plausible",
+    "Reykjavík",
+    "Stefna",
+    "Vefhönnun",
+    "vefumsjón",
+    "Þingvellir",
+    "þjónusta"
+  ],
+
+  "// Search exclusions": "",
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/.astro": true,
+    "**/.lighthouseci": true,
+    "**/coverage": true,
+    "package-lock.json": true
+  },
+
+  "// File watchers": "",
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.astro/**": true
+  },
+
+  "// Tailwind / CSS variables awareness": "",
+  "css.lint.unknownProperties": "ignore",
+  "css.customData": [".vscode/css-tokens.json"],
+
+  "// Git": "",
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": false,
+  "git.suggestSmartCommit": false,
+
+  "// Reminders": "",
+  "todo-tree.general.tags": [
+    "TODO",
+    "FIXME",
+    "DECIDE",
+    "ASK",
+    "REFACTOR",
+    "PERF"
+  ],
+  "todo-tree.highlights.customHighlight": {
+    "DECIDE": {
+      "icon": "alert",
+      "foreground": "#FFCD27"
+    },
+    "ASK": {
+      "icon": "question",
+      "foreground": "#12DA86"
+    }
+  }
+}

@@ -1,0 +1,423 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH BRAND IDENTITY SERVICE PAGE — secondary localization, /en/services/brand/
+ * Copy source: docs/copy/services/brand.md (English section)
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/en/services/brand/#service",
+  name: "Brand identity & logo design",
+  alternateName: "Merkjasköpun",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Brand identity design",
+  description:
+    "Complete brand identities from strategy to visual system. Brand book, Figma library, and a system the team actually uses.",
+};
+---
+
+<ServiceLayout
+  lang="en"
+  title="Brand Identity & Logo Design · Brand Systems · HMD Reykjavík"
+  description="Brand identity and logo design from scratch. Strategy, visual system, brand book that works. Two brothers in Reykjavík building brands that last."
+  path="en/services/brand/"
+  pathEn="thjonusta/brand/"
+  ogImage="/og/brand.jpg"
+  serviceName="Brand identity"
+  keywords="brand identity Iceland, logo design Reykjavik, visual identity, brand book, design system, Icelandic branding"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/03 — Brand" },
+        { label: "// CATEGORY", value: "Strategy + visual" },
+        { label: "// DELIVERABLE", value: "Brand book + system", emphasis: true },
+        { label: "// OWNERSHIP", value: "You own everything", emphasis: true },
+        { label: "// DELIVERY", value: "6–10 weeks" },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Service 03 — Brand"
+      headline={`Brand<wbr/> identity.<span class="en">Merkjasköpun og lógóhönnun</span>`}
+      brief="Complete brand identities from strategy to visual system. Logo, colors, typography, photography, and a brand book your team actually uses."
+      ctaLabel="View service"
+    />
+
+    <Lede text={`A brand that lasts <span class="accent">10+ years.</span> A brand book your team <span class="gold">actually reads.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Brand myths debunked" right="Direct, no hedging" />
+    <SectionHeading
+      heading={`Why most brands <span class="accent">break.</span>`}
+      intro="Most companies buy a logo and think they have a brand. Then, six months later, every page, every ad, and every social post looks different. It's not because the logo was bad — it's because brand isn't logo."
+    />
+    <MythRealityList
+      lang="en"
+      rows={[
+        {
+          myth: "Logo = brand.",
+          realityShort: "Logo is part of brand. Brand is the entire visual and verbal world of the company.",
+          realityDetail:
+            "Brand is colors, typography, voice, photography style, iconography, atmosphere, behavior. Logo is the signature that sits on top of all of this. Paying just for a logo is like building a house with only a front door.",
+        },
+        {
+          myth: "Here are three options, pick one.",
+          realityShort: "Option-picking leads to choosing what you like, not what works.",
+          realityDetail:
+            "Strategy should determine design, not gut feeling on the first meeting. We work first on strategy (who's the audience, what's the positioning, who are competitors), then comes one carefully considered visual solution — not three to choose from.",
+        },
+        {
+          myth: "The brand book is a PDF in Drive.",
+          realityShort: "A brand book nobody opens is useless.",
+          realityDetail:
+            "We deliver the brand book as an HTML page (or PDF if you prefer), which your team can use day-to-day. Color codes, fonts, logo downloads, usage examples, and what to avoid. A used brand book is a valid brand book.",
+        },
+        {
+          myth: "Brand is for the marketing team.",
+          realityShort: "Brand is for everyone who produces something in the company's name.",
+          realityDetail:
+            "Email from the CEO, slide deck from the investment team, social post from HR, website from engineering — all of this is brand. If the team doesn't have a system to follow, everyone follows their own taste and the brand breaks bit by bit.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Three layers of brand" right="Strategy · Visual · Usage" />
+    <SectionHeading
+      heading={`Three layers of <span class="accent">brand.</span>`}
+      intro="Every brand we build has three layers. If one is missing, the system collapses gradually as the company grows."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Strategy",
+          desc: "Audience, positioning, personality, voice, value proposition. Before a single visual element is designed.",
+        },
+        {
+          name: "Visual system",
+          desc: "Logo, colors, typography, iconography, photography style, layout rules. All built on strategy.",
+        },
+        {
+          name: "Usage",
+          desc: "Brand book, templates, examples, and team training. Brand that gets used, not brand that sits in Drive.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Strategy", value: "Workshops + analysis" },
+        { label: "Logo", value: "Vector (SVG)" },
+        { label: "Type", value: "Custom or licensed" },
+        { label: "Colors", value: "OKLCH + accessible" },
+        { label: "Photography", value: "Style direction" },
+        { label: "Brand book", value: "HTML site + PDF" },
+        { label: "Templates", value: "Figma + Google" },
+        { label: "Files", value: "GitHub (you own)" },
+      ]}
+    >
+      <h3>Strategy first, <span class="accent">always.</span></h3>
+      <p>
+        Before designing a single logo, we spend 1–2 weeks on strategy. Who's the audience, really — not "everyone 25–55". What's the positioning — not "premium". Who are the competitors — not "we're different".
+      </p>
+      <p>
+        The result is a <strong>brand brief</strong> — one document that determines every design decision for years to come. If someone asks "should the logo be rounded or angular?", the answer isn't gut feeling. It's straight from the brief.
+      </p>
+
+      <h3>The visual system is built on a <span class="accent">system,</span> not individual pieces.</h3>
+      <p>
+        One logo isn't a system. Logo + colors + typography + layout rules + iconography + photography style — that's a system. It's what makes a brand work across 50 different contexts, from website to ad to presentation to packaging.
+      </p>
+      <p>
+        We build systems with <strong>design tokens</strong>, which means colors and spacing aren't "feel for what's right" but documented values the whole team can use. You get a Figma library and a brand book that explains how the system works.
+      </p>
+
+      <h3>A brand book your team <span class="accent">actually opens.</span></h3>
+      <p>
+        A PDF brand book sitting in Drive is useless. We deliver an <strong>HTML site</strong> as the brand book — shareable via URL, usable in any browser. It has color codes you can copy-paste, logo downloads in every format, examples of right and wrong usage, templates for email, slides, and social media, and guidance on typography and spacing. <strong>A brand book isn't art — it's a manual.</strong>
+      </p>
+
+      <h3>A brand that <span class="accent">lasts</span> 10+ years.</h3>
+      <p>
+        Trendy design that looks modern today is dated in 18 months. We design brands that <strong>last</strong>, with classical design principles, careful typography, and colors that work outside of trends. This doesn't mean brand is "boring" — quite the opposite. A brand with strong strategy and system can be bold and memorable without being trendy.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="What's included" right="By engagement type" />
+    <SectionHeading
+      heading={`What's <span class="accent">included.</span>`}
+      intro={`What you get depends on which <a href="#engagements">engagement type</a> you choose. Here's what's shared across every brand project.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Strategy",
+          items: [
+            { item: "Brand brief document", spec: "Included", emphasis: true },
+            { item: "Audience analysis", spec: "2–3 personas" },
+            { item: "Competitive research", spec: "Top 5" },
+            { item: "Positioning strategy", spec: "Included", emphasis: true },
+            { item: "Voice guidelines", spec: "Included", emphasis: true },
+            { item: "Naming (when relevant)", spec: "Separate" },
+          ],
+        },
+        {
+          category: "// Visual system",
+          items: [
+            { item: "Primary logo + variations", spec: "4–6 versions", emphasis: true },
+            { item: "Color system (OKLCH, accessible)", spec: "Included", emphasis: true },
+            { item: "Typography + scale", spec: "Included", emphasis: true },
+            { item: "Iconography", spec: "12–24 icons" },
+            { item: "Photography style", spec: "Style guide" },
+            { item: "Patterns and textures", spec: "When relevant" },
+          ],
+        },
+        {
+          category: "// Usage",
+          items: [
+            { item: "HTML brand book", spec: "Yours at URL", emphasis: true },
+            { item: "PDF brand book", spec: "Download" },
+            { item: "Figma library", spec: "You own", emphasis: true },
+            { item: "Email/Slides templates", spec: "Included", emphasis: true },
+            { item: "Social media templates", spec: "Instagram/LinkedIn" },
+            { item: "Team training", spec: "2 hours included", emphasis: true },
+          ],
+        },
+        {
+          category: "// Ownership & delivery",
+          items: [
+            { item: "All vector files (SVG/AI)", spec: "You own", emphasis: true },
+            { item: "Version architecture", spec: "Organized" },
+            { item: "Color profile (CMYK/RGB)", spec: "Included", emphasis: true },
+            { item: "Font licensing handover", spec: "You own", emphasis: true },
+            { item: "GitHub repo with all assets", spec: "You own", emphasis: true },
+            { item: "30 days of tuning", spec: "Included", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// BRAND PROMISE"
+      heading={`<span class="accent">You own everything.</span> No lock-in.`}
+      body={`You own <strong>all the vector files</strong> (SVG, AI), the brand book, the Figma library, and the templates. Everything on a GitHub repo you control. <strong>No subscription</strong>, no "we host your brand book for 30k/month". This is yours from delivery.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100%", label: "Ownership" },
+          { num: "10+ yrs", label: "Lifespan" },
+          { num: "0", label: "Lock-in" },
+          { num: "4–6", label: "Logo versions" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Brand process" right="Discover → Define → Design → Deliver" />
+    <SectionHeading heading={`The process in <span class="accent">brief.</span>`} />
+    <MiniProcess
+      steps={[
+        { name: "Discover", time: "// Week 1–2", desc: "Workshops with leadership, audience research, competitive analysis. Result: brand brief approved by leadership." },
+        { name: "Define", time: "// Week 2–3", desc: "Positioning, personality, voice, conceptual framework for visual solution. Last chance to adjust strategy before design starts." },
+        { name: "Design", time: "// Week 3–7", desc: "Logo design, visual system, iconography, photography style. 1–2 approval milestones — not \"pick one of three\"." },
+        { name: "Deliver", time: "// Week 7–10", desc: "Brand book built, templates prepared, team training, everything delivered on GitHub. 30 days of tuning." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Brand projects" right="02 of 06 displayed" />
+    <SectionHeading heading={`Work on <span class="accent">this</span> service.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/en/work/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brewery with a bold visual system. Logo, packaging, website, and a brand book they use daily."
+        meta="2023 · 8 weeks"
+        thumbVariant="thumb-brewery"
+      />
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/en/work/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Brand for an investment firm. Premium and trustworthy, with a system that works in presentations, web, and print."
+        meta="2024 · 6 weeks"
+        thumbVariant="thumb-fintech"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Three ways to work together" right="Choose based on need" />
+    <SectionHeading
+      heading={`Three ways to <span class="accent">work together.</span>`}
+      intro="Brand isn't one thing. It depends on whether you need just a logo, a full visual system, or a complete revision of the company's presence. Here are three engagement types."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="en"
+        id="[ E/01 ]"
+        name="Logo Sprint"
+        nameEn="Logo"
+        purpose={`For startups or companies needing <strong>just a new logo</strong> and basics (colors, fonts).`}
+        meta={[
+          { label: "// TIME", value: "4–6 weeks" },
+          { label: "// DELIVERABLE", value: "Logo + foundation", emphasis: true },
+        ]}
+        features={[
+          "Short brand brief (1–2 days)",
+          "Logo + 3–4 variations",
+          "Color system (5 colors)",
+          "Typography (display + body)",
+          "Mini brand book (PDF)",
+          "All vector files",
+        ]}
+        ctaHref="/en/contact/?service=brand-logo"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/02 ]"
+        name="Brand Identity"
+        nameEn="Standard"
+        purpose={`For most companies wanting a <strong>complete brand system</strong> that works across every medium.`}
+        meta={[
+          { label: "// TIME", value: "6–10 weeks" },
+          { label: "// DELIVERABLE", value: "Full brand system", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/01 as foundation",
+          "Full strategy round",
+          "Visual system (logo, colors, type, icons)",
+          "Photography style",
+          "HTML brand book (your URL)",
+          "Figma library",
+          "Templates (email, slides, social)",
+          "2 hour training",
+        ]}
+        ctaHref="/en/contact/?service=brand-standard"
+        featured
+        featuredBadge="// MOST POPULAR"
+      />
+      <EngagementCard
+        lang="en"
+        id="[ E/03 ]"
+        name="Rebrand"
+        nameEn="Rebrand"
+        purpose={`For established companies needing <strong>complete brand revision</strong> due to strategy shift or growth.`}
+        meta={[
+          { label: "// TIME", value: "10–16 weeks" },
+          { label: "// DELIVERABLE", value: "Rebuilt brand", emphasis: true },
+        ]}
+        features={[
+          "Everything in E/02 as foundation",
+          "Deep strategy work (3–4 weeks)",
+          "Brand audit of existing material",
+          "Migration plan and timeline",
+          "Pre-launch communications strategy",
+          "Rollout across all touchpoints",
+          "Extended training (8 hours)",
+          "60 days of tuning",
+        ]}
+        ctaHref="/en/contact/?service=brand-rebrand"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`All engagements are <span class="accent">project-based</span>. You own everything we make, not "a brand book we host for you". <span class="accent">No quote without a 30 min conversation</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Frequently asked questions" right="08 questions" />
+    <SectionHeading heading={`Frequently asked <span class="accent">questions.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "What's the difference between a logo and a brand?",
+          a: "<strong>Logo</strong> is the company's signature mark. <strong>Brand</strong> is the entire visual and verbal world — logo, colors, type, voice, photography style, behavior. Logo is part of brand, not the same as brand. A brand built on logo alone collapses quickly.",
+        },
+        {
+          q: "What if I'm not happy with the logo?",
+          a: "We build on <strong>strategy first</strong>, so the logo is justified by the brand brief. If you're not happy, we go back to strategy and find where the misunderstanding is. <strong>We don't do \"pick one of three\"</strong>, but we iterate until it's right.",
+        },
+        {
+          q: "Can I use the logo anywhere?",
+          a: "Yes. You own <strong>all vector files</strong> (SVG, AI, EPS, PDF) with full usage rights. No restrictions on where or how you use them. We just ask you use them in line with the brand book to keep the system coherent.",
+        },
+        {
+          q: "What about typography — do I need to buy fonts?",
+          a: "Sometimes. We use <strong>Google Fonts</strong> (free) when possible, which works for 90% of projects. If you need custom typography, we help you license it and hand over all files. You own the license.",
+        },
+        {
+          q: "Can I update the brand book myself?",
+          a: "Yes. The brand book is an <strong>HTML site on GitHub</strong> you can update. Or you can hire us to maintain it (see <a href=\"/en/services/care/\">Care</a>). Many choose to keep the system stable and just add examples as they come up.",
+        },
+        {
+          q: "Does HMD work on extended applications (packaging, print, etc.)?",
+          a: "Yes. We design brands for <strong>all touchpoints</strong> — web, print, packaging, slides, social, video. Some of these (especially packaging and print) require collaboration with specialized production partners, but the design is ours.",
+        },
+        {
+          q: "What about naming — do you help find a name?",
+          a: "Yes, as a separate service. <strong>Naming sprint</strong> is a 2–3 week process where we work on strategy, find name candidates, check trademarks and domain availability, and recommend a final name. Not included in brand packages — added on.",
+        },
+        {
+          q: "What if my brand needs to change in 2 years?",
+          a: "Brands we design should <strong>last 10+ years</strong>, but there's a difference between maintenance and rebrand. Small maintenance (new colors for a sub-brand, new social template) is cheap. Major rebrand is a separate project. We design brands that can evolve without breaking.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Other services" right="05 disciplines" />
+    <SectionHeading heading={`Other <span class="accent">services.</span>`} />
+    <OtherServices lang="en" currentSlug="brand" />
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Ready for a better brand?"
+    headline={`Should we <span class="accent">build</span> <span class="gold">something that lasts?</span>`}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</ServiceLayout>

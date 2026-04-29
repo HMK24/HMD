@@ -1,0 +1,423 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC BRAND IDENTITY SERVICE PAGE — primary, /thjonusta/brand/
+ * Copy source: docs/copy/services/brand.md
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/brand/#service",
+  name: "Merkjasköpun",
+  alternateName: "Brand identity & logo design",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Brand identity design",
+  description:
+    "Heildstæð vörumerki frá stefnu til sjónræns kerfis. Brand bók, Figma library, og kerfi sem teymið notar.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Merkjasköpun & lógóhönnun · Brand identity · HMD Reykjavík"
+  description="Merkjasköpun og brand identity frá grunni. Stefnumótun, sjónrænt kerfi, brand bók sem virkar. Tveir bræður í Reykjavík byggja vörumerki sem endast."
+  path="thjonusta/brand/"
+  pathEn="services/brand/"
+  ogImage="/og/brand.jpg"
+  serviceName="Merkjasköpun"
+  keywords="merkjasköpun, lógóhönnun, brand identity, vörumerki, brand bók, sjónrænt kerfi, hönnunarkerfi, Reykjavík hönnun"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/03 — Brand" },
+        { label: "// FLOKKUR", value: "Stefna + sjónrænt" },
+        { label: "// AFURÐ", value: "Brand bók + kerfi", emphasis: true },
+        { label: "// EIGN", value: "Þú átt allt", emphasis: true },
+        { label: "// AFHENDING", value: "6–10 vikur" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 03 — Brand"
+      headline={`Merkja<wbr/>sköpun.<span class="en">Brand identity & logo design</span>`}
+      brief="Heildstæð vörumerki frá stefnu til sjónræns kerfis. Lógó, litir, leturgerðir, ljósmyndun, og brand bók sem teymið þitt notar raunverulega."
+      ctaLabel="Skoða þjónustu"
+    />
+
+    <Lede text={`Vörumerki sem endast í <span class="accent">10+ ár.</span> Brand bók sem teymið <span class="gold">les.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um merkjasköpun" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Hvers vegna flest brand <span class="accent">brotnar.</span>`}
+      intro="Flest fyrirtæki kaupa lógó og halda að þau séu með brand. Síðan, sex mánuðum síðar, lítur hver síða, hvert auglýsing og hver social post öðruvísi út. Þetta er ekki vegna þess að lógóið var slæmt, heldur vegna þess að brand er ekki lógó."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "Lógó = brand.",
+          realityShort: "Lógó er hluti af brand. Brand er allur sjónræni og talaði heimur fyrirtækisins.",
+          realityDetail:
+            "Brand er litir, leturgerðir, rödd, ljósmyndastíll, ikónografía, andrúmsloft, framkoma. Lógó er staffirma sem situr á öllu þessu. Að borga fyrir bara lógó er eins og að byggja hús með bara útihurð.",
+        },
+        {
+          myth: "Hér eru þrjár tillögur, veldu eina.",
+          realityShort: "Tillöguferli leiðir til þess að þú velur það sem þér líkar, ekki það sem virkar.",
+          realityDetail:
+            "Stefnan á að ákvarða hönnunina, ekki gut feeling í fyrsta fundi. Við vinnum fyrst í stefnu (hver er markhópurinn, hver er staðsetningin, hverjir eru keppinautarnir), síðan kemur ein vandlega hugsuð sjónræn lausn, ekki þrjár til að velja úr.",
+        },
+        {
+          myth: "Brand bókin er PDF sem situr í Drive.",
+          realityShort: "Brand bók sem enginn opnar er gagnslaus.",
+          realityDetail:
+            "Við útvegum brand bók sem HTML síðu (eða PDF ef þú vilt), sem teymið þitt getur notað í daglegu starfi. Litakóðar, fontur, lógó-niðurhal, dæmi um notkun, og forboð. Notuð brand bók er gild brand bók.",
+        },
+        {
+          myth: "Brand er fyrir markaðsdeildina.",
+          realityShort: "Brand er fyrir alla sem framleiða eitthvað í nafni fyrirtækisins.",
+          realityDetail:
+            "Tölvupóstur frá CEO, slidedeck frá fjárfestingadeild, social post frá HR, vefsíða frá tæknideild, allt þetta er brand. Ef teymið hefur ekki kerfi til að fylgja, þá fylgir hver sínu eigin smekk og brand brotnar smátt og smátt.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Þrjú lög af brand" right="Stefna · Sjónrænt · Notkun" />
+    <SectionHeading
+      heading={`Þrjú lög af <span class="accent">brand.</span>`}
+      intro="Hvert brand sem við byggjum hefur þrjú lög. Ef eitt vantar, hrynur kerfið smátt og smátt þegar fyrirtækið vex."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Stefna",
+          desc: "Markhópur, staðsetning, persónuleiki, raddstíll, value proposition. Áður en eitt einasta sjónræni hluti er hannaður.",
+        },
+        {
+          name: "Sjónrænt kerfi",
+          desc: "Lógó, litir, leturgerðir, ikónografía, ljósmyndastíll, layout-reglur. Allt byggt á stefnunni.",
+        },
+        {
+          name: "Notkun",
+          desc: "Brand bók, sniðmát, dæmi, og þjálfun fyrir teymið. Brand sem notað er, ekki brand sem situr í Drive.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Strategy", value: "Workshops + greining" },
+        { label: "Logo", value: "Vector (SVG)" },
+        { label: "Type", value: "Custom or licensed" },
+        { label: "Colors", value: "OKLCH + accessible" },
+        { label: "Photography", value: "Style direction" },
+        { label: "Brand book", value: "HTML site + PDF" },
+        { label: "Templates", value: "Figma + Google" },
+        { label: "Files", value: "GitHub (þú átt)" },
+      ]}
+    >
+      <h3>Stefna fyrst, <span class="accent">alltaf.</span></h3>
+      <p>
+        Áður en við hönnum eitt einasta lógó, eyðum við 1–2 vikum í stefnu. Hver er markhópurinn raunverulega, ekki "allir 25–55 ára". Hver er staðsetningin, ekki "premium". Hverjir eru keppinautarnir, ekki "við erum öðruvísi".
+      </p>
+      <p>
+        Niðurstaðan er <strong>brand brief</strong>, eitt skjal sem ákvarðar allar hönnunarákvarðanir á næstu árum. Ef einhver spyr "ætti lógóið að vera ávalt eða hornótt?", þá er svarið ekki gut feeling. Það er beint úr brand brief.
+      </p>
+
+      <h3>Sjónræna kerfið byggir á <span class="accent">kerfi,</span> ekki einstökum hlutum.</h3>
+      <p>
+        Eitt lógó er ekki kerfi. Lógó + litir + fontur + reglu fyrir layout + ikónografía + ljósmyndastíll, það er kerfi. Það er hvað gerir brand sem virkar í 50 mismunandi samhengum, frá vefsíðu til auglýsingar til presentation til umbúða.
+      </p>
+      <p>
+        Við byggjum kerfi með <strong>design tokens</strong>, sem þýðir að litir og spacing eru ekki "tilfinning fyrir hvað er rétt", heldur skráð gildi sem öll teymið geta nýtt. Þú færð Figma library og brand bók sem útskýrir hvernig kerfið virkar.
+      </p>
+
+      <h3>Brand bók sem teymið <span class="accent">opnar raunverulega.</span></h3>
+      <p>
+        PDF brand bók sem situr í Drive er gagnslaus. Við útvegum <strong>HTML síðu</strong> sem brand bók, sem þú getur deilt með URL og teymið getur notað í vafra. Hún hefur litakóða sem þú getur copy-paste-að, lógó til niðurhals í öllum sniðum, dæmi um rétta og ranga notkun, sniðmát fyrir email, slides og social media, og leiðbeiningar um leturgerð og spacing. <strong>Brand bók er ekki listaverk, hún er handbók.</strong>
+      </p>
+
+      <h3>Brand sem <span class="accent">endast</span> í 10+ ár.</h3>
+      <p>
+        Trendy hönnun sem virðist nútímaleg í dag verður gömul eftir 18 mánuði. Við hönnum brand sem <strong>endast</strong>, með klassískum hönnunarprinsípum, vandaðri leturgerð, og litum sem virka utan trends. Þetta þýðir ekki að brand sé "leiðinlegt", þvert á móti, brand með sterka stefnu og kerfi getur verið djarft og minnisvert án þess að vera trendy.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir þjónustuformi" />
+    <SectionHeading
+      heading={`Hvað er <span class="accent">innifalið.</span>`}
+      intro={`Innihald þjónustunnar fer eftir hvaða <a href="#engagements">þjónustuformi</a> þú velur. Þetta er það sem er sameiginlegt hjá öllum brand-verkefnum.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Stefna",
+          items: [
+            { item: "Brand brief skjal", spec: "Innifalið", emphasis: true },
+            { item: "Markhópa-greining", spec: "2–3 personas" },
+            { item: "Samkeppnisrannsókn", spec: "Top 5" },
+            { item: "Staðsetningarstefna", spec: "Innifalið", emphasis: true },
+            { item: "Raddstíls leiðbeiningar", spec: "Innifalið", emphasis: true },
+            { item: "Naming (þegar á við)", spec: "Sér" },
+          ],
+        },
+        {
+          category: "// Sjónrænt kerfi",
+          items: [
+            { item: "Aðallógó + tilbrigði", spec: "4–6 útgáfur", emphasis: true },
+            { item: "Litakerfi (OKLCH, accessible)", spec: "Innifalið", emphasis: true },
+            { item: "Leturgerðir + skala", spec: "Innifalið", emphasis: true },
+            { item: "Ikónografía", spec: "12–24 ikónar" },
+            { item: "Ljósmyndastíll", spec: "Style guide" },
+            { item: "Mynstur og áferðir", spec: "Þegar á við" },
+          ],
+        },
+        {
+          category: "// Notkun",
+          items: [
+            { item: "HTML brand bók", spec: "Þín á URL", emphasis: true },
+            { item: "PDF brand bók", spec: "Niðurhal" },
+            { item: "Figma library", spec: "Þú átt", emphasis: true },
+            { item: "Sniðmát fyrir Email/Slides", spec: "Innifalið", emphasis: true },
+            { item: "Social media sniðmát", spec: "Instagram/LinkedIn" },
+            { item: "Þjálfun fyrir teymið", spec: "2 klst innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Eign & afhending",
+          items: [
+            { item: "Allir vector-skjalir (SVG/AI)", spec: "Þú átt", emphasis: true },
+            { item: "Útgáfu-arkitektúr (versions)", spec: "Skipulagt" },
+            { item: "Color profile (CMYK/RGB)", spec: "Innifalið", emphasis: true },
+            { item: "Font licensing handover", spec: "Þú átt", emphasis: true },
+            { item: "GitHub repo með öllu efni", spec: "Þú átt", emphasis: true },
+            { item: "30 daga fínstilling", spec: "Innifalið", emphasis: true },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// BRAND PROMISE"
+      heading={`<span class="accent">Þú átt allt.</span> Engin lock-in.`}
+      body={`Þú átt <strong>öll vector-skjölin</strong> (SVG, AI), brand bókina, Figma library, og sniðmátin. Allt á GitHub repo sem þú stjórnar. <strong>Engin áskrift</strong>, ekki "við hýsum brand bókina þína fyrir 30 þús/mánuði". Þetta er þín eign frá afhendingu.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "100%", label: "Eign" },
+          { num: "10+ ár", label: "Endingartími" },
+          { num: "0", label: "Lock-in" },
+          { num: "4–6", label: "Lógó útgáfur" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Brand-ferli" right="Discover → Define → Design → Deliver" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Discover", time: "// Vika 1–2", desc: "Workshops með stjórnendum, markhópa-rannsókn, samkeppnisgreining. Niðurstaða: brand brief sem stjórnendur samþykkja." },
+        { name: "Define", time: "// Vika 2–3", desc: "Staðsetning, persónuleiki, raddstíll, hugmyndaramma fyrir sjónræna lausn. Síðasta tækifæri til að breyta stefnu áður en hönnun byrjar." },
+        { name: "Design", time: "// Vika 3–7", desc: "Lógóhönnun, sjónrænt kerfi, ikónografía, ljósmyndastíll. 1–2 samþykkjandi viðburðir, ekki \"veldu eitt af þremur\"." },
+        { name: "Deliver", time: "// Vika 7–10", desc: "Brand bók byggð, sniðmát útbúin, þjálfun teymis, allt afhent á GitHub. 30 daga fínstilling." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Brand verkefni" right="02 of 06 displayed" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/verkefni/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brugghús með djarft sjónrænt kerfi. Lógó, umbúðir, vefur, og brand bók sem þeir nota daglega."
+        meta="2023 · 8 vikur"
+        thumbVariant="thumb-brewery"
+      />
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Brand fyrir fjárfestingafyrirtæki. Premium og traust, með kerfi sem virkar í presentations, vef og prenti."
+        meta="2024 · 6 vikur"
+        thumbVariant="thumb-fintech"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjár leiðir til að vinna saman" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjár leiðir til að <span class="accent">vinna saman.</span>`}
+      intro="Brand er ekki einn hlutur. Það fer eftir hvort þú þarft bara lógó, fullt sjónrænt kerfi, eða heildstæða endurskoðun á tilvist fyrirtækisins. Hér eru þrjú þjónustuform."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="Lógó Sprint"
+        nameEn="Logo"
+        purpose={`Fyrir start-ups eða fyrirtæki sem þurfa <strong>bara nýtt lógó</strong> og grunnatriði (litir, fontur).`}
+        meta={[
+          { label: "// TÍMI", value: "4–6 vikur" },
+          { label: "// AFURÐ", value: "Lógó + grunnur", emphasis: true },
+        ]}
+        features={[
+          "Stutt brand brief (1–2 dagar)",
+          "Lógó + 3–4 tilbrigði",
+          "Litakerfi (5 litir)",
+          "Leturgerðir (display + body)",
+          "Mini brand bók (PDF)",
+          "Allir vector-skjalir",
+        ]}
+        ctaHref="/samband/?service=brand-logo"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="Brand Identity"
+        nameEn="Standard"
+        purpose={`Fyrir flest fyrirtæki sem vilja <strong>fullkomið brand kerfi</strong> sem virkar í öllum miðlum.`}
+        meta={[
+          { label: "// TÍMI", value: "6–10 vikur" },
+          { label: "// AFURÐ", value: "Fullt brand kerfi", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/01 sem grunnur",
+          "Fullur stefnubókhringur",
+          "Sjónrænt kerfi (lógó, litir, fontur, ikónar)",
+          "Ljósmyndastíll",
+          "HTML brand bók (þín URL)",
+          "Figma library",
+          "Sniðmát (email, slides, social)",
+          "2 klst þjálfun",
+        ]}
+        ctaHref="/samband/?service=brand-standard"
+        featured
+        featuredBadge="// VINSÆLAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="Rebrand"
+        nameEn="Rebrand"
+        purpose={`Fyrir rótgróin fyrirtæki sem þurfa <strong>endurskoðun á öllu brand-i</strong> vegna stefnubreytingar eða vaxtar.`}
+        meta={[
+          { label: "// TÍMI", value: "10–16 vikur" },
+          { label: "// AFURÐ", value: "Endurbyggt brand", emphasis: true },
+        ]}
+        features={[
+          "Allt í E/02 sem grunnur",
+          "Djúp stefnu-vinna (3–4 vikur)",
+          "Brand audit á núverandi efni",
+          "Migration plan og tímalína",
+          "Pre-launch communications strategy",
+          "Útgáfa á öllum efnisstöðum",
+          "Lengri þjálfun (8 klst)",
+          "60 daga fínstilling",
+        ]}
+        ctaHref="/samband/?service=brand-rebrand"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Allir samningar eru <span class="accent">verkefnamiðaðir</span>. Þú átt allt sem við útbúum, ekki "brand bók sem við hýsum fyrir þig". <span class="accent">Ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="08 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Hvað er munurinn á lógó og brand?",
+          a: "<strong>Lógó</strong> er staffirma fyrirtækisins. <strong>Brand</strong> er allur sjónræni og talaði heimur, lógó, litir, fontur, raddstíll, ljósmyndastíll, framkoma. Lógó er hluti af brand, ekki sama. Brand sem byggir bara á lógó hrynur fljótt.",
+        },
+        {
+          q: "Hvað ef ég er ekki sátt/ur við lógóið?",
+          a: "Við byggjum á <strong>strategy fyrst</strong>, þannig að lógó er rökstutt í brand brief. Ef þú ert ekki sátt/ur, förum við aftur í strategy og finnum hvar misskilningurinn er. <strong>Við gerum ekki \"veldu eitt af þremur\"</strong>, en við endurtökum þangað til það er rétt.",
+        },
+        {
+          q: "Get ég notað lógó-ið hvar sem er?",
+          a: "Já. Þú átt <strong>öll vector-skjölin</strong> (SVG, AI, EPS, PDF) með full leyfi til notkunar. Engar takmarkanir á því hvar eða hvernig þú notar þau. Það eina sem við biðjum um er að nota þau í samræmi við brand bókina, til að halda kerfinu samhangandi.",
+        },
+        {
+          q: "Hvað um leturgerðir, þarf ég að kaupa þær?",
+          a: "Stundum. Við notum <strong>Google Fonts</strong> (ókeypis) þegar mögulegt, sem virkar á 90% verkefna. Ef þú þarft sérsniðna leturgerð, hjálpum við þér að kaupa licensið og afhendum þér allt skjölin. Þú átt licensið.",
+        },
+        {
+          q: "Get ég uppfært brand bókina sjálf/ur?",
+          a: "Já. Brand bókin er <strong>HTML síða á GitHub</strong>, sem þú getur uppfært. Eða þú getur leigt okkur að uppfæra fyrir þig (sjá <a href=\"/thjonusta/vefumsjon/\">Care</a>). Margir kjósa að halda kerfinu föstu og bæta bara við dæmum eftir því sem þau koma upp.",
+        },
+        {
+          q: "Vinnur HMD á útbreiddum verkefnum (umbúðir, prent, etc.)?",
+          a: "Já. Við hönnum brand <strong>fyrir öll snertinguppsprettur</strong>, vef, prent, umbúðir, slides, social, video. Sumir þessara hluta (sérstaklega umbúðir og prent) krefjast samvinnu við sérhæfða aðila í framleiðslu, en hönnunina höndum við.",
+        },
+        {
+          q: "Hvað um naming, hjálpið þið við að finna nafn?",
+          a: "Já, sem sér þjónusta. <strong>Naming sprint</strong> er 2–3 vikna ferli þar sem við förum í stefnu, finnum nafnaheild, athugum trademarks og domain availability, og ráðleggjum endanlegt nafn. Ekki innifalið í brand pakkanum, heldur sem viðbót.",
+        },
+        {
+          q: "Hvað ef brand-ið mitt þarf að breytast eftir 2 ár?",
+          a: "Brand sem við hönnum á að <strong>endast í 10+ ár</strong>, en það er munur á viðhaldi og rebrand. Lítil viðhaldsverkefni (ný litir á sub-brand, ný social template) eru fljót og afmörkuð. Stór rebrand er sér verkefni. Við hönnum brand sem getur þróast án þess að brotna.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="brand" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í betra brand?"
+    headline={`Eigum við að <span class="accent">byggja</span> <span class="gold">eitthvað sem endast?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>

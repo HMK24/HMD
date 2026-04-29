@@ -1,0 +1,25 @@
+---
+/**
+ * RelatedCaseGrid — 2-column grid wrapper for RelatedCase components.
+ * Single column on mobile.
+ */
+---
+
+<div class="related-grid">
+  <slot />
+</div>
+
+<style>
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+    margin-top: var(--space-16);
+  }
+
+  @media (max-width: 900px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumb from "@components/Breadcrumb.astro";
+import { localizedPath, type Language } from "@data/site";
+
+/**
+ * ServiceLayout — wraps BaseLayout with breadcrumb pre-configured for service pages.
+ *
+ * Usage:
+ *   <ServiceLayout
+ *     lang="is"
+ *     title="..."
+ *     description="..."
+ *     path="thjonusta/seo/"
+ *     pathEn="services/seo/"
+ *     serviceName="Leitarvélabestun"
+ *   >
+ *     <script type="application/ld+json" slot="schema">{...}</script>
+ *     <!-- page content -->
+ *   </ServiceLayout>
+ */
+
+interface Props {
+  lang: Language;
+  title: string;
+  description: string;
+  path: string;          // e.g. "thjonusta/seo/"
+  pathEn?: string;       // e.g. "services/seo/"
+  ogImage?: string;
+  keywords?: string;
+  /** Service name for the breadcrumb (last item) */
+  serviceName: string;
+}
+
+const {
+  lang,
+  title,
+  description,
+  path,
+  pathEn,
+  ogImage,
+  keywords,
+  serviceName,
+} = Astro.props;
+
+// Build breadcrumb items
+const servicesLabel = lang === "is" ? "Þjónusta" : "Services";
+const servicesPath = localizedPath(lang, lang === "is" ? "thjonusta" : "services");
+const currentPath = `/${path.replace(/^\/+|\/+$/g, "")}/`;
+
+const breadcrumbItems = [
+  { label: servicesLabel, href: servicesPath },
+  { label: serviceName, href: currentPath },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  path={path}
+  pathEn={pathEn}
+  ogImage={ogImage}
+  keywords={keywords}
+  current={lang === "is" ? "thjonusta" : "services"}
+>
+  <slot name="schema" slot="schema" />
+  <slot name="head" slot="head" />
+
+  <Breadcrumb lang={lang} items={breadcrumbItems} />
+
+  <slot />
+</BaseLayout>

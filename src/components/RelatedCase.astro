@@ -1,0 +1,119 @@
+---
+/**
+ * RelatedCase — case study card with custom thumbnail.
+ * Documented in docs/component-patterns.md §15.
+ *
+ * The thumbnail content is passed via the default slot — this lets each card
+ * have a custom industry-specific visual treatment (fintech grid, brewery gold,
+ * tourism stat-row, etc.) while sharing the meta+title+description structure.
+ *
+ * For the thumbnail variants, use class names: thumb-fintech, thumb-tourism,
+ * thumb-brewery, thumb-architecture, thumb-default.
+ */
+
+interface Props {
+  /** "[ V/01 ]" */
+  id: string;
+  /** Project URL */
+  href: string;
+  /** Project name, "Norðurljós Capital" */
+  title: string;
+  /** Short description */
+  desc: string;
+  /** Right-side meta, "2024 · 12 mán" */
+  meta: string;
+  /** Thumbnail variant class, e.g. "thumb-fintech" */
+  thumbVariant?: string;
+}
+
+const { id, href, title, desc, meta, thumbVariant = "thumb-default" } = Astro.props;
+---
+
+<a href={href} class="related-case reveal">
+  <div class:list={["related-thumb", thumbVariant]}>
+    <slot />
+  </div>
+  <div class="related-meta">
+    <span class="id">{id}</span>
+    <span>{meta}</span>
+  </div>
+  <div class="related-title">{title}</div>
+  <div class="related-desc">{desc}</div>
+</a>
+
+<style>
+  .related-case {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .related-case:hover {
+    transform: translateY(-6px);
+  }
+
+  .related-thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-base);
+    overflow: hidden;
+    margin-bottom: var(--space-4);
+    border: 1px solid var(--rule);
+    transition:
+      border-color var(--duration-base),
+      box-shadow var(--duration-base);
+    position: relative;
+  }
+
+  .related-case:hover .related-thumb {
+    border-color: var(--hmd-mint);
+    box-shadow: 6px 6px 0 var(--hmd-mint);
+  }
+
+  /* Default (placeholder) thumbnail */
+  .thumb-default {
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-warm) 100%);
+  }
+
+  /* Industry variants — used via slot content + variant class */
+  /* The slot content is unstyled here; pass styled markup from the parent. */
+
+  .related-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    margin-bottom: var(--space-2);
+  }
+
+  .related-meta .id {
+    color: var(--hmd-mint);
+  }
+
+  .related-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: var(--fg);
+  }
+
+  .related-desc {
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .related-case,
+    .related-case:hover {
+      transform: none;
+    }
+  }
+</style>

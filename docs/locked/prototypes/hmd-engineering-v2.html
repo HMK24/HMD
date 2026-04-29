@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HMD — Vefhönnun, leitarvélabestun og merkjasköpun · Reykjavík</title>
+<meta name="description" content="Tveggja manna stofa í Reykjavík. Vefhönnun, vefþróun, leitarvélabestun og merkjasköpun fyrir fyrirtæki sem þurfa raunverulega lausn. Lighthouse 100 staðlað.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Narrow:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* HMD Brand Colors */
+    --hmd-navy: #030016;
+    --hmd-mint: #12DA86;
+    --hmd-gold: #FFCD27;
+    --hmd-cream: #FAFAF7;
+
+    /* Theme tokens — default to dark (matches user pref 2B) */
+    --bg: #050010;
+    --bg-warm: #080018;
+    --fg: var(--hmd-cream);
+    --fg-soft: rgba(250, 250, 247, 0.65);
+    --fg-mute: rgba(250, 250, 247, 0.4);
+    --rule: rgba(250, 250, 247, 0.12);
+    --rule-strong: rgba(250, 250, 247, 0.25);
+    --grid-line: rgba(250, 250, 247, 0.04);
+    --logo-fill: var(--hmd-cream);
+  }
+
+  /* Auto-detect light system preference */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+      --bg: #F4F2EC;
+      --bg-warm: #EDE9DD;
+      --fg: var(--hmd-navy);
+      --fg-soft: rgba(3, 0, 22, 0.7);
+      --fg-mute: rgba(3, 0, 22, 0.45);
+      --rule: rgba(3, 0, 22, 0.15);
+      --rule-strong: rgba(3, 0, 22, 0.3);
+      --grid-line: rgba(3, 0, 22, 0.04);
+      --logo-fill: var(--hmd-navy);
+    }
+  }
+
+  /* Manual override */
+  :root[data-theme="light"] {
+    --bg: #F4F2EC;
+    --bg-warm: #EDE9DD;
+    --fg: var(--hmd-navy);
+    --fg-soft: rgba(3, 0, 22, 0.7);
+    --fg-mute: rgba(3, 0, 22, 0.45);
+    --rule: rgba(3, 0, 22, 0.15);
+    --rule-strong: rgba(3, 0, 22, 0.3);
+    --grid-line: rgba(3, 0, 22, 0.04);
+    --logo-fill: var(--hmd-navy);
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #050010;
+    --bg-warm: #080018;
+    --fg: var(--hmd-cream);
+    --fg-soft: rgba(250, 250, 247, 0.65);
+    --fg-mute: rgba(250, 250, 247, 0.4);
+    --rule: rgba(250, 250, 247, 0.12);
+    --rule-strong: rgba(250, 250, 247, 0.25);
+    --grid-line: rgba(250, 250, 247, 0.04);
+    --logo-fill: var(--hmd-cream);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  /* Subtle 12-col grid backdrop */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+    background-size: calc((100vw - 96px) / 12) 100%;
+    background-position: 48px 0;
+    z-index: 1;
+  }
+
+  ::selection { background: var(--hmd-mint); color: var(--hmd-navy); }
+
+  a { color: inherit; }
+
+  /* === Mono helpers === */
+  .mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .mono-mint { color: var(--hmd-mint); }
+
+  /* ============================================ */
+  /* NAV                                          */
+  /* ============================================ */
+
+  nav.main-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo-svg {
+    height: 28px;
+    width: 28px;
+    flex-shrink: 0;
+  }
+
+  .logo-svg .letter { fill: var(--logo-fill); }
+
+  .logo-meta {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    line-height: 1.3;
+  }
+  .logo-meta strong {
+    color: var(--fg);
+    font-weight: 600;
+    display: block;
+  }
+
+  .nav-center {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .nav-center a {
+    text-decoration: none;
+    color: var(--fg);
+    position: relative;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .nav-center a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--hmd-mint);
+    transition: width 0.3s ease;
+  }
+  .nav-center a:hover { color: var(--hmd-mint); }
+  .nav-center a:hover::after { width: 100%; }
+
+  .nav-right {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fg-soft);
+  }
+
+  .live-dot {
+    width: 6px; height: 6px;
+    background: var(--hmd-mint);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+    box-shadow: 0 0 10px var(--hmd-mint);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .lang-pill, .theme-toggle {
+    border: 1px solid var(--rule-strong);
+    padding: 5px 10px;
+    border-radius: 2px;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .lang-pill:hover, .theme-toggle:hover { border-color: var(--hmd-mint); color: var(--hmd-mint); }
+  .lang-pill .active { color: var(--hmd-mint); font-weight: 600; }
+  .theme-toggle { display: flex; align-items: center; gap: 6px; }
+
+  /* ============================================ */
+  /* SECTIONS — common                            */
+  /* ============================================ */
+
+  section {
+    position: relative;
+    z-index: 2;
+    padding: 0 48px;
+  }
+
+  .section-spec-strip {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    align-items: center;
+  }
+  .section-spec-strip .num { color: var(--hmd-mint); }
+  .section-spec-strip .center { text-align: center; color: var(--fg-soft); }
+  .section-spec-strip .right { text-align: right; color: var(--fg-soft); }
+
+  /* ============================================ */
+  /* HERO                                         */
+  /* ============================================ */
+
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    position: relative;
+  }
+
+  .hero-spec {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 80px;
+  }
+
+  .spec-item { display: flex; flex-direction: column; gap: 6px; }
+  .spec-label { color: var(--hmd-mint); }
+  .spec-value {
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .spec-value.live { display: inline-flex; align-items: center; gap: 8px; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: end;
+    margin-bottom: 100px;
+  }
+
+  .hero-headline { grid-column: 1 / 9; }
+
+  .hero-bracket {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-bracket::before, .hero-bracket::after {
+    content: ''; width: 16px; height: 1px; background: var(--hmd-mint);
+  }
+
+  .hero h1 {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(56px, 9.5vw, 168px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .hero h1 .accent { color: var(--hmd-mint); }
+  .hero h1 .gold { color: var(--hmd-gold); }
+
+  .hero-en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 28px;
+    color: var(--fg-soft);
+    max-width: 600px;
+  }
+  .hero-en::before { content: '// '; color: var(--hmd-mint); }
+
+  .hero-side {
+    grid-column: 10 / 13;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: 24px;
+  }
+
+  .side-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 16px;
+  }
+
+  .side-content {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background: var(--hmd-mint);
+    color: var(--hmd-navy);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    border: 1px solid var(--hmd-mint);
+  }
+  .btn:hover {
+    background: var(--hmd-cream);
+    border-color: var(--hmd-cream);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--hmd-mint);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--rule-strong);
+  }
+  .btn-ghost:hover {
+    background: transparent;
+    border-color: var(--hmd-mint);
+    color: var(--hmd-mint);
+    box-shadow: 4px 4px 0 var(--hmd-mint);
+  }
+
+  /* === Hero footer numbers === */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+  }
+
+  .stat-block .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    margin-bottom: 8px;
+  }
+
+  .stat-num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+  .stat-num .accent { color: var(--hmd-mint); }
+  .stat-num .gold { color: var(--hmd-gold); }
+  .stat-num .small { font-size: 0.5em; color: var(--fg-soft); font-weight: 400; }
+
+  /* ============================================ */
+  /* SECTION HEADERS                              */
+  /* ============================================ */
+
+  .section-head {
+    padding-top: 100px;
+    padding-bottom: 60px;
+  }
+
+  .section-title-block {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: end;
+    margin-top: 48px;
+  }
+
+  .section-title-block h2 {
+    grid-column: 1 / 9;
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .section-title-block h2 .accent { color: var(--hmd-mint); }
+  .section-title-block h2 .gold { color: var(--hmd-gold); }
+
+  .section-title-block .descriptor {
+    grid-column: 10 / 13;
+    border-left: 1px solid var(--rule-strong);
+    padding-left: 24px;
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.55;
+    padding-bottom: 8px;
+  }
+  .section-title-block .descriptor .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  /* ============================================ */
+  /* WORK                                         */
+  /* ============================================ */
+
+  .work {
+    padding-bottom: 100px;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 32px;
+    row-gap: 80px;
+  }
+
+  .case {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    display: block;
+  }
+
+  .case-1 { grid-column: 1 / 8; }
+  .case-2 { grid-column: 8 / 13; padding-top: 60px; }
+  .case-3 { grid-column: 1 / 6; }
+  .case-4 { grid-column: 6 / 13; }
+
+  .case-thumb {
+    aspect-ratio: 4/3;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+    border: 1px solid var(--rule);
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s;
+  }
+
+  .case:hover .case-thumb {
+    transform: translate(-4px, -4px);
+    border-color: var(--hmd-mint);
+    box-shadow: 8px 8px 0 var(--hmd-mint);
+  }
+
+  /* Case thumb: Norðurljós Capital — fintech */
+  .thumb-fintech {
+    background: linear-gradient(135deg, #0a0a25 0%, #030016 100%);
+    color: var(--hmd-cream);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+  .thumb-fintech::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18,218,134,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,218,134,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .thumb-fintech > * { position: relative; }
+  .thumb-fintech .top {
+    display: flex; justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(250,250,247,0.5);
+  }
+  .thumb-fintech .top .ticker { color: var(--hmd-mint); }
+  .thumb-fintech .chart {
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 24px 0;
+  }
+  .thumb-fintech .bar {
+    flex: 1;
+    background: var(--hmd-mint);
+    border-radius: 1px;
+    opacity: 0.4;
+  }
+  .thumb-fintech .bar.tall { opacity: 1; }
+  .thumb-fintech .big-num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .thumb-fintech .big-num .pct { color: var(--hmd-mint); font-style: italic; }
+
+  /* Case thumb: Eldfjall Brewery — brand */
+  .thumb-brewery {
+    background: var(--hmd-gold);
+    color: var(--hmd-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+  }
+  .thumb-brewery .word {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .thumb-brewery .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 16px;
+  }
+  .thumb-brewery .deco {
+    width: 40px; height: 4px;
+    background: var(--hmd-navy);
+    margin: 16px auto;
+  }
+
+  /* Case thumb: Reykjavík Adventures — tourism */
+  .thumb-tourism {
+    background: linear-gradient(180deg, #050010 0%, #0a0a25 100%);
+    color: var(--hmd-cream);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .thumb-tourism .browser-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .thumb-tourism .browser-bar .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(250,250,247,0.2);
+  }
+  .thumb-tourism .browser-bar .dot.active { background: var(--hmd-mint); }
+  .thumb-tourism .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: auto;
+  }
+  .thumb-tourism .stat-cell {
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 12px;
+  }
+  .thumb-tourism .stat-cell .num {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .thumb-tourism .stat-cell .num .mint { color: var(--hmd-mint); }
+  .thumb-tourism .stat-cell .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.5);
+    margin-top: 6px;
+  }
+  .thumb-tourism .badge {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    border: 1px solid var(--hmd-mint);
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  /* Case thumb: Fjörður Architects */
+  .thumb-arch {
+    background: var(--hmd-cream);
+    color: var(--hmd-navy);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .thumb-arch::after {
+    content: '';
+    position: absolute;
+    right: -20px; bottom: -20px;
+    width: 200px; height: 200px;
+    border: 1px solid var(--hmd-navy);
+    border-radius: 50%;
+    opacity: 0.1;
+  }
+  .thumb-arch .word {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+  .thumb-arch .sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .thumb-arch .meta-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .thumb-arch .meta-block strong {
+    display: block;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-top: 4px;
+  }
+
+  .case-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    margin-bottom: 10px;
+  }
+  .case-meta .id { color: var(--hmd-mint); }
+
+  .case-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .case-desc {
+    font-size: 14px;
+    color: var(--fg-soft);
+    max-width: 400px;
+    margin-bottom: 14px;
+  }
+
+  .case-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .case-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    color: var(--fg-soft);
+  }
+
+  .work-cta {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .work-cta .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+  }
+
+  /* ============================================ */
+  /* SERVICES                                     */
+  /* ============================================ */
+
+  .services {
+    padding-bottom: 100px;
+  }
+
+  .services-list {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 280px 80px;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: center;
+    cursor: pointer;
+    transition: padding 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 0; height: 100%;
+    background: var(--hmd-mint);
+    transition: width 0.4s ease;
+  }
+
+  .service-row:hover {
+    padding-left: 24px;
+  }
+  .service-row:hover::before { width: 4px; }
+
+  .service-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--hmd-mint);
+  }
+
+  .service-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .service-name .en {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: 8px;
+  }
+
+  .service-spec {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    line-height: 1.5;
+  }
+  .service-spec .key { color: var(--hmd-mint); }
+
+  .service-arrow {
+    text-align: right;
+    font-family: 'Archivo', sans-serif;
+    font-size: 24px;
+    color: var(--fg-mute);
+    transition: all 0.3s;
+  }
+  .service-row:hover .service-arrow {
+    color: var(--hmd-mint);
+    transform: translateX(8px);
+  }
+
+  /* ============================================ */
+  /* PROCESS                                      */
+  /* ============================================ */
+
+  .process {
+    padding-bottom: 120px;
+    background: var(--bg-warm);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    margin-top: 60px;
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  .step {
+    border-top: 2px solid var(--hmd-mint);
+    padding-top: 24px;
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 16px;
+  }
+
+  .step-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .step-name .en {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--fg-soft);
+    line-height: 1.55;
+    margin-top: 16px;
+  }
+
+  .step-deliverables {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .step-deliverables .item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    padding: 3px 6px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ============================================ */
+  /* STUDIO / BROTHERS                            */
+  /* ============================================ */
+
+  .studio {
+    padding-bottom: 120px;
+  }
+
+  .studio-intro {
+    grid-column: 1 / 9;
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    text-transform: uppercase;
+    margin-bottom: 80px;
+    max-width: 900px;
+  }
+  .studio-intro .accent { color: var(--hmd-mint); }
+  .studio-intro .gold { color: var(--hmd-gold); }
+
+  .brothers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .person {
+    border: 1px solid var(--rule-strong);
+    padding: 32px;
+    border-radius: 4px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .person:hover { border-color: var(--hmd-mint); }
+
+  .person-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+
+  .person-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+  }
+
+  .person-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .person-status .dot {
+    width: 6px; height: 6px;
+    background: var(--hmd-mint);
+    border-radius: 50%;
+  }
+
+  .person-portrait {
+    aspect-ratio: 1;
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .person-portrait::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18,218,134,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,218,134,0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .person-portrait .initials {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: 96px;
+    color: var(--fg);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    z-index: 2;
+    position: relative;
+  }
+  .person-portrait .initials .accent { color: var(--hmd-mint); }
+  .person-portrait .marker {
+    position: absolute;
+    bottom: 16px; left: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    z-index: 2;
+  }
+
+  .person-name {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .person-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 20px;
+  }
+
+  .person-bio {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--fg-soft);
+    margin-bottom: 24px;
+  }
+
+  .person-skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+  }
+
+  .skill-item {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    display: flex;
+    justify-content: space-between;
+  }
+  .skill-item .yrs { color: var(--hmd-mint); font-weight: 600; }
+
+  /* ============================================ */
+  /* WRITING / BLOG                               */
+  /* ============================================ */
+
+  .writing {
+    padding-bottom: 120px;
+  }
+
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .article {
+    border: 1px solid var(--rule);
+    padding: 28px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .article:hover {
+    border-color: var(--hmd-mint);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--hmd-mint);
+  }
+
+  .article-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    color: var(--fg-mute);
+  }
+  .article-meta .cat { color: var(--hmd-mint); }
+
+  .article-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    flex-grow: 1;
+  }
+
+  .article-foot {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .article-foot .read { color: var(--hmd-mint); }
+
+  /* ============================================ */
+  /* CTA                                          */
+  /* ============================================ */
+
+  .cta {
+    padding: 140px 48px;
+    background: var(--hmd-navy);
+    color: var(--hmd-cream);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(18,218,134,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,218,134,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .cta-inner { position: relative; z-index: 2; }
+
+  .cta-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cta-eyebrow::before, .cta-eyebrow::after {
+    content: ''; width: 24px; height: 1px; background: var(--hmd-mint);
+  }
+
+  .cta h2 {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 144px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .cta h2 .accent { color: var(--hmd-mint); }
+  .cta h2 .gold { color: var(--hmd-gold); }
+
+  .cta-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.6);
+    margin-bottom: 48px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .cta .btn-ghost {
+    color: var(--hmd-cream);
+    border-color: rgba(250,250,247,0.3);
+  }
+
+  /* ============================================ */
+  /* FOOTER                                       */
+  /* ============================================ */
+
+  footer {
+    padding: 60px 48px 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .logo-svg { height: 40px; width: 40px; }
+  .footer-brand .name {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: 16px 0 4px;
+    color: var(--fg);
+  }
+  .footer-brand .name span { color: var(--hmd-mint); }
+  .footer-brand .tagline {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--hmd-mint);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 8px;
+  }
+
+  .footer-col a {
+    color: var(--fg-soft);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--hmd-mint); }
+
+  .footer-meta {
+    border-top: 1px solid var(--rule);
+    padding-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+  }
+  .footer-meta .center { text-align: center; }
+  .footer-meta .right { text-align: right; }
+  .footer-meta .accent { color: var(--hmd-mint); }
+
+  /* ============================================ */
+  /* REVEAL ANIMATIONS                            */
+  /* ============================================ */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* ============================================ */
+  /* RESPONSIVE                                   */
+  /* ============================================ */
+
+  @media (max-width: 900px) {
+    body::before { display: none; }
+    nav.main-nav { padding: 14px 20px; }
+    .logo-meta { display: none; }
+    .nav-center { display: none; }
+    .nav-right { gap: 8px; }
+    .live-indicator span:not(.live-dot) { display: none; }
+    section { padding: 0 20px; }
+    .hero { padding-top: 100px; }
+    .hero-spec { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-headline, .hero-side { grid-column: 1; }
+    .hero-side { border-left: none; padding-left: 0; padding-top: 24px; border-top: 1px solid var(--rule-strong); margin-top: 40px; }
+    .hero-stats { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .section-title-block { grid-template-columns: 1fr; }
+    .section-title-block h2, .section-title-block .descriptor { grid-column: 1; }
+    .section-title-block .descriptor { border-left: none; padding-left: 0; padding-top: 16px; margin-top: 16px; border-top: 1px solid var(--rule-strong); }
+    .case-1, .case-2, .case-3, .case-4 { grid-column: 1 / 13; padding-top: 0; }
+    .service-row { grid-template-columns: 50px 1fr 50px; gap: 16px; }
+    .service-spec { display: none; }
+    .service-name { font-size: 24px; }
+    .process-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .brothers { grid-template-columns: 1fr; gap: 24px; }
+    .writing-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-brand { grid-column: 1 / 3; }
+    .footer-meta { grid-template-columns: 1fr; }
+    .footer-meta .center, .footer-meta .right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo SVG (reused) -->
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <symbol id="hmd-logo" viewBox="0 0 100 100">
+      <path class="letter" d="M19 31H13V59H19V48H28V59H34V31H28V42H19V31Z"/>
+      <path class="letter" d="M64 59V31H75C82.72 31 88 37.08 88 45C88 52.92 82.72 59 75 59H64ZM70 37H75C79.4 37 82.5 40.2 82.5 45C82.5 49.8 79.4 53 75 53H70V37Z"/>
+      <path class="letter" d="M35 31H41L48 42.5V53.5L41 42V59H35V31Z"/>
+      <path class="letter" d="M63 31H57L50 42.5V53.5L57 42V59H63V31Z"/>
+      <path d="M42.5 47.5L48.5 57L49 35L49.5 57L55.5 47.5V61H42.5V47.5Z" fill="#FFCD27"/>
+      <path d="M52 31C52 32.66 50.66 34 49 34C47.34 34 46 32.66 46 31C46 29.34 47.34 28 49 28C50.66 28 52 29.34 52 31Z" fill="#12DA86"/>
+      <rect x="21" y="63" width="56" height="1.5" fill="#12DA86"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============================================ -->
+<!-- NAV                                          -->
+<!-- ============================================ -->
+<nav class="main-nav">
+  <a href="#" class="logo-mark">
+    <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+    <span class="logo-meta"><strong>HMD</strong>Haukur Már Design</span>
+  </a>
+  <ul class="nav-center">
+    <li><a href="#work">Verkefni</a></li>
+    <li><a href="#services">Þjónusta</a></li>
+    <li><a href="#process">Ferli</a></li>
+    <li><a href="#studio">Stofa</a></li>
+    <li><a href="#contact">Samband</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="live-indicator">
+      <span class="live-dot"></span>
+      <span>Tek á móti verkefnum</span>
+    </span>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+      <span id="theme-icon">◐</span>
+    </button>
+    <button class="lang-pill" onclick="alert('Language toggle — wire up in production')"><span class="active">IS</span> / EN</button>
+  </div>
+</nav>
+
+<!-- ============================================ -->
+<!-- HERO                                         -->
+<!-- ============================================ -->
+<section class="hero">
+  <div class="hero-spec">
+    <div class="spec-item">
+      <span class="spec-label">// LOCATION</span>
+      <span class="spec-value">64.1466° N · 21.9426° W</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// LOCAL TIME</span>
+      <span class="spec-value live"><span class="live-dot"></span><span id="local-time">--:--</span> GMT</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// HEADCOUNT</span>
+      <span class="spec-value">02 · Bræður</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">// LIGHTHOUSE</span>
+      <span class="spec-value">100 / 100 / 100 / 100</span>
+    </div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-headline">
+      <div class="hero-bracket">Index 01 — Studio</div>
+      <h1>
+        Stafræn <span class="accent">smíði</span><br>
+        fyrir alvöru<br>
+        <span class="gold">verkefni.</span>
+      </h1>
+      <div class="hero-en">Digital craft for serious work · Reykjavík · Established XXXX</div>
+    </div>
+    <div class="hero-side">
+      <div class="side-label">// Brief</div>
+      <div class="side-content">
+        Tveir bræður í Reykjavík. Vefhönnun, þróun, leitarvélabestun og merkjasköpun fyrir fyrirtæki sem þurfa raunverulega lausn — ekki sniðmát.<br><br>
+        16 ár af forritunarreynslu. Áratugur af hönnun. Engir milliliðir.
+      </div>
+      <a href="#contact" class="btn">Hefja samtal →</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-block">
+      <div class="stat-label">// Verkefni / Projects</div>
+      <div class="stat-num">100<span class="small">+</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">// Ár í faginu / Years</div>
+      <div class="stat-num">16<span class="accent">+</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">// Meðal Lighthouse</div>
+      <div class="stat-num"><span class="accent">98</span></div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-label">// Tungumál / Languages</div>
+      <div class="stat-num">02<span class="small"> · IS/EN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- WORK                                         -->
+<!-- ============================================ -->
+<section id="work" class="work">
+  <div class="section-head">
+    <div class="section-spec-strip">
+      <span><span class="num">// 02</span> Selected Work</span>
+      <span class="center">Verkefni · Recent Engagements</span>
+      <span class="right">04 of 32 displayed</span>
+    </div>
+
+    <div class="section-title-block">
+      <h2 class="reveal">Verk sem <span class="accent">tala</span> fyrir <span class="gold">sig.</span></h2>
+      <div class="descriptor reveal">
+        <span class="label">// Filter</span>
+        Heildstæð verkefni — frá fyrstu hugmynd að lokafrágangi. Sjáið hraðamælingar, leitarvélabestun og hönnunarferli í hverju verki.
+      </div>
+    </div>
+  </div>
+
+  <div class="work-grid">
+    <a href="#" class="case case-1 reveal">
+      <div class="case-thumb thumb-fintech">
+        <div class="top">
+          <span>NORÐ-001 / FINTECH</span>
+          <span class="ticker">▲ +428%</span>
+        </div>
+        <div class="chart">
+          <div class="bar" style="height:20%"></div>
+          <div class="bar" style="height:32%"></div>
+          <div class="bar" style="height:28%"></div>
+          <div class="bar" style="height:48%"></div>
+          <div class="bar" style="height:55%"></div>
+          <div class="bar tall" style="height:72%"></div>
+          <div class="bar tall" style="height:88%"></div>
+          <div class="bar tall" style="height:100%"></div>
+        </div>
+        <div class="big-num">+<span class="pct">428%</span><br>traffic</div>
+      </div>
+      <div class="case-meta">
+        <span class="id">[ V/01 ]</span>
+        <span>2024 · 12 mán</span>
+      </div>
+      <div class="case-title">Norðurljós Capital</div>
+      <div class="case-desc">Endurbygging frá grunni fyrir íslenskt fjármálafyrirtæki. PageSpeed úr 42 í 100. Lífræn umferð fjórfaldaðist á 12 mánuðum.</div>
+      <div class="case-tags">
+        <span class="case-tag">Vefhönnun</span>
+        <span class="case-tag">Þróun</span>
+        <span class="case-tag">SEO</span>
+        <span class="case-tag">CMS</span>
+      </div>
+    </a>
+
+    <a href="#" class="case case-2 reveal">
+      <div class="case-thumb thumb-brewery">
+        <div>
+          <div class="word">ELDFJALL<br>BRUGGHÚS</div>
+          <div class="deco"></div>
+          <div class="sub">Reykjavík · Est. 2024</div>
+        </div>
+      </div>
+      <div class="case-meta">
+        <span class="id">[ V/02 ]</span>
+        <span>2024 · Brand</span>
+      </div>
+      <div class="case-title">Eldfjall Brugghús</div>
+      <div class="case-desc">Heildstæð merkjasköpun fyrir handverksbrugghús. Lógó, umbúðir, hönnunarkerfi og sérsniðin verslun frá grunni.</div>
+      <div class="case-tags">
+        <span class="case-tag">Brand</span>
+        <span class="case-tag">Lógó</span>
+        <span class="case-tag">E-commerce</span>
+      </div>
+    </a>
+
+    <a href="#" class="case case-3 reveal">
+      <div class="case-thumb thumb-tourism">
+        <div>
+          <div class="browser-bar">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="badge">// LIVE</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <div class="num"><span class="mint">2.4M</span></div>
+            <div class="lbl">Annual visits</div>
+          </div>
+          <div class="stat-cell">
+            <div class="num">47</div>
+            <div class="lbl">Top-3 keywords</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-meta">
+        <span class="id">[ V/03 ]</span>
+        <span>2023–2024</span>
+      </div>
+      <div class="case-title">Reykjavík Adventures</div>
+      <div class="case-desc">Sérsniðið CMS, þrítyngd vefsíða og innihaldsstefna fyrir ferðaþjónustu. 2.4M heimsóknir á ári. 47 lykilorð í topp 3 á Google.</div>
+      <div class="case-tags">
+        <span class="case-tag">Custom CMS</span>
+        <span class="case-tag">SEO</span>
+        <span class="case-tag">i18n</span>
+      </div>
+    </a>
+
+    <a href="#" class="case case-4 reveal">
+      <div class="case-thumb thumb-arch">
+        <div>
+          <div class="word">Fjörður<br>Architects</div>
+          <div class="sub">// Built portfolio</div>
+        </div>
+        <div class="meta-block">
+          <div>
+            // PROJECTS
+            <strong>32</strong>
+          </div>
+          <div>
+            // AWARDS
+            <strong>05</strong>
+          </div>
+        </div>
+      </div>
+      <div class="case-meta">
+        <span class="id">[ V/04 ]</span>
+        <span>2023 · Portfolio</span>
+      </div>
+      <div class="case-title">Fjörður Architects</div>
+      <div class="case-desc">Premium portfolio fyrir arkitektastofu. Hröð síða þrátt fyrir þungar myndir. Sérsniðin myndastýring og hönnunarkerfi.</div>
+      <div class="case-tags">
+        <span class="case-tag">Portfolio</span>
+        <span class="case-tag">Performance</span>
+        <span class="case-tag">Design system</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="work-cta">
+    <span class="label">// 04 verkefni · 28 í safni</span>
+    <a href="#" class="btn btn-ghost">Skoða öll verkefni →</a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SERVICES                                     -->
+<!-- ============================================ -->
+<section id="services" class="services">
+  <div class="section-head">
+    <div class="section-spec-strip">
+      <span><span class="num">// 03</span> Services</span>
+      <span class="center">Þjónusta · 06 disciplines</span>
+      <span class="right">All in-house</span>
+    </div>
+
+    <div class="section-title-block">
+      <h2 class="reveal">Allt sem þarf, <span class="accent">ekkert</span> sem ekki þarf.</h2>
+      <div class="descriptor reveal">
+        <span class="label">// Specification</span>
+        Sex þjónustugreinar, allar unnar í höfn af okkur — án milliliða eða undirverktaka. Sérhver lína er flokkuð og verðmetin sérstaklega.
+      </div>
+    </div>
+  </div>
+
+  <div class="services-list">
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/01 ]</div>
+      <div class="service-name">Vefhönnun &amp; þróun<span class="en">// Web design &amp; development</span></div>
+      <div class="service-spec"><span class="key">Lighthouse:</span> 100 · <span class="key">Stack:</span> Astro/Custom CMS</div>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/02 ]</div>
+      <div class="service-name">Leitarvélabestun<span class="en">// Search engine optimization</span></div>
+      <div class="service-spec"><span class="key">Type:</span> Technical · Content · Local</div>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/03 ]</div>
+      <div class="service-name">Merkjasköpun<span class="en">// Brand identity</span></div>
+      <div class="service-spec"><span class="key">Output:</span> Logo · Guide · Full system</div>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/04 ]</div>
+      <div class="service-name">Sérsniðin kerfi<span class="en">// Custom CMS &amp; admin</span></div>
+      <div class="service-spec"><span class="key">Built:</span> From scratch · No WordPress</div>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/05 ]</div>
+      <div class="service-name">Grafísk hönnun<span class="en">// Graphic design &amp; motion</span></div>
+      <div class="service-spec"><span class="key">Scope:</span> Print · Digital · Animation</div>
+      <div class="service-arrow">→</div>
+    </a>
+    <a href="#" class="service-row">
+      <div class="service-id">[ S/06 ]</div>
+      <div class="service-name">Vefumsjón<span class="en">// Maintenance &amp; care</span></div>
+      <div class="service-spec"><span class="key">Plans:</span> Monthly · Quarterly · Ad-hoc</div>
+      <div class="service-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PROCESS                                      -->
+<!-- ============================================ -->
+<section id="process" class="process">
+  <div class="section-head">
+    <div class="section-spec-strip">
+      <span><span class="num">// 04</span> Process</span>
+      <span class="center">Ferli · 04 stages</span>
+      <span class="right">Average duration: 8–14 weeks</span>
+    </div>
+
+    <div class="section-title-block">
+      <h2 class="reveal">Hvernig <span class="accent">við</span> vinnum.</h2>
+      <div class="descriptor reveal">
+        <span class="label">// Methodology</span>
+        Sama ferli í hverju verkefni. Engin undantekning, engin yfirlæti — bara reynslu-prófuð aðferð sem skilar fyrirsjáanlegum árangri.
+      </div>
+    </div>
+  </div>
+
+  <div class="process-grid">
+    <div class="step reveal">
+      <div class="step-num">// Step 01</div>
+      <div class="step-name">Kynning<span class="en">Discovery</span></div>
+      <div class="step-desc">Við hittum þig, hlustum og spyrjum þar til við skiljum verkið. Markmið, áhorfendur, samkeppni, mælikvarðar. Þú færð ekki kynningarbækling — þú færð skýringaskjal.</div>
+      <div class="step-deliverables">
+        <span class="item">Brief</span>
+        <span class="item">Audit</span>
+        <span class="item">Strategy</span>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 02</div>
+      <div class="step-name">Hönnun<span class="en">Design</span></div>
+      <div class="step-desc">Skissur, hugmyndahönnun, hönnunarkerfi. Endurtekið þar til það virkar — ekki þar til það lítur vel út.</div>
+      <div class="step-deliverables">
+        <span class="item">Wireframes</span>
+        <span class="item">Mockups</span>
+        <span class="item">System</span>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 03</div>
+      <div class="step-name">Smíði<span class="en">Build</span></div>
+      <div class="step-desc">Smíðað frá grunni með áherslu á hraða, aðgengi og leitarvélabestun. Þú sérð framvinduna í rauntíma — ekki bara fundargerðir.</div>
+      <div class="step-deliverables">
+        <span class="item">Code</span>
+        <span class="item">CMS</span>
+        <span class="item">QA</span>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">// Step 04</div>
+      <div class="step-name">Útgáfa<span class="en">Launch</span></div>
+      <div class="step-desc">Útgáfa, leitarvélabestun, mælikvarðar settir upp. Vefurinn heldur áfram að bæta sig út frá raungögnum — vinnan endar ekki á útgáfudegi.</div>
+      <div class="step-deliverables">
+        <span class="item">Deploy</span>
+        <span class="item">SEO</span>
+        <span class="item">Optimize</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- STUDIO / BROTHERS                            -->
+<!-- ============================================ -->
+<section id="studio" class="studio">
+  <div class="section-head">
+    <div class="section-spec-strip">
+      <span><span class="num">// 05</span> Studio</span>
+      <span class="center">Stofa · 02 brothers</span>
+      <span class="right">Reykjavík, IS</span>
+    </div>
+
+    <p class="studio-intro reveal">
+      Tveir bræður. Tvö handverk.<br>
+      <span class="accent">Ein</span> stofa, <span class="gold">enginn</span> milliliður.
+    </p>
+  </div>
+
+  <div class="brothers">
+    <div class="person reveal">
+      <div class="person-header">
+        <span class="person-id">[ P/01 — DESIGNER ]</span>
+        <span class="person-status"><span class="dot"></span>Available</span>
+      </div>
+      <div class="person-portrait">
+        <div class="initials">H<span class="accent">M</span>K</div>
+        <div class="marker">// Photo placeholder</div>
+      </div>
+      <h3 class="person-name">Haukur Már<br>Karlsson</h3>
+      <div class="person-role">// Web · Design · SEO · Brand</div>
+      <p class="person-bio">
+        Hönnuður og leitarvélabestunarmaður með áratugar reynslu. Sér um sjónrænt mál stofunnar — vefi, merki, grafík — og leitarvélabestun frá grunni.
+      </p>
+      <div class="person-skills">
+        <div class="skill-item"><span>Web design</span><span class="yrs">10+ yrs</span></div>
+        <div class="skill-item"><span>Graphic design</span><span class="yrs">12+ yrs</span></div>
+        <div class="skill-item"><span>SEO</span><span class="yrs">8+ yrs</span></div>
+        <div class="skill-item"><span>Brand identity</span><span class="yrs">10+ yrs</span></div>
+      </div>
+    </div>
+    <div class="person reveal">
+      <div class="person-header">
+        <span class="person-id">[ P/02 — DEVELOPER ]</span>
+        <span class="person-status"><span class="dot"></span>Available</span>
+      </div>
+      <div class="person-portrait">
+        <div class="initials">K<span class="accent">J</span>K</div>
+        <div class="marker">// Photo placeholder</div>
+      </div>
+      <h3 class="person-name">Karl Jóhann<br>Karlsson</h3>
+      <div class="person-role">// Code · UI · Systems · Games</div>
+      <p class="person-bio">
+        Forritari með 16 ára reynslu í forritun, viðmótsþróun og leikjaforritun. Sér um tæknilega arkitektúr stofunnar, sérsniðin kerfi og innleiðingu.
+      </p>
+      <div class="person-skills">
+        <div class="skill-item"><span>Programming</span><span class="yrs">16+ yrs</span></div>
+        <div class="skill-item"><span>UI development</span><span class="yrs">14+ yrs</span></div>
+        <div class="skill-item"><span>Custom CMS</span><span class="yrs">12+ yrs</span></div>
+        <div class="skill-item"><span>Game dev</span><span class="yrs">8+ yrs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- WRITING / BLOG                               -->
+<!-- ============================================ -->
+<section id="writing" class="writing">
+  <div class="section-head">
+    <div class="section-spec-strip">
+      <span><span class="num">// 06</span> Writing</span>
+      <span class="center">Skrifað · Build log &amp; thinking</span>
+      <span class="right">Updated weekly</span>
+    </div>
+
+    <div class="section-title-block">
+      <h2 class="reveal">Skrif og <span class="accent">athuganir.</span></h2>
+      <div class="descriptor reveal">
+        <span class="label">// Index</span>
+        Greinar um vefhönnun, leitarvélabestun og iðnaðinn. Hugsanir okkar, raunveruleg gögn, engin kynningarhrúga.
+      </div>
+    </div>
+  </div>
+
+  <div class="writing-grid">
+    <a href="#" class="article reveal">
+      <div class="article-meta">
+        <span class="cat">// SEO</span>
+        <span>2026-01-15</span>
+      </div>
+      <h3 class="article-title">Hvað kostar hæg vefsíða árið 2026? Raunkostnaðir í íslenskum krónum.</h3>
+      <div class="article-foot">
+        <span>HMK · 8 min</span>
+        <span class="read">Read →</span>
+      </div>
+    </a>
+    <a href="#" class="article reveal">
+      <div class="article-meta">
+        <span class="cat">// CMS</span>
+        <span>2026-01-08</span>
+      </div>
+      <h3 class="article-title">Af hverju við notum ekki WordPress (og hvenær þú ættir samt að gera það).</h3>
+      <div class="article-foot">
+        <span>KJK · 12 min</span>
+        <span class="read">Read →</span>
+      </div>
+    </a>
+    <a href="#" class="article reveal">
+      <div class="article-meta">
+        <span class="cat">// SEO</span>
+        <span>2025-12-22</span>
+      </div>
+      <h3 class="article-title">Leitarvélabestun fyrir íslenskan markað — hvar Google er öðruvísi.</h3>
+      <div class="article-foot">
+        <span>HMK · 15 min</span>
+        <span class="read">Read →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CTA                                          -->
+<!-- ============================================ -->
+<section id="contact" class="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Hefjum samtal</div>
+    <h2>Eigum við að<br><span class="accent">byggja</span> <span class="gold">eitthvað?</span></h2>
+    <p class="cta-sub">// Tveggja manna stofa · ný verkefni á 6–12 vikna fresti</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn">Bóka fund →</a>
+      <a href="#" class="btn btn-ghost">hello@hmd.is</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FOOTER                                       -->
+<!-- ============================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="logo-svg"><use href="#hmd-logo"/></svg>
+      <div class="name">HMD<span>.</span></div>
+      <div class="tagline">Haukur Már Design — Stafræn smíði fyrir alvöru verkefni. Reykjavík, Ísland.</div>
+    </div>
+    <div class="footer-col">
+      <h4>// Navigate</h4>
+      <ul>
+        <li><a href="#work">Verkefni</a></li>
+        <li><a href="#services">Þjónusta</a></li>
+        <li><a href="#process">Ferli</a></li>
+        <li><a href="#studio">Stofa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Services</h4>
+      <ul>
+        <li><a href="#">Vefhönnun</a></li>
+        <li><a href="#">SEO</a></li>
+        <li><a href="#">Brand</a></li>
+        <li><a href="#">Custom CMS</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Connect</h4>
+      <ul>
+        <li><a href="mailto:hello@hmd.is">hello@hmd.is</a></li>
+        <li><a href="tel:+354">+354 xxx xxxx</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>// Studio</h4>
+      <ul>
+        <li><a href="#">Reykjavík, IS</a></li>
+        <li><a href="#">64.1466° N</a></li>
+        <li><a href="#">21.9426° W</a></li>
+        <li><a href="#">By appointment</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <span>© 2026 HMD <span class="accent">/</span> All rights reserved.</span>
+    <span class="center">// Designed &amp; built in Reykjavík</span>
+    <span class="right">Lighthouse <span class="accent">100/100</span> · Carbon-aware</span>
+  </div>
+</footer>
+
+<script>
+  // === THEME TOGGLE ===
+  function getInitialTheme() {
+    // Respect system preference by default
+    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-icon').textContent = theme === 'dark' ? '◐' : '◑';
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || getInitialTheme();
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  }
+
+  // Initialize
+  applyTheme(getInitialTheme());
+
+  // Watch for system preference changes
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+    applyTheme(e.matches ? 'light' : 'dark');
+  });
+
+  // === LIVE TIME CLOCK (Reykjavík) ===
+  function updateTime() {
+    const t = new Intl.DateTimeFormat('is-IS', {
+      timeZone: 'Atlantic/Reykjavik',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).format(new Date());
+    const el = document.getElementById('local-time');
+    if (el) el.textContent = t;
+  }
+  updateTime();
+  setInterval(updateTime, 30000);
+
+  // === SCROLL REVEAL ===
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -10% 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

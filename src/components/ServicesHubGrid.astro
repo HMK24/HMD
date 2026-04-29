@@ -1,0 +1,186 @@
+---
+import { SERVICES, getServicePath, type Language } from "@data/site";
+
+/**
+ * ServicesHubGrid — full listing of all 6 services for the service hub pages.
+ * Documented in docs/component-patterns.md §17.
+ *
+ * Distinct from <OtherServices> (§16): this is the primary content of the hub
+ * page, not a footer-style "go elsewhere" grid. Each row shows id, name,
+ * brief description, and an arrow. Hover slides the row right with a mint accent line.
+ */
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+
+// Briefs taken from each service's copy file (the Hero "Brief" line).
+// Source of truth: docs/copy/services/*.md
+const briefs: Record<string, { is: string; en: string }> = {
+  vefhonnun: {
+    is: "Hönnuð frá grunni fyrir hraða, aðgengi og leitarvélar. Sérsniðið CMS sem þú átt, engin WordPress áskrift, engin lock-in.",
+    en: "Designed from scratch for speed, accessibility, and search engines. Custom CMS you own — no WordPress subscription, no lock-in.",
+  },
+  seo: {
+    is: "Tæknilegt SEO, lykilorðagreining, innihaldsstefna. Mánaðarlegar skýrslur með raungögnum úr Search Console, ekki vanity metrics.",
+    en: "Technical SEO, keyword research, content strategy. Monthly reports with real data from Search Console — not vanity metrics.",
+  },
+  brand: {
+    is: "Heildstæð vörumerki frá stefnu til sjónræns kerfis. Lógó, litir, leturgerðir, ljósmyndun, og brand bók sem teymið þitt notar raunverulega.",
+    en: "Complete brand identities from strategy to visual system. Logo, colors, typography, photography, and a brand book your team actually uses.",
+  },
+  cms: {
+    is: "Vefkerfi sem eru sniðin að þínu efni, ekki almenn CMS sem reyna að þjóna öllum. Karl byggir, þú átt kóðann.",
+    en: "Web systems tailored to your content — not generic CMSs trying to serve everyone. Karl builds, you own the code.",
+  },
+  grafisk: {
+    is: "Hönnun fyrir prent, stafræna miðla, samfélagsmiðla, og hvert annað þar sem brand-ið þitt birtist. Sömu hendur sem byggðu brand, hanna efni.",
+    en: "Design for print, digital media, social, and anywhere else your brand appears. The same hands that built your brand design your content.",
+  },
+  vefumsjon: {
+    is: "Mánaðarleg umsjón fyrir vefi sem þurfa að virka. Uppfærslur, öryggismonitoring, performance fix-anir, og incident response þegar eitthvað brotnar.",
+    en: "Monthly care for sites that need to keep working. Updates, security monitoring, performance fixes, and incident response when something breaks.",
+  },
+};
+
+const arrowLabel = lang === "is" ? "Skoða þjónustu" : "View service";
+---
+
+<div class="services-hub-grid">
+  {SERVICES.map((service) => {
+    const name = lang === "is" ? service.name : service.nameEn;
+    const brief = briefs[service.slug][lang];
+    const href = getServicePath(lang, service);
+    const enSubtitle = lang === "is" ? service.nameEn : service.name;
+
+    return (
+      <a href={href} class="hub-row">
+        <div class="hub-id">[ {service.id} ]</div>
+        <div class="hub-name">
+          {name}
+          <span class="en">// {enSubtitle}</span>
+        </div>
+        <p class="hub-brief">{brief}</p>
+        <div class="hub-arrow" aria-label={arrowLabel}>→</div>
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .services-hub-grid {
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .hub-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr 60px;
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: padding-left 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .hub-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background: var(--hmd-mint);
+    transition: width 0.4s ease;
+  }
+
+  .hub-row:hover {
+    padding-left: var(--space-6);
+  }
+  .hub-row:hover::before {
+    width: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-row,
+    .hub-row::before {
+      transition: none;
+    }
+  }
+
+  .hub-id {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    color: var(--hmd-mint);
+    padding-top: 6px;
+  }
+
+  .hub-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .hub-name .en {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+    margin-top: var(--space-2);
+    text-transform: uppercase;
+  }
+
+  .hub-brief {
+    font-size: var(--type-body-sm);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    max-width: 60ch;
+  }
+
+  .hub-arrow {
+    text-align: right;
+    font-family: var(--font-sans);
+    font-size: 24px;
+    color: var(--fg-mute);
+    transition: color var(--duration-base), transform var(--duration-base);
+    padding-top: 4px;
+  }
+
+  .hub-row:hover .hub-arrow {
+    color: var(--hmd-mint);
+    transform: translateX(8px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hub-row:hover .hub-arrow {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hub-row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      padding: var(--space-6) 0;
+    }
+    .hub-id {
+      padding-top: 0;
+    }
+    .hub-arrow {
+      display: none;
+    }
+  }
+</style>

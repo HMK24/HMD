@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    "astro-build.astro-vscode",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "streetsidesoftware.code-spell-checker",
+    "streetsidesoftware.code-spell-checker-icelandic",
+    "gruntfuggly.todo-tree",
+    "yzhang.markdown-all-in-one",
+    "bierner.markdown-mermaid",
+    "shd101wyy.markdown-preview-enhanced",
+    "antfu.iconify",
+    "antfu.unocss",
+    "wix.vscode-import-cost",
+    "ms-vscode.vscode-typescript-next",
+    "anthropic.claude-code"
+  ]
+}

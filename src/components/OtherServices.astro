@@ -1,0 +1,106 @@
+---
+import { SERVICES, getServicePath, type Language } from "@data/site";
+
+/**
+ * OtherServices — 5-column grid of links to other service pages.
+ * Documented in docs/component-patterns.md §16.
+ *
+ * Pass the current service slug to exclude (so it doesn't link to itself).
+ * Component automatically pulls 5 other services from SERVICES catalogue.
+ */
+
+interface Props {
+  lang: Language;
+  /** Current service slug (IS) to exclude, e.g. "seo". Pass null on non-service pages. */
+  currentSlug?: string | null;
+}
+
+const { lang, currentSlug = null } = Astro.props;
+
+// Filter out the current service. If currentSlug is null, show all 6.
+// If a service is excluded, we end up with 5; otherwise 6.
+const otherServices = SERVICES.filter((s) => s.slug !== currentSlug);
+
+const enPrefix = lang === "is" ? "// " : "// ";
+---
+
+<div class:list={["other-services-grid", { "six-col": otherServices.length === 6 }]}>
+  {otherServices.map((service) => (
+    <a href={getServicePath(lang, service)} class="other-service">
+      <span class="id">[ {service.id} ]</span>
+      <span class="name">{lang === "is" ? service.name : service.nameEn}</span>
+      <span class="en">{enPrefix}{service.short}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .other-services-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+  }
+
+  .other-services-grid.six-col {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .other-service {
+    text-decoration: none;
+    color: inherit;
+    padding: var(--space-6) var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-base);
+    transition: all var(--duration-base);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .other-service:hover {
+    border-color: var(--hmd-mint);
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .other-service:hover {
+      transform: none;
+    }
+  }
+
+  .id {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    color: var(--hmd-mint);
+  }
+
+  .name {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: var(--fg);
+  }
+
+  .en {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .other-services-grid,
+    .other-services-grid.six-col {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+import { SITE, SERVICES, getServicePath, localizedPath, type Language } from "@data/site";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+
+const labels = lang === "is"
+  ? {
+      navigate: "// Navigate",
+      services: "// Services",
+      connect: "// Connect",
+      studio: "// Studio",
+      copyright: "Allur réttur áskilinn",
+      crafted: "// Hannað & smíðað í Reykjavík",
+      perf: "Lighthouse",
+      tagline: SITE.tagline,
+      city: "Reykjavík, IS",
+      appointment: "Eftir samkomulagi",
+      navWork: "Verkefni",
+      navServices: "Þjónusta",
+      navProcess: "Ferli",
+      navStudio: "Stofa",
+    }
+  : {
+      navigate: "// Navigate",
+      services: "// Services",
+      connect: "// Connect",
+      studio: "// Studio",
+      copyright: "All rights reserved",
+      crafted: "// Designed & built in Reykjavík",
+      perf: "Lighthouse",
+      tagline: SITE.taglineEn,
+      city: "Reykjavík, IS",
+      appointment: "By appointment",
+      navWork: "Work",
+      navServices: "Services",
+      navProcess: "Process",
+      navStudio: "Studio",
+    };
+
+const navPath = (path: string, pathEn: string) => localizedPath(lang, lang === "is" ? path : pathEn);
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="logo-svg" aria-hidden="true"><use href="#hmd-logo" /></svg>
+      <div class="name">{SITE.name}<span>.</span></div>
+      <p class="tagline">{SITE.fullName} — {labels.tagline}. Reykjavík, Ísland.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>{labels.navigate}</h4>
+      <ul>
+        <li><a href={navPath("verkefni", "work")}>{labels.navWork}</a></li>
+        <li><a href={navPath("thjonusta", "services")}>{labels.navServices}</a></li>
+        <li><a href={navPath("ferli", "process")}>{labels.navProcess}</a></li>
+        <li><a href={navPath("stofa", "studio")}>{labels.navStudio}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{labels.services}</h4>
+      <ul>
+        {SERVICES.slice(0, 4).map((service) => (
+          <li>
+            <a href={getServicePath(lang, service)}>
+              {lang === "is" ? service.name : service.nameEn}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{labels.connect}</h4>
+      <ul>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a href={`tel:${SITE.phone}`}>{SITE.phone} xxx xxxx</a></li>
+        <li><a href={SITE.social.linkedin} rel="noopener">LinkedIn</a></li>
+        <li><a href={SITE.social.instagram} rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{labels.studio}</h4>
+      <ul>
+        <li><span>{labels.city}</span></li>
+        <li><span>{SITE.location.coords.lat}° N</span></li>
+        <li><span>{Math.abs(SITE.location.coords.lng)}° W</span></li>
+        <li><span>{labels.appointment}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-meta">
+    <span>© {year} {SITE.name} <span class="accent">/</span> {labels.copyright}.</span>
+    <span class="center">{labels.crafted}</span>
+    <span class="right">{labels.perf} <span class="accent">100/100</span> · Carbon-aware</span>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 60px var(--space-12) 32px;
+    background: var(--bg);
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    position: relative;
+    z-index: var(--z-base);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: var(--space-8);
+    margin-bottom: var(--space-12);
+  }
+
+  .footer-brand .logo-svg {
+    height: 40px;
+    width: 40px;
+  }
+
+  .footer-brand .name {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin: var(--space-4) 0 var(--space-1);
+    color: var(--fg);
+  }
+
+  .footer-brand .name span {
+    color: var(--hmd-mint);
+  }
+
+  .footer-brand .tagline {
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    line-height: 1.6;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-col li {
+    margin-bottom: var(--space-2);
+  }
+
+  .footer-col a,
+  .footer-col span {
+    color: var(--fg-soft);
+    text-decoration: none;
+    font-size: var(--type-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color var(--duration-fast);
+  }
+
+  .footer-col a:hover {
+    color: var(--hmd-mint);
+  }
+
+  .footer-meta {
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-6);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: var(--space-4);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+  }
+
+  .footer-meta .center {
+    text-align: center;
+  }
+
+  .footer-meta .right {
+    text-align: right;
+  }
+
+  .footer-meta .accent {
+    color: var(--hmd-mint);
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    footer {
+      padding: 40px var(--space-5) 24px;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .footer-brand {
+      grid-column: 1 / 3;
+    }
+    .footer-meta {
+      grid-template-columns: 1fr;
+    }
+    .footer-meta .center,
+    .footer-meta .right {
+      text-align: left;
+    }
+  }
+</style>

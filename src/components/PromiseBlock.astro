@@ -1,0 +1,93 @@
+---
+/**
+ * PromiseBlock — 2fr+1fr grid: content on left, visual element on right.
+ * Documented in docs/component-patterns.md §9.
+ *
+ * The right side is a slot, so you can pass either ScoreTile group, mock report,
+ * or any other visual element.
+ */
+
+interface Props {
+  /** "// REPORTING PROMISE" or "// PERFORMANCE PROMISE" */
+  label: string;
+  /** Heading HTML, may contain <span class="accent"> */
+  heading: string;
+  /** Body paragraph HTML */
+  body: string;
+}
+
+const { label, heading, body } = Astro.props;
+---
+
+<div class="promise-block reveal">
+  <div class="promise-content">
+    <div class="label">{label}</div>
+    <h3 set:html={heading} />
+    <p><Fragment set:html={body} /></p>
+  </div>
+  <div class="promise-visual">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .promise-block {
+    margin-top: var(--space-16);
+    padding: var(--space-12);
+    background: var(--bg-warm);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-medium);
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-4);
+    color: var(--fg);
+  }
+
+  h3 :global(.accent) {
+    color: var(--hmd-mint);
+  }
+
+  h3 :global(.gold) {
+    color: var(--hmd-gold);
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--fg-soft);
+  }
+
+  p :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    .promise-block {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      padding: var(--space-8);
+    }
+  }
+</style>

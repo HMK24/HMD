@@ -1,0 +1,430 @@
+---
+import ServiceLayout from "@layouts/ServiceLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import MythRealityList from "@components/MythRealityList.astro";
+import ThreeLayers from "@components/ThreeLayers.astro";
+import DeepContent from "@components/DeepContent.astro";
+import ChecklistGrid from "@components/ChecklistGrid.astro";
+import PromiseBlock from "@components/PromiseBlock.astro";
+import ScoreTiles from "@components/ScoreTiles.astro";
+import MiniProcess from "@components/MiniProcess.astro";
+import RelatedCaseGrid from "@components/RelatedCaseGrid.astro";
+import RelatedCase from "@components/RelatedCase.astro";
+import EngagementGrid from "@components/EngagementGrid.astro";
+import EngagementCard from "@components/EngagementCard.astro";
+import QuoteNote from "@components/QuoteNote.astro";
+import FaqAccordion from "@components/FaqAccordion.astro";
+import OtherServices from "@components/OtherServices.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC WEB CARE SERVICE PAGE — primary, /thjonusta/vefumsjon/
+ * Copy source: docs/copy/services/vefumsjon.md
+ */
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://hmd.is/thjonusta/vefumsjon/#service",
+  name: "Vefumsjón",
+  alternateName: "Web care & maintenance",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  areaServed: ["IS", "EU", "US"],
+  serviceType: "Website maintenance",
+  description:
+    "Mánaðarleg umsjón fyrir vefi sem þurfa að virka. Monitoring, security, performance, incident response. 99.9%+ uptime SLA.",
+};
+---
+
+<ServiceLayout
+  lang="is"
+  title="Vefumsjón & viðhald · Tune-up, Standard, Premium · HMD Reykjavík"
+  description="Vefumsjón fyrir vefi sem þurfa að virka. Mánaðarleg uppfærsla, öryggismonitoring, performance optimization, og 24/7 incident response. Þrjú þjónustustig."
+  path="thjonusta/vefumsjon/"
+  pathEn="services/care/"
+  ogImage="/og/vefumsjon.jpg"
+  serviceName="Vefumsjón"
+  keywords="vefumsjón, viðhald vefsíðu, hosting Ísland, uptime monitoring, vefþjónusta áskrift, vefviðhald Reykjavík, security monitoring"
+>
+  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+
+  <Section class="service-hero">
+    <SpecStrip
+      items={[
+        { label: "// SERVICE ID", value: "S/06 — Care" },
+        { label: "// FLOKKUR", value: "Maintenance + Monitoring" },
+        { label: "// SAMVINNA", value: "Mánaðarleg áskrift" },
+        { label: "// SVARTÍMI", value: "1–4 klst" },
+        { label: "// COVERAGE", value: "24/7 monitoring", emphasis: true },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Þjónusta 06 — Care"
+      headline={`Vef<wbr/>umsjón.<span class="en">Web care &amp; maintenance</span>`}
+      brief="Mánaðarleg umsjón fyrir vefi sem þurfa að virka. Uppfærslur, öryggismonitoring, performance fix-anir, og incident response þegar eitthvað brotnar."
+      ctaLabel="Skoða þjónustustig"
+    />
+
+    <Lede text={`Vefur sem virkar í dag <span class="accent">virkar ekki í júní</span> án umsjón. <span class="gold">Engar afsakanir.</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um vefumsjón" right="Hreinskilið" />
+    <SectionHeading
+      heading={`Hvers vegna vefir <span class="accent">hrakast.</span>`}
+      intro="Vefur er ekki \"set-and-forget\". Hann er kerfi sem þarfnast eftirlits og viðhalds eins og hver önnur tæknileg uppsetning. Fyrirtæki sem hugsa annars enda með brotnar síður á versta tíma. Fjórar algengar goðsagnir."
+    />
+    <MythRealityList
+      lang="is"
+      rows={[
+        {
+          myth: "Vefurinn er útbúinn, ekkert meira að gera.",
+          realityShort: "Hver vefur þarfnast viðhalds, hvort sem þú sérð það eða ekki.",
+          realityDetail:
+            "Dependencies uppfærast, security patches koma út, hosting platforms breyta API, browsers fá nýjar útgáfur. Vefur sem situr 12 mánuði án viðhalds er vefur með opin öryggishol og líklega eitthvað brotið sem þú hefur ekki tekið eftir.",
+        },
+        {
+          myth: "Cloudflare/Vercel sjá um allt.",
+          realityShort: "Hosting er innviðir. Application-level viðhald er þitt.",
+          realityDetail:
+            "Cloudflare sér um hosting, SSL, CDN. Það sér ekki um dependencies í kóðanum, brotin form, broken links, content drift, performance regressions, eða nýjar SEO-kröfur Google. Þetta er á þér, eða einhverjum sem þú borgar fyrir.",
+        },
+        {
+          myth: "Við sjáum strax ef eitthvað brotnar.",
+          realityShort: "Vandamál sjást oft fyrst þegar viðskiptavinur kvartar.",
+          realityDetail:
+            "Vefur getur verið niðri í klukkustundir áður en einhver tekur eftir. Form geta verið brotin í daga. Greiðslukerfi getur misst transactions án að það sjáist í normal flóðum. Monitoring er ekki \"nice to have\", það er hvernig þú veist hvað er að gerast.",
+        },
+        {
+          myth: "Áskrift er bara klassísk peningagreiðsla.",
+          realityShort: "Vefumsjón áskrift er trygging gegn dýrum incidents.",
+          realityDetail:
+            "Eitt klukkustundir niðri á föstudagskvöldi á svartanótt-sölu kostar meira en árs áskrift. Áskrift kaupir þér forgangsrétt á tíma, ekki bara reglulega vinnu. Þegar eitthvað brotnar, viltu vita að einhver er tilbúinn að svara, ekki vona að einhver freelancer hafi tíma.",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Þrjú lög af umsjón" right="Monitor · Maintain · Respond" />
+    <SectionHeading
+      heading={`Þrjú lög af <span class="accent">umsjón.</span>`}
+      intro="Vefumsjón hjá HMD byggir á þremur lögum sem vinna saman. Að missa eitt þeirra þýðir að hin tvö eru ekki nóg."
+    />
+    <ThreeLayers
+      layers={[
+        {
+          name: "Monitor",
+          desc: "Uptime checks, error tracking, performance monitoring, security scanning. Þú veist alltaf hvað er að gerast.",
+        },
+        {
+          name: "Maintain",
+          desc: "Mánaðarlegar uppfærslur á dependencies, security patches, content tweaks, performance optimization. Vefurinn helst ferskur.",
+        },
+        {
+          name: "Respond",
+          desc: "Þegar eitthvað brotnar, einhver er til staðar. SLA á svartíma, sama kvöld eða innan klukkustundar eftir tier.",
+        },
+      ]}
+    />
+    <DeepContent
+      asideLabel="// Tools we use"
+      asideMeta={[
+        { label: "Uptime", value: "Better Stack" },
+        { label: "Error tracking", value: "Sentry" },
+        { label: "Performance", value: "CF Analytics" },
+        { label: "Security", value: "Snyk + CF WAF" },
+        { label: "Backups", value: "GitHub + R2" },
+        { label: "Status page", value: "Better Stack" },
+        { label: "Communication", value: "Slack + Email" },
+        { label: "On-call", value: "HMD (Premium)" },
+      ]}
+    >
+      <h3>Monitoring er <span class="accent">infrastructure,</span> ekki valkostur.</h3>
+      <p>
+        Áður en við byrjum að viðhalda vefnum, setjum við upp <strong>monitoring grunn</strong>. Better Stack athugar uptime á 30 sek fresti, Sentry skráir hverja JavaScript villu með stack trace, Cloudflare Analytics sýnir performance metrics yfir tíma. Þú færð public status page sem þú getur sýnt viðskiptavinum.
+      </p>
+      <p>
+        Þetta þýðir að þegar eitthvað gerist, þá <strong>vitum við það fyrst</strong>, ekki þú. Margar vandamál eru leyst áður en nokkur tekur eftir, og þegar viðskiptavinur kvartar getum við sagt "við erum þegar að vinna í því" með timestamps og incident report.
+      </p>
+
+      <h3>Mánaðarleg viðhald er <span class="accent">forvarnir,</span> ekki viðgerðir.</h3>
+      <p>
+        Hver mánuður inniheldur sömu rútínu: uppfæra <strong>npm dependencies</strong> (með testing), beita <strong>security patches</strong>, skoða <strong>broken links</strong> og laga þá, athuga <strong>Lighthouse scores</strong> og laga regressions, fara yfir <strong>Search Console</strong> og laga 404 errors eða indexing vandamál.
+      </p>
+      <p>
+        Þetta er ekki "fix bugs sem koma upp", heldur <strong>fyrirbyggja vandamál áður en þau gerast</strong>. Vefur sem fær mánaðarlega umsjón hefur sjaldan stór incidents, því smáu vandamálin eru lagfærð áður en þau verða stór.
+      </p>
+
+      <h3>Incident response er <span class="accent">ekki hetjuvinna,</span> hún er kerfi.</h3>
+      <p>
+        Þegar eitthvað brotnar, þá fer <strong>kerfi</strong> í gang, ekki ad-hoc panic. Monitoring skráir incident, Slack notification fer á HMD, on-call manneskja staðfestir innan SLA-tíma (1 klst Premium, 4 klst Standard), incident er skráð í Linear með öllum smáatriðum. <strong>Þú færð uppfærslu á 15 mín fresti þangað til það er lagað.</strong>
+      </p>
+      <p>
+        Eftir incident er gerður <strong>post-mortem</strong>, hvað gerðist, hvers vegna, hvernig forðast við þessu næst. Þetta verður hluti af monitoring-rules þannig að sami vandamál endurtaki sig ekki.
+      </p>
+
+      <h3>Backup og disaster recovery <span class="accent">áður en þú þarft þau.</span></h3>
+      <p>
+        Allir vefir okkar hafa <strong>tvær backup leiðir</strong>: GitHub repo (kóði) sem snapshot er teknir daglega, og database backup á R2 sem er afrituð yfir til alþjóðlegra svæða. <strong>Vefur er hægt að endurreisa frá grunni á 30 mín</strong>, ekki "við vonum að það sé backup einhvers staðar".
+      </p>
+      <p>
+        DNS records eru skjalaðir, hosting credentials eru í 1Password sem þú deilir aðgang að, og við gerum <strong>árlegt disaster recovery test</strong> til að staðfesta að allt virki. Þú vilt ekki uppgötva að backup-ið virkaði ekki þegar þú þarft það.
+      </p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Included" center="Hvað er innifalið" right="Eftir þjónustustigi" />
+    <SectionHeading
+      heading={`Hvað er <span class="accent">innifalið.</span>`}
+      intro={`Innihald þjónustunnar fer eftir hvaða <a href="#engagements">þjónustustigi</a> þú velur. Þetta er það sem er sameiginlegt hjá öllum tiers, grunnurinn sem allt vefviðhald byggir á.`}
+    />
+    <ChecklistGrid
+      blocks={[
+        {
+          category: "// Monitoring",
+          items: [
+            { item: "Uptime monitoring (30s checks)", spec: "Allir tiers", emphasis: true },
+            { item: "Error tracking (Sentry)", spec: "Allir tiers", emphasis: true },
+            { item: "Performance monitoring", spec: "Allir tiers", emphasis: true },
+            { item: "Security scanning", spec: "Allir tiers", emphasis: true },
+            { item: "Public status page", spec: "Innifalið", emphasis: true },
+            { item: "SSL expiry alerts", spec: "Sjálfvirkt" },
+          ],
+        },
+        {
+          category: "// Mánaðarlegt viðhald",
+          items: [
+            { item: "Dependency uppfærslur", spec: "Mánaðarlega", emphasis: true },
+            { item: "Security patches", spec: "Þegar á þarf" },
+            { item: "Broken links audit", spec: "Mánaðarlega" },
+            { item: "Lighthouse audit", spec: "Mánaðarlega", emphasis: true },
+            { item: "Search Console review", spec: "Mánaðarlega", emphasis: true },
+            { item: "Content tweaks", spec: "Eftir tier" },
+          ],
+        },
+        {
+          category: "// Backup & öryggi",
+          items: [
+            { item: "Daglegur GitHub snapshot", spec: "Sjálfvirkt", emphasis: true },
+            { item: "Database backup á R2", spec: "Daglega" },
+            { item: "Multi-region replication", spec: "Premium" },
+            { item: "1Password aðgangur", spec: "Innifalið", emphasis: true },
+            { item: "Disaster recovery test", spec: "Árlega" },
+            { item: "Cloudflare WAF rules", spec: "Innifalið", emphasis: true },
+          ],
+        },
+        {
+          category: "// Incident response",
+          items: [
+            { item: "Slack notification setup", spec: "Innifalið", emphasis: true },
+            { item: "SLA á svartíma", spec: "Eftir tier", emphasis: true },
+            { item: "24/7 on-call", spec: "Premium", emphasis: true },
+            { item: "Post-mortem skjölun", spec: "Hvert incident" },
+            { item: "15 mín updates á incident", spec: "Innifalið", emphasis: true },
+            { item: "Mánaðarlegar skýrslur", spec: "Allt sem gerðist" },
+          ],
+        },
+      ]}
+    />
+
+    <PromiseBlock
+      label="// SLA PROMISE"
+      heading={`<span class="accent">99.9% uptime,</span> eða þú færð endurgreitt.`}
+      body={`Allar áskriftir innihalda <strong>99.9% uptime SLA</strong>, sem þýðir minna en 8.7 klst niðurtíma á ári. Ef við náum því ekki, færðu <strong>hlutfallslega endurgreiðslu</strong>. Þetta er ekki markmið, þetta er skuldbinding sem við stöndum við.`}
+    >
+      <ScoreTiles
+        tiles={[
+          { num: "99.9%", label: "Uptime SLA" },
+          { num: "1h", label: "Premium svartími" },
+          { num: "24/7", label: "Monitoring" },
+          { num: "100%", label: "Backup verified" },
+        ]}
+      />
+    </PromiseBlock>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Process" center="Care-ferli" right="Onboarding → Monthly → Optimize → Respond" />
+    <SectionHeading heading={`Ferlið í <span class="accent">stuttu</span> máli.`} />
+    <MiniProcess
+      steps={[
+        { name: "Onboarding", time: "// Vika 1", desc: "Tæknileg úttekt á núverandi vef, monitoring uppsett, backup verified, runbook skrifaður. Þetta er einu sinni, ókeypis fyrir áskriftaraðila." },
+        { name: "Monthly run", time: "// Mánaðarlega", desc: "Dependency uppfærslur, security patches, Lighthouse audit, Search Console review, broken links fix. Mánaðarleg skýrsla með öllu sem var gert." },
+        { name: "Optimization", time: "// Quarterly", desc: "Stærri verkefni, performance refactor, SEO regression fix, accessibility audit, infrastructure review. Tími sem þú ákveður hvar á að setja." },
+        { name: "Incident", time: "// 24/7 (Premium)", desc: "Þegar eitthvað brotnar, kerfi fer í gang. SLA-tími á svartíma, 15 mín updates, post-mortem skjalað. Þú vakir ekki, við gerum það." },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Related work" center="Care verkefni" right="02 of 06 displayed" />
+    <SectionHeading heading={`Verkefni á <span class="accent">þessari</span> þjónustu.`} />
+    <RelatedCaseGrid>
+      <RelatedCase
+        id="[ V/01 ]"
+        href="/verkefni/nordurljos-capital/"
+        title="Norðurljós Capital"
+        desc="Fjárfestingafyrirtæki á Premium tier. 24/7 monitoring, 1 klst svartími, multi-region backups. Núll incidents á 14 mánuðum."
+        meta="Premium · síðan 2024"
+        thumbVariant="thumb-fintech"
+      />
+      <RelatedCase
+        id="[ V/02 ]"
+        href="/verkefni/eldfjall-brugghus/"
+        title="Eldfjall Brugghús"
+        desc="Brugghús á Standard tier. Mánaðarlegt viðhald, 4 klst svartími. 99.97% uptime á 24 mánuðum."
+        meta="Standard · síðan 2023"
+        thumbVariant="thumb-brewery"
+      />
+    </RelatedCaseGrid>
+  </Section>
+
+  <Section id="engagements">
+    <SectionSpecStrip num="06" label="Engagement types" center="Þrjú þjónustustig" right="Velja eftir þörfum" />
+    <SectionHeading
+      heading={`Þrjú <span class="accent">þjónustustig.</span>`}
+      intro="Vefumsjón er ekki einn hlutur. Það fer eftir hversu mikilvægt vefurinn er fyrir reksturinn, hversu hratt þú þarft að bregðast við incidents, og hvort þú þarft 24/7 vakningar. Hér eru þrjú tiers."
+    />
+    <EngagementGrid>
+      <EngagementCard
+        lang="is"
+        id="[ E/01 ]"
+        name="Tune-Up"
+        nameEn="One-time"
+        purpose={`Fyrir vefi sem þurfa <strong>eitt djúpt viðhald</strong> án langtímasamnings.`}
+        meta={[
+          { label: "// TÍMI", value: "1–2 vikur" },
+          { label: "// AFURÐ", value: "Lagfærður vefur", emphasis: true },
+        ]}
+        features={[
+          "Tæknileg úttekt",
+          "Allar dependencies uppfærðar",
+          "Security patches innleidd",
+          "Performance optimization",
+          "Broken links fix",
+          "SEO regression fix",
+          "Skýrsla með öllum breytingum",
+        ]}
+        ctaHref="/samband/?service=care-tuneup"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/02 ]"
+        name="Standard Care"
+        nameEn="Monthly"
+        purpose={`Fyrir flest fyrirtæki sem vilja <strong>stöðuga umsjón</strong> án að hafa tæknimann í teyminu.`}
+        meta={[
+          { label: "// TÍMI", value: "Mánaðarleg áskrift" },
+          { label: "// AFURÐ", value: "Stöðug síða", emphasis: true },
+        ]}
+        features={[
+          "Allt í Tune-Up sem grunnur",
+          "Mánaðarlegt viðhald",
+          "24/7 monitoring + alerts",
+          "4 klst svartími á incidents",
+          "Email + Slack samskipti",
+          "Mánaðarlegar skýrslur",
+          "99.9% uptime SLA",
+          "Quarterly optimization",
+        ]}
+        ctaHref="/samband/?service=care-standard"
+        featured
+        featuredBadge="// VINSÆLAST"
+      />
+      <EngagementCard
+        lang="is"
+        id="[ E/03 ]"
+        name="Premium Care"
+        nameEn="Priority"
+        purpose={`Fyrir vefi sem <strong>mega ekki vera niðri</strong>, e-verslun, fjárfestingakerfi, mission-critical apps.`}
+        meta={[
+          { label: "// TÍMI", value: "Mánaðarleg áskrift" },
+          { label: "// AFURÐ", value: "Forgangsumsjón", emphasis: true },
+        ]}
+        features={[
+          "Allt í Standard sem grunnur",
+          "1 klst svartími á incidents (24/7)",
+          "Slack + sími on-call",
+          "Multi-region backups",
+          "Quarterly disaster recovery test",
+          "Forgangur á optimization tíma",
+          "Beint aðgengi við Karl",
+          "99.95% uptime SLA",
+        ]}
+        ctaHref="/samband/?service=care-premium"
+      />
+    </EngagementGrid>
+    <QuoteNote
+      text={`Allar áskriftir hafa <span class="accent">99.9%+ uptime SLA</span> með endurgreiðslu ef við náum henni ekki. Engar bindingar lengri en 3 mánuði, þú getur sagt upp hvenær sem er. <span class="accent">Ekkert tilboð án 30 mín samtals</span>.`}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="07" label="FAQ" center="Algengar spurningar" right="08 questions" />
+    <SectionHeading heading={`Algengar <span class="accent">spurningar.</span>`} />
+    <FaqAccordion
+      items={[
+        {
+          q: "Þarf vefurinn minn að vera frá HMD til að ég kaupi care?",
+          a: "Nei. Við tökum að okkur vefumsjón á <strong>vefjum sem aðrir hafa byggt</strong>, svo lengi sem þeir eru á tækni sem við þekkjum (Astro, Next.js, Nuxt, sérsniðin Node/Python lausn). Onboarding inniheldur tæknilega úttekt þar sem við skjalfærum allt og setjum upp monitoring.",
+        },
+        {
+          q: "Get ég sagt upp áskriftinni hvenær sem er?",
+          a: "Já. <strong>Engar bindingar lengri en 3 mánuði</strong>. Eftir fyrstu 3 mánuði getur þú sagt upp með 30 daga fyrirvara. Við afhendum þér allt monitoring data, runbook, og 1Password aðgangi þannig að næsti aðili getur tekið við.",
+        },
+        {
+          q: "Hvað er munurinn á Standard og Premium?",
+          a: "<strong>Svartíminn</strong> (4 klst vs 1 klst), <strong>backup arkitektúr</strong> (single-region vs multi-region), <strong>SLA</strong> (99.9% vs 99.95%), og <strong>aðgengi</strong> (email/Slack vs Slack + sími). Premium er fyrir vefi sem <strong>tapa peningum</strong> á niðurtíma. Standard er fyrir flest annað.",
+        },
+        {
+          q: "Hvað ef vefurinn brotnar á sunnudagsmorgni?",
+          a: "Á <strong>Premium tier</strong> erum við on-call 24/7 með 1 klst svartíma, líka helgar og frí. Á <strong>Standard tier</strong> svörum við virka daga 8–22 með 4 klst svartíma, og helgar/frí á besta-effort grundvelli (oftast innan 8 klst). <strong>Tune-Up</strong> hefur engin SLA, þú þarft að panta nýtt tilboð.",
+        },
+        {
+          q: "Hvað er innifalið í \"mánaðarlegu viðhaldi\"?",
+          a: "<strong>Dependency uppfærslur</strong> (npm, pip, gem), <strong>security patches</strong>, <strong>broken links audit</strong>, <strong>Lighthouse score check</strong> með regression-fix, <strong>Search Console review</strong> með 404-fix og indexing-issues, <strong>SSL og DNS check</strong>, og <strong>backup verification</strong>. Allt skjalað í mánaðarlegri skýrslu.",
+        },
+        {
+          q: "Hvað ef ég vil breyta einhverju á vefnum?",
+          a: "<strong>Litlar breytingar</strong> (texti, mynd, ný blogg post) eru innifaldar í Standard og Premium (allt að 2 klst/mán). <strong>Stærri breytingar</strong> (ný síða, ný feature) eru sér tilboð, eða þú getur uppfært í <a href=\"/thjonusta/cms/\">Ongoing Development áskrift</a>.",
+        },
+        {
+          q: "Hvert eru gögnin mín? Get ég nálgast þau?",
+          a: "Allir <strong>monitoring tools</strong> (Better Stack, Sentry, Cloudflare) eru í þínum eigin reikningum, sem við stjórnum með aðgangi sem þú deilir. <strong>Backups</strong> eru á GitHub repo sem þú átt og R2 bucket í þínum Cloudflare reikningi. <strong>Þú átt allt</strong>, við stjórnum því fyrir þig.",
+        },
+        {
+          q: "Hvað ef HMD hættir? Eða þið eruð uppteknir?",
+          a: "Allir runbooks, credentials, og monitoring eru í <strong>1Password vault sem þú átt</strong> aðgang að. Hver vefur er skjalaður þannig að <strong>annar þróunaraðili getur tekið við</strong> án þess að byrja frá grunni. Þetta er innbyggt í okkar onboarding, ekki \"bara ef\".",
+        },
+      ]}
+    />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="08" label="Other services" center="Aðrar þjónustur" right="05 disciplines" />
+    <SectionHeading heading={`Aðrar <span class="accent">þjónustur.</span>`} />
+    <OtherServices lang="is" currentSlug="vefumsjon" />
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Tilbúin í áhyggjulausan vef?"
+    headline={`Eigum við að <span class="accent">vakta</span> <span class="gold">vefinn þinn?</span>`}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</ServiceLayout>
