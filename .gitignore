@@ -56,3 +56,6 @@ public/og/_generated/
 # Temporary
 tmp/
 *.tmp
+
+# Personal working notes (not site content)
+/projects/

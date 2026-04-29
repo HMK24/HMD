@@ -55,7 +55,7 @@ const serviceSchema = {
   serviceName="Care"
   keywords="web maintenance Iceland, website care, uptime monitoring, hosting Reykjavik, security patches, ongoing web support"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
 
   <Section class="service-hero">
     <SpecStrip
@@ -83,7 +83,7 @@ const serviceSchema = {
     <SectionSpecStrip num="01" label="The problem" center="Web maintenance myths debunked" right="Direct, no hedging" />
     <SectionHeading
       heading={`Why websites <span class="accent">decay.</span>`}
-      intro="A website isn't \"set-and-forget.\" It's a system that needs monitoring and maintenance like any other technical setup. Companies that think otherwise end up with broken sites at the worst time. Four common myths."
+      intro="A website isn't “set-and-forget.” It's a system that needs monitoring and maintenance like any other technical setup. Companies that think otherwise end up with broken sites at the worst time. Four common myths."
     />
     <MythRealityList
       lang="en"

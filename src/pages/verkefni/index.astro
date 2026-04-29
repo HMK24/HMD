@@ -1,0 +1,136 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import FilterTabs from "@components/FilterTabs.astro";
+import ProjectCard from "@components/ProjectCard.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC WORK HUB — primary, lives at /verkefni/
+ *
+ * Lists all projects from the projects content collection. Newest first.
+ * The English counterpart lives at src/pages/en/work/index.astro.
+ * See docs/language-policy.md.
+ */
+
+// Sort newest-first. Year may be a number (2024) or a "YYYY–YYYY" string —
+// extract the leading year for sort purposes.
+function leadingYear(y: number | string): number {
+  if (typeof y === "number") return y;
+  return parseInt(y.slice(0, 4), 10);
+}
+
+const allProjects = await getCollection("projects");
+const projects = allProjects.sort((a, b) => leadingYear(b.data.year) - leadingYear(a.data.year));
+
+// Spec strip metadata derived from the collection.
+const totalCount = projects.length;
+const yearsRepresented = (() => {
+  const years = projects.map((p) => leadingYear(p.data.year));
+  return `${Math.min(...years)}–${Math.max(...years)}`;
+})();
+const servicesRepresented = (() => {
+  const set = new Set<string>();
+  projects.forEach((p) => p.data.services.forEach((s) => set.add(s)));
+  return `${set.size} af 6`;
+})();
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://hmd.is/verkefni/#projects",
+  name: "Verkefni HMD",
+  itemListElement: projects.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.data.title.is,
+    url: `https://hmd.is/verkefni/${p.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  lang="is"
+  title="Verkefni · Verk sem tala fyrir sig · HMD Reykjavík"
+  description="Verkefnasafn HMD. Vefhönnun, leitarvélabestun, merkjasköpun, sérsniðin kerfi og grafísk hönnun fyrir íslensk og alþjóðleg fyrirtæki."
+  path="verkefni/"
+  pathEn="work/"
+  ogImage="/og/verkefni.jpg"
+  current="verkefni"
+>
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(itemListSchema)} />
+
+  <Section class="hub-hero">
+    <SpecStrip
+      items={[
+        { label: "// FLOKKUR", value: "Verkefnasafn" },
+        { label: "// FJÖLDI", value: `${totalCount} verkefni`, emphasis: true },
+        { label: "// ÁRABIL", value: yearsRepresented },
+        { label: "// ÞJÓNUSTUR", value: servicesRepresented },
+        { label: "// AFHENT", value: "Á tilsettum tíma" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Verkefni"
+      headline={`Verk sem<wbr/> tala<span class="en">Selected work · 2023 onward</span>`}
+      brief="Heildstæð verkefni, frá fyrstu hugmynd að lokafrágangi. Hraðamælingar, leitarvélabestun og hönnunarferli í hverju verki, skjalað."
+      ctaLabel="Skoða verkefni"
+      ctaHref="#projects"
+    />
+
+    <Lede text={`Færri verkefni, <span class="accent">dýpri vinna.</span> Hvert verk fær fulla athygli <span class="gold">beggja bræðra.</span>`} />
+  </Section>
+
+  <Section id="projects">
+    <FilterTabs lang="is" target="#projects-grid" />
+    <div id="projects-grid" class="projects-grid">
+      {projects.map((project) => <ProjectCard project={project} lang="is" />)}
+    </div>
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Hefjum samtal"
+    headline={'Eigum við að <span class="accent">byggja</span> <span class="gold">eitthvað næst?</span>'}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+    padding: 0 var(--space-12);
+  }
+
+  @media (max-width: 1100px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+      padding: 0 var(--space-5);
+    }
+    .hub-hero {
+      padding-left: var(--space-5);
+      padding-right: var(--space-5);
+    }
+  }
+</style>

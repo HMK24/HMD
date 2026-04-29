@@ -1,0 +1,184 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import TagFilterTabs from "@components/TagFilterTabs.astro";
+import PostCard from "@components/PostCard.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇮🇸 ICELANDIC JOURNAL HUB — primary, lives at /skrif/
+ *
+ * Lists all IS posts (filters by `data.lang === "is"`). Newest first.
+ * Includes both placeholder and draft posts for now — the placeholder banner on
+ * the post detail page itself signals their status to readers. Filter via
+ * `({ data }) => !data.placeholder && !data.draft` once production publishing begins.
+ *
+ * The English counterpart lives at /en/journal/. Per docs/language-policy.md the
+ * EN slug is "journal", not "writing".
+ */
+
+const allPosts = await getCollection("posts", ({ data }) => data.lang === "is");
+const posts = allPosts.sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+
+// Derive unique tags across all posts for the filter tabs.
+const tagSet = new Set<string>();
+posts.forEach((p) => p.data.tags.forEach((t) => tagSet.add(t)));
+const tags = Array.from(tagSet).sort();
+
+// Spec strip metadata derived from the collection.
+const totalCount = posts.length;
+const yearsRepresented = (() => {
+  if (posts.length === 0) return "—";
+  const years = posts.map((p) => p.data.publishDate.getFullYear());
+  const min = Math.min(...years);
+  const max = Math.max(...years);
+  return min === max ? String(min) : `${min}–${max}`;
+})();
+const authorsRepresented = (() => {
+  const set = new Set<string>();
+  posts.forEach((p) => set.add(p.data.author));
+  return Array.from(set).sort().join(" · ") || "—";
+})();
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://hmd.is/skrif/#articles",
+  name: "Skrif HMD",
+  itemListElement: posts.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.data.title,
+    url: `https://hmd.is/skrif/${p.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  lang="is"
+  title="Skrif · Greinar og athuganir · HMD Reykjavík"
+  description="Greinar um vefhönnun, leitarvélabestun og iðnaðinn. Hugsanir okkar, raunveruleg gögn, engin kynningarhrúga."
+  path="skrif/"
+  pathEn="journal/"
+  ogImage="/og/skrif.jpg"
+  current="skrif"
+>
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(itemListSchema)} />
+
+  <Section class="hub-hero">
+    <SpecStrip
+      items={[
+        { label: "// FLOKKUR", value: "Skrif og athuganir" },
+        { label: "// GREINAR", value: `${totalCount} ${totalCount === 1 ? "grein" : "greinar"}`, emphasis: true },
+        { label: "// ÁR", value: yearsRepresented },
+        { label: "// HÖFUNDAR", value: authorsRepresented },
+        { label: "// UPPFÆRT", value: "Vikulega" },
+      ]}
+    />
+
+    <Hero
+      lang="is"
+      bracket="Skrif"
+      headline={`Skrif og<wbr/> athuganir.<span class="en">Notes from the studio</span>`}
+      brief="Greinar um vefhönnun, leitarvélabestun og iðnaðinn. Hugsanir okkar, raunveruleg gögn, engin kynningarhrúga."
+      ctaLabel="Skoða greinar"
+      ctaHref="#posts"
+    />
+
+    <Lede text={`Skrifað þegar við höfum eitthvað <span class="accent">að segja.</span> <span class="gold">Ekki á vikufresti.</span>`} />
+  </Section>
+
+  <Section id="posts">
+    {posts.length > 0 ? (
+      <>
+        <TagFilterTabs lang="is" tags={tags} target="#posts-grid" />
+        <div id="posts-grid" class="posts-grid">
+          {posts.map((post) => <PostCard post={post} lang="is" />)}
+        </div>
+      </>
+    ) : (
+      <div class="empty-state">
+        <span class="label">// Tómt</span>
+        Engar greinar enn. Fyrsta greinin er á leiðinni — sjá <a href="/samband/">samband</a> ef þú vilt vera látinn vita.
+      </div>
+    )}
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Hefjum samtal"
+    headline={'Eigum við að <span class="accent">ræða</span> <span class="gold">verkefnið þitt?</span>'}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: 0 var(--space-12);
+  }
+
+  .empty-state {
+    margin: var(--space-12);
+    padding: var(--space-8);
+    background: var(--bg-warm);
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-base);
+    color: var(--fg-soft);
+    line-height: 1.55;
+    font-size: var(--type-body-sm);
+    text-align: center;
+  }
+
+  .empty-state .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-2);
+  }
+
+  .empty-state a {
+    color: var(--hmd-mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1100px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+      padding: 0 var(--space-5);
+    }
+    .hub-hero {
+      padding-left: var(--space-5);
+      padding-right: var(--space-5);
+    }
+    .empty-state {
+      margin: var(--space-5);
+      padding: var(--space-6);
+    }
+  }
+</style>

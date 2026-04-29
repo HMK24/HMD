@@ -21,8 +21,10 @@ const {
   primaryHref,
   secondaryCta,
   secondaryHref = `mailto:${SITE.email}`,
-  lang,
 } = Astro.props;
+// `lang` is required by Props for cross-component consistency (every text-rendering
+// component takes lang per docs/language-policy.md) but isn't read here because the
+// rendered text is fully passed in via headline/eyebrow/etc. props.
 
 const secondaryLabel = secondaryCta ?? SITE.email;
 ---

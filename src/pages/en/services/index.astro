@@ -40,7 +40,7 @@ const hubSchema = {
   ogImage="/og/thjonusta.jpg"
   current="services"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(hubSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(hubSchema)} />
 
   <Section class="hub-hero">
     <SpecStrip

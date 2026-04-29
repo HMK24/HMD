@@ -1,0 +1,501 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import SectionHeading from "@components/SectionHeading.astro";
+import Lede from "@components/Lede.astro";
+import DeepContent from "@components/DeepContent.astro";
+import Breadcrumb from "@components/Breadcrumb.astro";
+import FinalCta from "@components/FinalCta.astro";
+import { SERVICES } from "@data/site";
+
+/**
+ * 🇮🇸 ICELANDIC PROJECT DETAIL — /verkefni/{slug}/
+ *
+ * Renders one project from the projects content collection.
+ * Mirrors docs/locked/prototypes/hmd-case-study-template.html structurally,
+ * but only renders the blocks the schema currently captures. Prototype-only
+ * blocks (metrics strip, process timeline, testimonial, lighthouse rings,
+ * traffic chart) are deferred until either the schema is extended or the
+ * blocks are rendered from MDX body content. See decision log 2026-04-29.
+ */
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { data, slug } = project;
+const { Content } = await project.render();
+
+// Look up service display labels (IS short names) from the SERVICES catalogue.
+const serviceLabels = data.services
+  .map((s) => SERVICES.find((x) => x.slug === s)?.short ?? s)
+  .join(" · ");
+
+const yearText = String(data.year);
+
+// Compute next/prev project for the bottom nav. nextProject is a slug ref;
+// prev is computed by walking the collection alphabetically as a fallback.
+const allProjects = await getCollection("projects");
+const sortedProjects = allProjects.sort((a, b) => a.slug.localeCompare(b.slug));
+const currentIdx = sortedProjects.findIndex((p) => p.slug === slug);
+const prevProject = currentIdx > 0 ? sortedProjects[currentIdx - 1] : sortedProjects[sortedProjects.length - 1];
+const nextProjectEntry = data.nextProject
+  ? sortedProjects.find((p) => p.slug === data.nextProject)
+  : sortedProjects[(currentIdx + 1) % sortedProjects.length];
+
+// Schema.org CreativeWork — sized to what's in the schema.
+const creativeWorkSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "@id": `https://hmd.is/verkefni/${slug}/#project`,
+  name: data.title.is,
+  alternateName: data.title.en,
+  description: data.summary.is,
+  about: data.client,
+  inLanguage: "is",
+  isAccessibleForFree: true,
+  creator: {
+    "@type": "Organization",
+    name: "HMD — Haukur Már Design",
+    url: "https://hmd.is",
+  },
+  dateCreated: yearText,
+  keywords: data.services.join(", "),
+};
+
+const breadcrumbItems = [
+  { label: "Verkefni", href: "/verkefni/" },
+  { label: data.client, href: `/verkefni/${slug}/` },
+];
+---
+
+<BaseLayout
+  lang="is"
+  title={`${data.client} · Verkefni · HMD Reykjavík`}
+  description={data.summary.is}
+  path={`verkefni/${slug}/`}
+  pathEn={`work/${slug}/`}
+  ogImage={data.ogImage ?? "/og/verkefni.jpg"}
+  current="verkefni"
+>
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(creativeWorkSchema)} />
+
+  <Breadcrumb lang="is" items={breadcrumbItems} />
+
+  {data.placeholder && (
+    <div class="placeholder-banner">
+      <span class="label">// PLACEHOLDER</span>
+      Þetta verkefni er enn lýst með skáldskap. Raunverulegt brief kemur þegar viðskiptasamband er staðfest.
+    </div>
+  )}
+
+  <Section class="case-hero">
+    <SpecStrip items={data.specs} />
+
+    <div class="case-title-block">
+      <div class="case-title-content">
+        <div class="case-eyebrow">Verkefni · {data.id}</div>
+        <h1 class="case-title">{data.client}<span class="accent">.</span></h1>
+        <div class="case-subtitle">{yearText} · {serviceLabels}</div>
+      </div>
+      <div class="case-summary">
+        <div class="label">// Stutt lýsing</div>
+        <p>{data.summary.is}</p>
+      </div>
+    </div>
+
+    <Lede text={`Verkefni <span class="accent">${data.id}</span> · <span class="gold">${data.client}</span>`} />
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="01" label="Brief" center="Hvað komu þeir með" right={`Verkefni ${data.id}`} />
+    <SectionHeading heading={`Hvað komu þeir <span class="accent">með.</span>`} />
+    <DeepContent
+      asideLabel="// Verkefnisstaðreyndir"
+      asideMeta={[
+        { label: "Viðskiptavinur", value: data.client },
+        { label: "Ár", value: yearText },
+        { label: "Þjónustur", value: serviceLabels },
+        { label: "Þema", value: data.thumbnailVariant.replace("thumb-", "") },
+      ]}
+    >
+      <p>{data.challenge.is}</p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="02" label="Approach" center="Hvernig við hugsuðum þetta" right="Architecture-first" />
+    <SectionHeading heading={`Hvernig við <span class="accent">hugsuðum</span> þetta.`} />
+    <DeepContent
+      asideLabel="// Tækni"
+      asideMeta={data.specs.map((s) => ({ label: s.label.replace(/^\/\/\s*/, ""), value: s.value }))}
+    >
+      <p>{data.approach.is}</p>
+    </DeepContent>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="03" label="Outcome" center="Niðurstöður" right="Mælt í Search Console + Plausible" />
+    <SectionHeading heading={`<span class="accent">Niðurstöður.</span>`} />
+    <p class="case-outcome">{data.outcome.is}</p>
+
+    {/* Score tiles for measurable results — placeholder until schema gains a structured `metrics` field.
+        Until then we render the outcome paragraph above; structured tiles flagged for future schema work. */}
+    <div class="outcome-note">
+      <span class="label">// Strúktúraðar mælingar</span>
+      Tölulegir mælikvarðar (Lighthouse, umferð, conversion) verða færðir í <code>metrics</code>-reit í verkefnaskrá þegar þeir eru staðfestir frá viðskiptavin.
+    </div>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="04" label="Gallery" center="Sjónrænt safn" right={data.gallery.length === 0 ? "Myndir bætast við" : `${data.gallery.length} myndir`} />
+    <SectionHeading heading={`Sjónrænt <span class="accent">safn.</span>`} />
+    {data.gallery.length === 0 ? (
+      <div class="gallery-empty">
+        <span class="label">// Tómt</span>
+        Galleríið er tómt fyrir þetta verkefni. Myndir verða settar inn þegar staðfestar af viðskiptavin.
+      </div>
+    ) : (
+      <div class="gallery-grid">
+        {data.gallery.map((img) => (
+          <div class="gallery-item">
+            <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" />
+          </div>
+        ))}
+      </div>
+    )}
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="05" label="Body" center="Frásögn verkefnisins" right="MDX" />
+    <SectionHeading heading={`<span class="accent">Frásögn.</span>`} />
+    <div class="case-body">
+      <Content />
+    </div>
+  </Section>
+
+  <Section>
+    <SectionSpecStrip num="06" label="Navigation" center="Verkefni á undan og eftir" right="Verkefnasafn" />
+    <div class="case-nav">
+      {prevProject && (
+        <a href={`/verkefni/${prevProject.slug}/`} class="case-nav-link prev">
+          <div class="label">← Fyrra verkefni</div>
+          <div class="title">{prevProject.data.client}</div>
+        </a>
+      )}
+      {nextProjectEntry && (
+        <a href={`/verkefni/${nextProjectEntry.slug}/`} class="case-nav-link next">
+          <div class="label">Næsta verkefni →</div>
+          <div class="title">{nextProjectEntry.data.client}</div>
+        </a>
+      )}
+    </div>
+  </Section>
+
+  <FinalCta
+    lang="is"
+    eyebrow="Þitt verkefni næst?"
+    headline={'Eigum við að <span class="accent">tala</span> <span class="gold">saman?</span>'}
+    sub="// Tveggja manna stofa · ný verkefni á 6–12 vikna fresti"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</BaseLayout>
+
+<style>
+  .placeholder-banner {
+    margin: var(--space-6) var(--space-12);
+    padding: var(--space-4) var(--space-6);
+    border: 1px dashed var(--hmd-gold);
+    border-radius: var(--radius-base);
+    color: var(--fg);
+    font-size: var(--type-body-sm);
+    line-height: 1.5;
+  }
+
+  .placeholder-banner .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-gold);
+    margin-bottom: var(--space-2);
+  }
+
+  .case-hero {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  .case-title-block {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-12);
+    margin-top: var(--space-12);
+    align-items: end;
+  }
+
+  .case-eyebrow {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-4);
+  }
+
+  .case-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 156px);
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    color: var(--fg);
+    margin: 0;
+  }
+
+  .case-title .accent {
+    color: var(--hmd-mint);
+  }
+
+  .case-subtitle {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    margin-top: var(--space-6);
+  }
+
+  .case-summary {
+    border-left: 1px solid var(--rule-strong);
+    padding-left: var(--space-6);
+  }
+
+  .case-summary .label {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-3);
+  }
+
+  .case-summary p {
+    font-size: var(--type-body-sm);
+    line-height: 1.6;
+    color: var(--fg-soft);
+    margin: 0;
+  }
+
+  .case-outcome {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+    max-width: 60ch;
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  .outcome-note,
+  .gallery-empty {
+    margin: var(--space-6) var(--space-12);
+    padding: var(--space-4) var(--space-6);
+    background: var(--bg-warm);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-base);
+    font-size: var(--type-body-sm);
+    color: var(--fg-soft);
+    line-height: 1.55;
+  }
+
+  .outcome-note .label,
+  .gallery-empty .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-2);
+  }
+
+  .outcome-note code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-elevated);
+    padding: 2px 6px;
+    border-radius: var(--radius-tight);
+    color: var(--hmd-mint);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+    padding: 0 var(--space-12);
+  }
+
+  .gallery-item {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-base);
+    border: 1px solid var(--rule);
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .case-body {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--space-12);
+    font-size: var(--type-body);
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  .case-body :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+    color: var(--fg);
+  }
+
+  .case-body :global(h3) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+    color: var(--fg);
+  }
+
+  .case-body :global(p) {
+    margin-bottom: var(--space-4);
+  }
+
+  .case-body :global(a) {
+    color: var(--hmd-mint);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .case-body :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .case-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    padding: 0 var(--space-12);
+    margin-top: var(--space-8);
+  }
+
+  .case-nav-link {
+    text-decoration: none;
+    color: inherit;
+    padding: var(--space-6);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-base);
+    transition: border-color var(--duration-base);
+  }
+
+  .case-nav-link:hover {
+    border-color: var(--hmd-mint);
+  }
+
+  .case-nav-link.next {
+    text-align: right;
+  }
+
+  .case-nav-link .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-2);
+  }
+
+  .case-nav-link .title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  @media (max-width: 900px) {
+    .placeholder-banner,
+    .case-hero,
+    .case-outcome,
+    .outcome-note,
+    .gallery-empty,
+    .gallery-grid,
+    .case-body,
+    .case-nav {
+      padding-left: var(--space-5);
+      padding-right: var(--space-5);
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .case-title-block {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .case-summary {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--rule-strong);
+      padding-top: var(--space-4);
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .case-nav {
+      grid-template-columns: 1fr;
+    }
+
+    .case-nav-link.next {
+      text-align: left;
+    }
+  }
+</style>

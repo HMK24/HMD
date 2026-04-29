@@ -1,0 +1,139 @@
+---
+import { SERVICES, type Language } from "@data/site";
+
+/**
+ * FilterTabs — service filter for the work hub.
+ * Documented in docs/component-patterns.md §22.
+ *
+ * Renders an "All" tab plus one tab per service. Click toggles aria-selected and
+ * fires a small inline script that hides project cards whose `data-services`
+ * attribute doesn't include the active filter slug. "All" shows everything.
+ *
+ * Vanilla JS, no framework, no hydration. ~30 lines of script weight.
+ * Filter slugs are the IS service slugs (canonical, matches the projects schema).
+ *
+ * Usage:
+ *   <FilterTabs lang="is" target="#projects-grid" />
+ *   <div id="projects-grid">
+ *     <ProjectCard ... />
+ *     <ProjectCard ... />
+ *   </div>
+ */
+
+interface Props {
+  lang: Language;
+  /** CSS selector for the grid container whose .project-card children get filtered. */
+  target: string;
+}
+
+const { lang, target } = Astro.props;
+
+const allLabel = lang === "is" ? "Allt" : "All";
+
+// Tab labels: use the short name from the SERVICES catalogue, same in both locales for compactness.
+const tabs = [
+  { slug: "all", label: allLabel },
+  ...SERVICES.map((s) => ({ slug: s.slug, label: s.short })),
+];
+---
+
+<div class="filter-tabs" role="tablist" aria-label={lang === "is" ? "Sía verkefni eftir þjónustu" : "Filter projects by service"} data-target={target}>
+  {
+    tabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="filter-tab"
+        data-filter={tab.slug}
+        aria-selected={i === 0 ? "true" : "false"}
+      >
+        <span class="filter-tab-label">{tab.label}</span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  // Wire all .filter-tabs groups on the page. Each group reads its `data-target`
+  // attribute to find the project grid it controls. Cards in the grid are matched
+  // by their `data-services` attribute (space-separated IS service slugs).
+  document.querySelectorAll<HTMLElement>(".filter-tabs").forEach((group) => {
+    const targetSelector = group.dataset.target;
+    if (!targetSelector) return;
+    const grid = document.querySelector(targetSelector);
+    if (!grid) return;
+
+    const tabs = group.querySelectorAll<HTMLButtonElement>(".filter-tab");
+    const cards = grid.querySelectorAll<HTMLElement>(".project-card");
+
+    function applyFilter(filter: string) {
+      cards.forEach((card) => {
+        const services = (card.dataset.services ?? "").split(/\s+/);
+        const matches = filter === "all" || services.includes(filter);
+        card.classList.toggle("is-filtered-out", !matches);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter ?? "all";
+        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        applyFilter(filter);
+      });
+    });
+  });
+</script>
+
+<style>
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-12);
+  }
+
+  .filter-tab {
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast),
+      color var(--duration-fast),
+      background var(--duration-fast);
+  }
+
+  .filter-tab:hover {
+    border-color: var(--hmd-mint);
+    color: var(--hmd-mint);
+  }
+
+  .filter-tab[aria-selected="true"] {
+    background: var(--hmd-mint);
+    border-color: var(--hmd-mint);
+    color: var(--hmd-navy);
+  }
+
+  .filter-tab:focus-visible {
+    outline: 2px solid var(--hmd-mint);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .filter-tabs {
+      gap: 4px;
+    }
+    .filter-tab {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+</style>

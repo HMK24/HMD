@@ -55,7 +55,7 @@ const serviceSchema = {
   serviceName="Sérsniðin kerfi"
   keywords="custom CMS, sérsniðið CMS, vefkerfi, Astro, headless CMS, content management Iceland, sérsmíðaður vefur"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
 
   <Section class="service-hero">
     <SpecStrip

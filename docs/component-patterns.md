@@ -31,6 +31,10 @@ When implementing in Astro, each component below should become a `.astro` file i
 18. [Footer](#18-footer)
 19. [Reveal Animation](#19-reveal-animation)
 20. [Services Hub Grid](#20-services-hub-grid)
+21. [Project Card](#21-project-card)
+22. [Filter Tabs](#22-filter-tabs)
+23. [Tag Filter Tabs](#23-tag-filter-tabs)
+24. [Post Card](#24-post-card)
 
 ---
 
@@ -667,6 +671,177 @@ In Astro: this script lives in `BaseLayout.astro` so it runs on every page.
 **Data source:** Iterates `SERVICES` from `src/data/site.ts`. Briefs are co-located in the component (single source of truth: each service's hero "Brief" line in `docs/copy/services/*.md`). When briefs are edited in copy files, update them here too.
 
 **Why not extend §16 instead:** Other Services Grid is a 5-col compact card grid with id+name+short, designed to exclude one service and act as a "go elsewhere" footer. The hub uses a list pattern with full briefs as the page's primary content. Different layout (4-col grid vs 5-col cards), different default behavior (show all vs exclude one), different role (primary vs footer). Forcing both patterns into one component would have required mode flags that fight each other.
+
+---
+
+## 21. Project Card
+
+**Used on:** Work hub pages — `/verkefni/` (IS) and `/en/work/` (EN).
+**Astro file:** `src/components/ProjectCard.astro`
+**Purpose:** Case study card driven by a `CollectionEntry<"projects">` from the projects content collection. Renders id, thumbnail, title, summary, and service tags. The `data-services` attribute drives §22 (Filter Tabs) for client-side filtering.
+
+```html
+<a href="/verkefni/nordurljos-capital/" class="project-card" data-services="vefhonnun cms seo vefumsjon" data-year="2024">
+  <div class="project-thumb thumb-fintech">
+    <span class="project-id">V/01</span>
+    <span class="project-client-mono">Norðurljós Capital</span>
+  </div>
+  <div class="project-meta">
+    <span class="id">[ V/01 ]</span>
+    <span>2024</span>
+  </div>
+  <div class="project-title">Norðurljós Capital — Vefur og kerfi frá grunni</div>
+  <p class="project-summary">Endurbygging frá grunni fyrir íslenskt fjárfestingafyrirtæki...</p>
+  <div class="project-tags">
+    <span class="project-tag">Web design</span>
+    <span class="project-tag">CMS</span>
+    <span class="project-tag">SEO</span>
+  </div>
+</a>
+```
+
+**Key styles:**
+
+- `.project-card`: flex column, gap var(--space-3), translateY(-4px) on hover (respects reduced-motion)
+- `.project-thumb`: aspect-ratio 4/3, border 1px var(--rule), 4px 4px 0 mint shadow on parent hover
+- Variant backgrounds: `.thumb-fintech` (navy gradient + cream), `.thumb-brewery` (gold + navy), `.thumb-tourism` (navy gradient + cream), `.thumb-arch` (cream + navy)
+- `.project-id`: mono, mint, letter-spacing 0.2em
+- `.project-meta`: flex space-between, mono var(--type-mono-sm), uppercase
+- `.project-title`: Archivo 700, 22px, line-height 1.15
+- `.project-summary`: var(--type-body-sm), var(--fg-soft)
+- `.project-tag`: mono 9px, 1px var(--rule-strong) border, radius var(--radius-tight)
+
+**Mobile:** Same shape; sits in a 1-col grid at narrow widths.
+
+**Filtered-out state:** `.project-card.is-filtered-out { display: none }` — toggled by FilterTabs (§22).
+
+**Why not extend §15 (RelatedCase) instead:** RelatedCase uses slot-based thumbnail content for rich industry-specific visuals (bar charts, brewery panels, etc.) and a 2-col grid. ProjectCard takes a CollectionEntry, includes service tags, and lives in a 3-col grid. Different role (primary content vs related-work footer), different data source (props vs collection), different layout. Rich thumbnails will eventually move into a `ProjectThumb.astro` extraction shared by both components, but that's a future task.
+
+**Future extraction:** Rich industry-specific thumbnail visuals (the inline bar charts on the homepage, brewery gold panel, tourism stat-row) currently live duplicated across the homepage and case study pages. When the case study detail pages get built, extract them as `<ProjectThumb variant="fintech" />` etc. and use that here too.
+
+---
+
+## 22. Filter Tabs
+
+**Used on:** Work hub pages above the project grid.
+**Astro file:** `src/components/FilterTabs.astro`
+**Purpose:** Service-filter UI for the work hub. Renders an "All" tab plus one tab per service. Click toggles `aria-selected` and runs an inline script that hides project cards whose `data-services` attribute doesn't include the active filter slug. Vanilla JS, no framework, ~30 lines of script.
+
+```html
+<div class="filter-tabs" role="tablist" data-target="#projects-grid">
+  <button type="button" role="tab" class="filter-tab" data-filter="all" aria-selected="true">
+    <span class="filter-tab-label">Allt</span>
+  </button>
+  <button type="button" role="tab" class="filter-tab" data-filter="vefhonnun" aria-selected="false">
+    <span class="filter-tab-label">Web design</span>
+  </button>
+  <!-- 5 more tabs, one per service -->
+</div>
+```
+
+**Behavior:**
+
+- `data-target` attribute on the group points to the grid container whose `.project-card` children get filtered.
+- Each card's `data-services` is split on whitespace; if the active filter slug isn't in the set, the card gets `is-filtered-out` and `display: none`.
+- "All" filter shows everything (no slug match needed).
+- Filter slugs are the IS service slugs (canonical, matches `SERVICES` in `src/data/site.ts` and the projects schema).
+
+**Key styles:**
+
+- `.filter-tabs`: flex wrap, padding var(--space-4) 0, top + bottom 1px var(--rule)
+- `.filter-tab`: 1px var(--rule-strong) border, mono var(--type-mono-sm), uppercase
+- `.filter-tab[aria-selected="true"]`: bg mint, color navy, border mint
+- `.filter-tab:hover`: border + color mint
+- `.filter-tab:focus-visible`: 2px mint outline
+
+**Accessibility:** `role="tablist"` + per-button `role="tab"` + `aria-selected` — screen readers announce the active filter on change. `aria-label` on the group is locale-aware via the `lang` prop.
+
+**Performance:** Inline `<script>` (Astro processes and tree-shakes) is ~700 bytes minified. Well under the CLAUDE.md §0 rule 4 budget. Respects `prefers-reduced-motion` indirectly via the parent ProjectCard's transition rules.
+
+**Mobile:** Tabs wrap; padding tightens at ≤600px.
+
+---
+
+## 23. Tag Filter Tabs
+
+**Used on:** Journal hub pages — `/skrif/` (IS) and `/en/journal/` (EN).
+**Astro file:** `src/components/TagFilterTabs.astro`
+**Purpose:** Tag-filter UI for the journal hubs. Sibling to §22 (Filter Tabs) but data-driven from a runtime list of tags rather than the fixed `SERVICES` enum. Renders an "All" tab plus one tab per unique tag passed in via the `tags` prop.
+
+```html
+<div class="tag-filter-tabs" role="tablist" data-target="#posts-grid">
+  <button type="button" role="tab" class="tag-filter-tab" data-filter="all" aria-selected="true">
+    <span class="tag-filter-tab-label">Allt</span>
+  </button>
+  <button type="button" role="tab" class="tag-filter-tab" data-filter="vefhönnun" aria-selected="false">
+    <span class="tag-filter-tab-label">vefhönnun</span>
+  </button>
+  <!-- one tab per unique tag passed in via the prop -->
+</div>
+```
+
+**Behavior:**
+
+- `data-target` attribute on the group points to the grid container whose `.post-card` children get filtered.
+- Each card's `data-tags` is split on whitespace; if the active filter token isn't in the set, the card gets `is-filtered-out` (`display: none`).
+- "All" filter shows everything.
+- Tag matching is case-sensitive and exact — pre-normalize tags in the parent (lowercase, trim) if you want case-insensitive matching.
+
+**Key styles** (identical to §22, just renamed):
+
+- `.tag-filter-tabs`: flex wrap, padding var(--space-4) 0, top + bottom 1px var(--rule)
+- `.tag-filter-tab`: 1px var(--rule-strong) border, mono var(--type-mono-sm), uppercase
+- `.tag-filter-tab[aria-selected="true"]`: bg mint, color navy, border mint
+- `.tag-filter-tab:focus-visible`: 2px mint outline
+
+**Why distinct from §22 (Filter Tabs):** §22 is hardcoded to the SERVICES catalogue (one tab per of 6 services, locale-independent). §23 takes a runtime `tags` array prop derived from the posts collection. Both could share a base component eventually (a generic `<TabFilter labels={[]} target="..." />`), but second use is too early to extract — third use will be the moment.
+
+**Mobile:** Same as §22.
+
+---
+
+## 24. Post Card
+
+**Used on:** Journal hub pages — `/skrif/` (IS) and `/en/journal/` (EN).
+**Astro file:** `src/components/PostCard.astro`
+**Purpose:** Article-card driven by a `CollectionEntry<"posts">`. Mirrors the `.article` card pattern from the homepage's writing section but takes a collection entry directly and exposes `data-tags` for §23 (Tag Filter Tabs) client-side filtering.
+
+```html
+<a href="/skrif/hvad-kostar-vefsida-2026/" class="post-card" data-tags="vefhönnun verðlagning" data-author="HMK" data-locale="is">
+  <div class="post-meta">
+    <span class="cat">// vefhönnun</span>
+    <span>2026-05-06</span>
+  </div>
+  <h3 class="post-title">Hvað kostar vefsíða árið 2026?</h3>
+  <p class="post-excerpt">Raunverulegir kostnaðarliðir á vefverkefni á Íslandi árið 2026...</p>
+  <div class="post-tags">
+    <span class="post-tag">vefhönnun</span>
+    <span class="post-tag">verðlagning</span>
+  </div>
+  <div class="post-foot">
+    <span>HMK · 2026-05-06</span>
+    <span class="read">10 mín lestur →</span>
+  </div>
+</a>
+```
+
+**Key styles:**
+
+- `.post-card`: 1px var(--rule) border, padding var(--space-7), translate(-3px, -3px) + 6px 6px 0 mint shadow on hover
+- `.post-meta`: flex space-between, mono var(--type-mono-sm), uppercase, var(--fg-mute)
+- `.post-meta .cat`: mint
+- `.post-title`: Archivo 700, 22px, line-height 1.2, flex-grow: 1
+- `.post-excerpt`: var(--type-body-sm), var(--fg-soft)
+- `.post-tag`: mono 9px, 1px var(--rule-strong) border, var(--radius-tight)
+- `.post-foot`: top border + flex space-between, `.read` is mint
+
+**Filtered-out state:** `.post-card.is-filtered-out { display: none }` — toggled by §23.
+
+**URL routing:** Cards use the post's own `data.lang` to construct the href (IS posts → `/skrif/{slug}/`, EN posts → `/en/journal/{slug}/`). The hub page is responsible for filtering posts to its own locale before passing them to the card; the card itself is locale-aware so it could be reused on a mixed-locale page if that ever becomes a thing.
+
+**Mobile:** Same shape; sits in a 1-col grid at narrow widths (≤700px on the hub).
+
+**Why distinct from §15 (Related Case Card) and §21 (Project Card):** Related Case is project-specific with slot-based rich thumbnails. Project Card is a 3-up grid card with service tags. Post Card has no thumbnail (most blog posts use a single hero image rendered on the detail page, not on cards), shows author + reading time in the foot, and uses tag-based filtering rather than service-based. Different role, different content shape.
 
 ---
 

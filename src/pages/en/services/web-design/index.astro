@@ -58,7 +58,7 @@ const serviceSchema = {
   serviceName="Web design"
   keywords="web design Iceland, web development Reykjavik, custom website, Astro development, performance web design, bilingual website"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
 
   <Section class="service-hero">
     <SpecStrip

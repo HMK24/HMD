@@ -55,7 +55,7 @@ const serviceSchema = {
   serviceName="Vefumsjón"
   keywords="vefumsjón, viðhald vefsíðu, hosting Ísland, uptime monitoring, vefþjónusta áskrift, vefviðhald Reykjavík, security monitoring"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(serviceSchema)} />
 
   <Section class="service-hero">
     <SpecStrip
@@ -83,7 +83,7 @@ const serviceSchema = {
     <SectionSpecStrip num="01" label="The problem" center="Goðsagnir um vefumsjón" right="Hreinskilið" />
     <SectionHeading
       heading={`Hvers vegna vefir <span class="accent">hrakast.</span>`}
-      intro="Vefur er ekki \"set-and-forget\". Hann er kerfi sem þarfnast eftirlits og viðhalds eins og hver önnur tæknileg uppsetning. Fyrirtæki sem hugsa annars enda með brotnar síður á versta tíma. Fjórar algengar goðsagnir."
+      intro="Vefur er ekki „set-and-forget“. Hann er kerfi sem þarfnast eftirlits og viðhalds eins og hver önnur tæknileg uppsetning. Fyrirtæki sem hugsa annars enda með brotnar síður á versta tíma. Fjórar algengar goðsagnir."
     />
     <MythRealityList
       lang="is"

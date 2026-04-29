@@ -52,7 +52,7 @@ const localBusinessSchema = {
   pathEn=""
   ogImage="/og/home.jpg"
 >
-  <script type="application/ld+json" slot="schema" set:html={JSON.stringify(localBusinessSchema)} />
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(localBusinessSchema)} />
 
   {/* ============ HERO ============ */}
   <section class="home-hero">

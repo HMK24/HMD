@@ -1,0 +1,167 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Language } from "@data/site";
+
+/**
+ * PostCard — journal article card driven by the posts content collection.
+ * Documented in docs/component-patterns.md §24.
+ *
+ * Used on the journal hub pages (/skrif/, /en/journal/). Mirrors the article-card
+ * pattern from the homepage `.article` (3-up grid) but takes a `CollectionEntry<"posts">`
+ * directly and exposes `data-tags` for §23 (TagFilterTabs) client-side filtering.
+ *
+ * The link target uses the post's own locale routing (IS posts link to /skrif/{slug}/,
+ * EN posts to /en/journal/{slug}/), driven by the `data.lang` field.
+ */
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  /** The hub's locale — used for label translations only (e.g. "5 mín lestur" / "5 min read"). */
+  lang: Language;
+}
+
+const { post, lang } = Astro.props;
+const { data, slug } = post;
+
+// URL prefix is driven by the post's own locale (a single hub may show only its own
+// locale's posts, but post-routing-by-data is robust if mixed).
+const href = data.lang === "is" ? `/skrif/${slug}/` : `/en/journal/${slug}/`;
+
+// Date — formatted ISO-style (matches engineering-precision aesthetic).
+const dateText = data.publishDate.toISOString().slice(0, 10);
+
+// Reading-time label per hub locale.
+const readingLabel = lang === "is" ? `${data.readingTime} mín lestur` : `${data.readingTime} min read`;
+
+// Tags become a space-separated data attribute for client-side filtering (§23).
+const tagsAttr = data.tags.join(" ");
+
+// Author label — short form for the card foot.
+const authorText = `${data.author} · ${dateText}`;
+---
+
+<a
+  href={href}
+  class="post-card"
+  data-tags={tagsAttr}
+  data-author={data.author}
+  data-locale={data.lang}
+>
+  <div class="post-meta">
+    <span class="cat">{data.tags[0] ? `// ${data.tags[0]}` : "// "}</span>
+    <span>{dateText}</span>
+  </div>
+  <h3 class="post-title">{data.title}</h3>
+  <p class="post-excerpt">{data.excerpt}</p>
+  <div class="post-tags">
+    {data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
+  </div>
+  <div class="post-foot">
+    <span>{authorText}</span>
+    <span class="read">{readingLabel} →</span>
+  </div>
+</a>
+
+<style>
+  .post-card {
+    border: 1px solid var(--rule);
+    padding: var(--space-7, 28px);
+    border-radius: var(--radius-base);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-base),
+      transform var(--duration-base),
+      box-shadow var(--duration-base);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .post-card:hover {
+    border-color: var(--hmd-mint);
+    transform: translate(-3px, -3px);
+    box-shadow: 6px 6px 0 var(--hmd-mint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-card,
+    .post-card:hover {
+      transform: none;
+      box-shadow: none;
+    }
+  }
+
+  .post-meta {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    color: var(--fg-mute);
+  }
+
+  .post-meta .cat {
+    color: var(--hmd-mint);
+  }
+
+  .post-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 0;
+    flex-grow: 1;
+  }
+
+  .post-excerpt {
+    font-size: var(--type-body-sm);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin: 0;
+  }
+
+  .post-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .post-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    color: var(--fg-soft);
+  }
+
+  .post-foot {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-4);
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .post-foot .read {
+    color: var(--hmd-mint);
+  }
+
+  /* Filtered-out state — toggled by TagFilterTabs (§23). */
+  .post-card.is-filtered-out {
+    display: none;
+  }
+</style>

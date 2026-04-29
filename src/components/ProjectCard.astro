@@ -1,0 +1,196 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { SERVICES, type Language } from "@data/site";
+
+/**
+ * ProjectCard — case study card driven by the projects content collection.
+ * Documented in docs/component-patterns.md §21.
+ *
+ * Distinct from §15 (RelatedCase): RelatedCase is the 2-up grid card used at the
+ * bottom of service pages, with rich slotted thumbnail content. ProjectCard is the
+ * 3-up grid card for the work hub, takes a CollectionEntry directly, includes
+ * service tags, and uses a stripped-down variant background (rich thumbnails are
+ * a future extraction — flagged in the pattern doc).
+ *
+ * The `data-services` attribute is consumed by FilterTabs (§22) for client-side
+ * filtering. Each service slug appears as a token; the filter sets `hidden` when
+ * the active filter doesn't match.
+ */
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  lang: Language;
+}
+
+const { project, lang } = Astro.props;
+const { data, slug } = project;
+
+const titleText = lang === "is" ? data.title.is : data.title.en;
+const summaryText = lang === "is" ? data.summary.is : data.summary.en;
+const href = lang === "is" ? `/verkefni/${slug}/` : `/en/work/${slug}/`;
+const yearText = String(data.year);
+
+// Look up display labels for service tags from the SERVICES catalogue
+// so they always match the service-page naming.
+const serviceLabels = data.services.map((s) => {
+  const svc = SERVICES.find((x) => x.slug === s);
+  return svc ? (lang === "is" ? svc.short : svc.short) : s;
+});
+
+// data-services holds the IS slugs (canonical) for the filter to match against.
+const servicesAttr = data.services.join(" ");
+---
+
+<a
+  href={href}
+  class="project-card"
+  data-services={servicesAttr}
+  data-year={yearText}
+>
+  <div class:list={["project-thumb", data.thumbnailVariant]}>
+    <span class="project-id">{data.id}</span>
+    <span class="project-client-mono">{data.client}</span>
+  </div>
+  <div class="project-meta">
+    <span class="id">[ {data.id} ]</span>
+    <span>{yearText}</span>
+  </div>
+  <div class="project-title">{titleText}</div>
+  <p class="project-summary">{summaryText}</p>
+  <div class="project-tags">
+    {serviceLabels.map((label) => <span class="project-tag">{label}</span>)}
+  </div>
+</a>
+
+<style>
+  .project-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card:hover {
+      transform: none;
+    }
+  }
+
+  .project-thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-base);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    margin-bottom: var(--space-2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: var(--space-2);
+    transition:
+      border-color var(--duration-base),
+      box-shadow var(--duration-base);
+  }
+
+  .project-card:hover .project-thumb {
+    border-color: var(--hmd-mint);
+    box-shadow: 4px 4px 0 var(--hmd-mint);
+  }
+
+  /* Stripped-down variant backgrounds. Full rich thumbnails (bar charts, brewery
+   * tile, tourism stat-row, etc.) live inline on the homepage and will be
+   * extracted to ProjectThumb.astro when detail pages are built. */
+  .thumb-fintech {
+    background: linear-gradient(135deg, #0a0a25 0%, var(--hmd-navy) 100%);
+    color: var(--hmd-cream);
+  }
+  .thumb-brewery {
+    background: var(--hmd-gold);
+    color: var(--hmd-navy);
+  }
+  .thumb-tourism {
+    background: linear-gradient(180deg, var(--hmd-navy) 0%, #0a0a25 100%);
+    color: var(--hmd-cream);
+  }
+  .thumb-arch {
+    background: var(--hmd-cream);
+    color: var(--hmd-navy);
+  }
+
+  .project-id {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono);
+    letter-spacing: 0.2em;
+    color: var(--hmd-mint);
+  }
+
+  .project-client-mono {
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  .project-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+  }
+
+  .project-meta .id {
+    color: var(--hmd-mint);
+  }
+
+  .project-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    margin: 0;
+  }
+
+  .project-summary {
+    font-size: var(--type-body-sm);
+    line-height: 1.55;
+    color: var(--fg-soft);
+    margin: 0;
+  }
+
+  .project-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .project-tag {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    color: var(--fg-soft);
+  }
+
+  /* Filtered-out state — toggled by FilterTabs (§22). */
+  .project-card.is-filtered-out {
+    display: none;
+  }
+</style>

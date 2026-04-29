@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
+import sitemap, { ChangeFreqEnum } from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
 
 /**
@@ -38,9 +38,99 @@ export default defineConfig({
           en: "en-US",
         },
       },
-      changefreq: "weekly",
-      priority: 0.7,
+      // Defaults — overridden per-route in `serialize` below.
+      changefreq: ChangeFreqEnum.MONTHLY,
+      priority: 0.5,
       lastmod: new Date(),
+      // Per-route priority and changefreq.
+      // Higher priority = higher SEO weight for this URL within the site's hierarchy.
+      // Tiers (matches docs/language-policy.md §9 sitemap priority guidance):
+      //   1.0 — IS homepage (canonical entry point)
+      //   0.9 — IS service pages (highest commercial intent)
+      //   0.8 — IS service hub, work hub, journal hub
+      //   0.7 — EN homepage, EN service pages, project detail pages
+      //   0.6 — EN hubs, post detail pages
+      //   0.5 — Other (process, contact, studio, etc.)
+      serialize(item) {
+        const url = new URL(item.url);
+        const path = url.pathname;
+        const isEn = path.startsWith("/en/");
+
+        // IS homepage — top priority, canonical entry point.
+        if (path === "/") {
+          item.priority = 1.0;
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          return item;
+        }
+
+        // EN homepage.
+        if (path === "/en/") {
+          item.priority = 0.7;
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          return item;
+        }
+
+        // Service pages — highest commercial intent. IS gets a tier above EN.
+        // Matches both /thjonusta/{slug}/ and /en/services/{slug}/ but excludes the hubs.
+        const isServiceDetailIs = /^\/thjonusta\/[^/]+\/$/.test(path);
+        const isServiceDetailEn = /^\/en\/services\/[^/]+\/$/.test(path);
+        if (isServiceDetailIs) {
+          item.priority = 0.9;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+        if (isServiceDetailEn) {
+          item.priority = 0.7;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+
+        // Hubs (services, work, journal) — high but below detail pages.
+        const isHubIs = path === "/thjonusta/" || path === "/verkefni/" || path === "/skrif/";
+        const isHubEn = path === "/en/services/" || path === "/en/work/" || path === "/en/journal/";
+        if (isHubIs) {
+          item.priority = 0.8;
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          return item;
+        }
+        if (isHubEn) {
+          item.priority = 0.6;
+          item.changefreq = ChangeFreqEnum.WEEKLY;
+          return item;
+        }
+
+        // Project detail pages — IS slightly higher than EN.
+        if (/^\/verkefni\/[^/]+\/$/.test(path)) {
+          item.priority = 0.7;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+        if (/^\/en\/work\/[^/]+\/$/.test(path)) {
+          item.priority = 0.6;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+
+        // Post detail pages — content gets crawled often.
+        if (/^\/skrif\/[^/]+\/$/.test(path)) {
+          item.priority = 0.7;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+        if (/^\/en\/journal\/[^/]+\/$/.test(path)) {
+          item.priority = 0.6;
+          item.changefreq = ChangeFreqEnum.MONTHLY;
+          return item;
+        }
+
+        // Fall through — uses defaults set above (priority 0.5, monthly).
+        // (Catches /stofa/, /samband/, /ferli/, /en/studio/, /en/contact/, /en/process/.)
+        // EN gets a slight downward bump on these too.
+        if (isEn) {
+          item.priority = 0.4;
+        }
+        return item;
+      },
     }),
   ],
 

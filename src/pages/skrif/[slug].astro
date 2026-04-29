@@ -1,0 +1,431 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Breadcrumb from "@components/Breadcrumb.astro";
+import Section from "@components/Section.astro";
+import SectionSpecStrip from "@components/SectionSpecStrip.astro";
+import PostCard from "@components/PostCard.astro";
+import FinalCta from "@components/FinalCta.astro";
+import { SITE } from "@data/site";
+
+/**
+ * 🇮🇸 ICELANDIC POST DETAIL — /skrif/{slug}/
+ *
+ * Renders one IS-locale post from the posts content collection. Posts are
+ * single-locale-per-file (declared via `data.lang`); this route filters to IS posts
+ * via getStaticPaths so EN posts can't accidentally land at /skrif/.
+ *
+ * Schema.org Article emitted with author, publishDate, updatedDate (when set),
+ * keywords, and inLanguage. Cross-link to EN sibling (if `crossLink` is set)
+ * resolves via hreflang in BaseLayout.
+ */
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts", ({ data }) => data.lang === "is");
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const { data, slug } = post;
+const { Content } = await post.render();
+
+// Related posts: same primary tag, same locale, exclude self. Up to 3.
+const allPosts = await getCollection("posts", ({ data: d }) => d.lang === "is");
+const primaryTag = data.tags[0];
+const related = allPosts
+  .filter((p) => p.slug !== slug && p.data.tags.includes(primaryTag))
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3);
+
+const dateISO = data.publishDate.toISOString();
+const updatedISO = data.updatedDate?.toISOString();
+
+const authorFullName =
+  data.author === "HMK" ? "Haukur Már Karlsson" : "Karl Jóhann Karlsson";
+
+// Cross-link path for the bilingual hreflang (EN sibling, when one exists).
+const pathEn = data.crossLink ? `journal/${data.crossLink}/` : `journal/`;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `https://hmd.is/skrif/${slug}/#article`,
+  headline: data.title,
+  description: data.excerpt,
+  author: {
+    "@type": "Person",
+    name: authorFullName,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: SITE.fullName,
+    url: SITE.url,
+  },
+  datePublished: dateISO,
+  ...(updatedISO ? { dateModified: updatedISO } : {}),
+  inLanguage: "is",
+  keywords: data.keywords.join(", "),
+  articleSection: data.tags[0],
+};
+
+const breadcrumbItems = [
+  { label: "Skrif", href: "/skrif/" },
+  { label: data.title, href: `/skrif/${slug}/` },
+];
+
+const dateText = data.publishDate.toLocaleDateString("is-IS", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+
+const heroImageSrc = data.heroImage ? data.heroImage.src : null;
+---
+
+<BaseLayout
+  lang="is"
+  title={`${data.title} · Skrif · HMD Reykjavík`}
+  description={data.excerpt}
+  path={`skrif/${slug}/`}
+  pathEn={pathEn}
+  ogImage={heroImageSrc ?? "/og/skrif.jpg"}
+  current="skrif"
+>
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(articleSchema)} />
+
+  <Breadcrumb lang="is" items={breadcrumbItems} />
+
+  {(data.placeholder || data.draft) && (
+    <div class="placeholder-banner">
+      <span class="label">// {data.placeholder ? "PLACEHOLDER" : "DRAGUR"}</span>
+      {data.placeholder
+        ? "Þessi grein er enn í drögum og inniheldur bara skipulagsmerkjur. Innihald verður skrifað áður en hún er birt."
+        : "Þessi grein er í virku ritferli og hefur ekki verið birt opinberlega."}
+    </div>
+  )}
+
+  <Section class="post-hero">
+    <div class="post-meta-strip">
+      <span class="post-cat">// {data.tags[0]}</span>
+      <span>{dateText}</span>
+      <span>{authorFullName}</span>
+      <span>{data.readingTime} mín lestur</span>
+    </div>
+
+    <h1 class="post-h1">{data.title}</h1>
+
+    <p class="post-excerpt-lede">{data.excerpt}</p>
+
+    {heroImageSrc && (
+      <div class="post-hero-image">
+        <img
+          src={heroImageSrc}
+          alt={data.heroImage?.format ? `Hero image for ${data.title}` : ""}
+          width={data.heroImage?.width}
+          height={data.heroImage?.height}
+        />
+      </div>
+    )}
+  </Section>
+
+  <Section class="post-body-section">
+    <article class="post-body">
+      <Content />
+    </article>
+
+    <div class="post-tags-foot">
+      <span class="label">// Flokkar</span>
+      {data.tags.map((tag) => (
+        <a href={`/skrif/?tag=${encodeURIComponent(tag)}`} class="post-tag-pill">{tag}</a>
+      ))}
+    </div>
+
+    {data.updatedDate && (
+      <div class="post-updated">
+        <span class="label">// Uppfært</span>
+        Síðast uppfært {data.updatedDate.toLocaleDateString("is-IS", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
+      </div>
+    )}
+  </Section>
+
+  {related.length > 0 && (
+    <Section>
+      <SectionSpecStrip
+        num="01"
+        label="Tengt efni"
+        center={`Tengt við "${primaryTag}"`}
+        right={`${related.length} ${related.length === 1 ? "grein" : "greinar"}`}
+      />
+      <div class="related-posts-grid">
+        {related.map((p) => <PostCard post={p} lang="is" />)}
+      </div>
+    </Section>
+  )}
+
+  <FinalCta
+    lang="is"
+    eyebrow="Hefjum samtal"
+    headline={'Eigum við að <span class="accent">ræða</span> <span class="gold">verkefnið þitt?</span>'}
+    sub="// 30 mínútna samtal · ekkert tilboð án samtals"
+    primaryCta="Bóka 30 mín samtal"
+    primaryHref="/samband/"
+  />
+</BaseLayout>
+
+<style>
+  .placeholder-banner {
+    margin: var(--space-6) var(--space-12);
+    padding: var(--space-4) var(--space-6);
+    border: 1px dashed var(--hmd-gold);
+    border-radius: var(--radius-base);
+    color: var(--fg);
+    font-size: var(--type-body-sm);
+    line-height: 1.5;
+  }
+
+  .placeholder-banner .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-gold);
+    margin-bottom: var(--space-2);
+  }
+
+  .post-hero {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .post-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-8);
+  }
+
+  .post-meta-strip .post-cat {
+    color: var(--hmd-mint);
+  }
+
+  .post-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    color: var(--fg);
+    margin: 0 0 var(--space-6);
+  }
+
+  .post-excerpt-lede {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--fg-soft);
+    max-width: 60ch;
+    margin: 0 0 var(--space-12);
+  }
+
+  .post-hero-image {
+    margin-top: var(--space-8);
+    border-radius: var(--radius-base);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+  }
+
+  .post-hero-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .post-body-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .post-body {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 var(--space-12);
+    font-size: var(--type-body);
+    line-height: 1.7;
+    color: var(--fg);
+  }
+
+  .post-body :global(h2) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 40px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+    color: var(--fg);
+  }
+
+  .post-body :global(h3) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+    color: var(--fg);
+  }
+
+  .post-body :global(p) {
+    margin-bottom: var(--space-4);
+  }
+
+  .post-body :global(a) {
+    color: var(--hmd-mint);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .post-body :global(strong) {
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .post-body :global(blockquote) {
+    border-left: 4px solid var(--hmd-mint);
+    padding-left: var(--space-5);
+    margin: var(--space-6) 0;
+    color: var(--fg-soft);
+    font-style: italic;
+  }
+
+  .post-body :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-warm);
+    padding: 2px 6px;
+    border-radius: var(--radius-tight);
+    color: var(--hmd-mint);
+  }
+
+  .post-body :global(pre) {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-warm);
+    padding: var(--space-5);
+    border-radius: var(--radius-base);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+    margin: var(--space-6) 0;
+  }
+
+  .post-body :global(pre code) {
+    background: transparent;
+    padding: 0;
+    color: var(--fg);
+  }
+
+  .post-tags-foot,
+  .post-updated {
+    max-width: 720px;
+    margin: var(--space-12) auto 0;
+    padding: 0 var(--space-12);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .post-tags-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .post-tags-foot .label {
+    color: var(--hmd-mint);
+    margin-right: var(--space-2);
+  }
+
+  .post-tag-pill {
+    padding: 4px 10px;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    color: var(--fg-soft);
+    text-decoration: none;
+    transition: border-color var(--duration-fast), color var(--duration-fast);
+  }
+
+  .post-tag-pill:hover {
+    border-color: var(--hmd-mint);
+    color: var(--hmd-mint);
+  }
+
+  .post-updated {
+    color: var(--fg-mute);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-4);
+  }
+
+  .post-updated .label {
+    color: var(--hmd-mint);
+    margin-right: var(--space-2);
+  }
+
+  .related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: 0 var(--space-12);
+  }
+
+  @media (max-width: 1100px) {
+    .related-posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .post-hero,
+    .post-body,
+    .post-tags-foot,
+    .post-updated,
+    .related-posts-grid,
+    .placeholder-banner {
+      padding-left: var(--space-5);
+      padding-right: var(--space-5);
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .related-posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

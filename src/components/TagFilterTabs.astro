@@ -1,0 +1,144 @@
+---
+import type { Language } from "@data/site";
+
+/**
+ * TagFilterTabs — tag filter for the journal hubs.
+ * Documented in docs/component-patterns.md §23.
+ *
+ * Sibling to §22 (FilterTabs) but driven by a runtime list of tags rather than the
+ * fixed SERVICES catalogue. Renders an "All" tab plus one tab per unique tag.
+ * Click toggles aria-selected and runs an inline script that hides post cards whose
+ * `data-tags` attribute doesn't include the active filter token.
+ *
+ * Vanilla JS, no framework, no hydration. ~30 lines of script weight.
+ * Tag matching is case-sensitive and exact — pre-normalize tags in the parent
+ * (lowercase, trim) if you want case-insensitive matching.
+ *
+ * Usage:
+ *   <TagFilterTabs lang="is" tags={["vefhönnun", "seo"]} target="#posts-grid" />
+ *   <div id="posts-grid">
+ *     <PostCard ... data-tags="vefhönnun seo" />
+ *     <PostCard ... data-tags="brand" />
+ *   </div>
+ */
+
+interface Props {
+  lang: Language;
+  /** All unique tags, in display order. Derived from the collection by the parent. */
+  tags: string[];
+  /** CSS selector for the grid container whose .post-card children get filtered. */
+  target: string;
+}
+
+const { lang, tags, target } = Astro.props;
+
+const allLabel = lang === "is" ? "Allt" : "All";
+
+const allTabs = [
+  { slug: "all", label: allLabel },
+  ...tags.map((t) => ({ slug: t, label: t })),
+];
+---
+
+<div
+  class="tag-filter-tabs"
+  role="tablist"
+  aria-label={lang === "is" ? "Sía greinar eftir flokki" : "Filter articles by tag"}
+  data-target={target}
+>
+  {
+    allTabs.map((tab, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="tag-filter-tab"
+        data-filter={tab.slug}
+        aria-selected={i === 0 ? "true" : "false"}
+      >
+        <span class="tag-filter-tab-label">{tab.label}</span>
+      </button>
+    ))
+  }
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".tag-filter-tabs").forEach((group) => {
+    const targetSelector = group.dataset.target;
+    if (!targetSelector) return;
+    const grid = document.querySelector(targetSelector);
+    if (!grid) return;
+
+    const tabs = group.querySelectorAll<HTMLButtonElement>(".tag-filter-tab");
+    const cards = grid.querySelectorAll<HTMLElement>(".post-card");
+
+    function applyFilter(filter: string) {
+      cards.forEach((card) => {
+        const cardTags = (card.dataset.tags ?? "").split(/\s+/);
+        const matches = filter === "all" || cardTags.includes(filter);
+        card.classList.toggle("is-filtered-out", !matches);
+      });
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter ?? "all";
+        tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+        applyFilter(filter);
+      });
+    });
+  });
+</script>
+
+<style>
+  .tag-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: var(--space-12);
+  }
+
+  .tag-filter-tab {
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-tight);
+    padding: var(--space-2) var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
+    cursor: pointer;
+    transition:
+      border-color var(--duration-fast),
+      color var(--duration-fast),
+      background var(--duration-fast);
+  }
+
+  .tag-filter-tab:hover {
+    border-color: var(--hmd-mint);
+    color: var(--hmd-mint);
+  }
+
+  .tag-filter-tab[aria-selected="true"] {
+    background: var(--hmd-mint);
+    border-color: var(--hmd-mint);
+    color: var(--hmd-navy);
+  }
+
+  .tag-filter-tab:focus-visible {
+    outline: 2px solid var(--hmd-mint);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .tag-filter-tabs {
+      gap: 4px;
+    }
+    .tag-filter-tab {
+      padding: var(--space-2) var(--space-3);
+    }
+  }
+</style>

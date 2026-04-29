@@ -1,0 +1,8 @@
+<svg width="157" height="68" viewBox="0 0 157 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 8H18V30H36V8H48V64H36V42H18V64H6V42H0V30H6V8Z" fill="white"/>
+<path d="M50 8H62L76 30V53L62 30V64H50V8Z" fill="white"/>
+<path d="M106 8H94L80 30V53L94 30V64H106V8Z" fill="white"/>
+<path d="M65 41L77 59L78 19L79 59L91 41V68H65V41Z" fill="#FFCD27"/>
+<path d="M86 8C86 12.4183 82.4183 16 78 16C73.5817 16 70 12.4183 70 8C70 3.58172 73.5817 0 78 0C82.4183 0 86 3.58172 86 8Z" fill="#12DA86"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M135 8C164 13 164 58 135 64H108V8H135ZM120 20V52H133.846C148.717 48.5714 148.717 22.8571 133.846 20H120Z" fill="white"/>
+</svg>

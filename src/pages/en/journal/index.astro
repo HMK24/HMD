@@ -1,0 +1,179 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Section from "@components/Section.astro";
+import SpecStrip from "@components/SpecStrip.astro";
+import Hero from "@components/Hero.astro";
+import Lede from "@components/Lede.astro";
+import TagFilterTabs from "@components/TagFilterTabs.astro";
+import PostCard from "@components/PostCard.astro";
+import FinalCta from "@components/FinalCta.astro";
+
+/**
+ * 🇬🇧 ENGLISH JOURNAL HUB — secondary localization, lives at /en/journal/
+ *
+ * Mirrors src/pages/skrif/index.astro — filters posts by `data.lang === "en"`.
+ * EN posts are independent of IS posts (single-locale-per-file model — see
+ * src/content/config.ts header). When an EN sibling exists for an IS post,
+ * the link is via the post's `crossLink` field, not by a parallel directory.
+ */
+
+const allPosts = await getCollection("posts", ({ data }) => data.lang === "en");
+const posts = allPosts.sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime()
+);
+
+const tagSet = new Set<string>();
+posts.forEach((p) => p.data.tags.forEach((t) => tagSet.add(t)));
+const tags = Array.from(tagSet).sort();
+
+const totalCount = posts.length;
+const yearsRepresented = (() => {
+  if (posts.length === 0) return "—";
+  const years = posts.map((p) => p.data.publishDate.getFullYear());
+  const min = Math.min(...years);
+  const max = Math.max(...years);
+  return min === max ? String(min) : `${min}–${max}`;
+})();
+const authorsRepresented = (() => {
+  const set = new Set<string>();
+  posts.forEach((p) => set.add(p.data.author));
+  return Array.from(set).sort().join(" · ") || "—";
+})();
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://hmd.is/en/journal/#articles",
+  name: "HMD Journal",
+  itemListElement: posts.map((p, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: p.data.title,
+    url: `https://hmd.is/en/journal/${p.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  lang="en"
+  title="Journal · Notes from the studio · HMD Reykjavík"
+  description="Articles on web design, SEO, and the industry. Our thinking, real data, no marketing fluff."
+  path="en/journal/"
+  pathEn="skrif/"
+  ogImage="/og/skrif.jpg"
+  current="journal"
+>
+  <script is:inline type="application/ld+json" slot="schema" set:html={JSON.stringify(itemListSchema)} />
+
+  <Section class="hub-hero">
+    <SpecStrip
+      items={[
+        { label: "// CATEGORY", value: "Notes & observations" },
+        { label: "// ARTICLES", value: `${totalCount} ${totalCount === 1 ? "article" : "articles"}`, emphasis: true },
+        { label: "// YEARS", value: yearsRepresented },
+        { label: "// AUTHORS", value: authorsRepresented },
+        { label: "// UPDATED", value: "Weekly" },
+      ]}
+    />
+
+    <Hero
+      lang="en"
+      bracket="Journal"
+      headline={`Notes &<wbr/> observations.<span class="en">Skrif og athuganir</span>`}
+      brief="Articles on web design, SEO, and the industry. Our thinking, real data, no marketing fluff."
+      ctaLabel="View articles"
+      ctaHref="#posts"
+    />
+
+    <Lede text={`Written when we <span class="accent">have something to say.</span> <span class="gold">Not on a weekly schedule.</span>`} />
+  </Section>
+
+  <Section id="posts">
+    {posts.length > 0 ? (
+      <>
+        <TagFilterTabs lang="en" tags={tags} target="#posts-grid" />
+        <div id="posts-grid" class="posts-grid">
+          {posts.map((post) => <PostCard post={post} lang="en" />)}
+        </div>
+      </>
+    ) : (
+      <div class="empty-state">
+        <span class="label">// Empty</span>
+        No articles yet. The first article is on its way — see <a href="/en/contact/">contact</a> if you'd like to be notified.
+      </div>
+    )}
+  </Section>
+
+  <FinalCta
+    lang="en"
+    eyebrow="Let's talk"
+    headline={'Should we <span class="accent">discuss</span> <span class="gold">your project?</span>'}
+    sub="// 30 minute call · no quote without a conversation"
+    primaryCta="Book a 30 min call"
+    primaryHref="/en/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .hub-hero {
+    padding-left: var(--space-12);
+    padding-right: var(--space-12);
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    padding: 0 var(--space-12);
+  }
+
+  .empty-state {
+    margin: var(--space-12);
+    padding: var(--space-8);
+    background: var(--bg-warm);
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-base);
+    color: var(--fg-soft);
+    line-height: 1.55;
+    font-size: var(--type-body-sm);
+    text-align: center;
+  }
+
+  .empty-state .label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--type-mono-sm);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--hmd-mint);
+    margin-bottom: var(--space-2);
+  }
+
+  .empty-state a {
+    color: var(--hmd-mint);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 1100px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+      padding: 0 var(--space-5);
+    }
+    .hub-hero {
+      padding-left: var(--space-5);
+      padding-right: var(--space-5);
+    }
+    .empty-state {
+      margin: var(--space-5);
+      padding: var(--space-6);
+    }
+  }
+</style>
